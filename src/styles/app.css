@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "#brand/styles/index.css";
+@import "./looks.css";
+@import "./shot.css";
+@source "../../src";

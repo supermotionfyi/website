@@ -1,0 +1,11 @@
+---
+import { CURSOR_CREASES, CURSOR_FACETS, CURSOR_RIM, points } from "#runner/lib/cursor.ts";
+---
+
+<div id="cursor" data-wear data-look="pencil" aria-hidden="true">
+  <svg viewBox="0 0 73 116">
+    {CURSOR_FACETS.map((facet) => <polygon class="facet" points={points(facet.at)} style={`--lit:${facet.light}`} />)}
+    {CURSOR_CREASES.map((crease) => <polyline class="crease" points={points(crease)} />)}
+    <polygon class="rim" points={points(CURSOR_RIM)} />
+  </svg>
+</div>

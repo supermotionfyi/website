@@ -1,0 +1,25 @@
+---
+import Button from "#brand/starwind/button/Button.astro";
+import Pause from "@lucide/astro/icons/pause";
+import Play from "@lucide/astro/icons/play";
+import { SIZES } from "#runner/lib/camera.ts";
+---
+
+<div id="line" role="group" aria-label="The line of code that draws this page">
+  <div data-dock></div>
+  <div class="flex items-end justify-between gap-2 md:gap-4">
+    <div class="line" data-wear data-look="pencil" dir="ltr">
+      <span aria-hidden="true">&lt;Runner</span>
+      <label class="prop" data-prop="look"><span>look=</span><span aria-hidden="true">"</span><input type="text" value="pencil" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="look-help" data-look-input /><span aria-hidden="true">"</span></label>
+      <label class="prop" data-prop="frame" hidden><span>frame=</span><span aria-hidden="true">&lbrace;</span><input type="number" min="0" max="239" value="128" inputmode="numeric" data-frame-input /><span aria-hidden="true">&rbrace;</span></label>
+      <label class="prop" data-prop="gravity" hidden><span>gravity=</span><span aria-hidden="true">&lbrace;</span><input type="number" min="-9.8" max="9.8" step="0.1" value="9.8" data-gravity-input /><span aria-hidden="true">&rbrace;</span></label>
+      <label class="prop" data-prop="size" hidden><span>size=</span><span aria-hidden="true">"</span><select data-size-input>{Object.keys(SIZES).map((size) => <option>{size}</option>)}</select><span aria-hidden="true">"</span></label>
+      <span aria-hidden="true">{" /"}&gt;</span>
+    </div>
+    <Button variant="outline" size="icon" data-wear data-look="pencil" data-pause aria-label="Pause the Runner" class="pad shrink-0">
+      <Pause data-when="playing" class="size-4" aria-hidden="true" />
+      <Play data-when="paused" class="size-4" aria-hidden="true" {...{ hidden: true }} />
+    </Button>
+  </div>
+  <p id="look-help" class="sr-only">Type a look, or press the up and down arrows: pencil, riso, paper, comic, blueprint, pixel, cel, oil, line, 3d.</p>
+</div>

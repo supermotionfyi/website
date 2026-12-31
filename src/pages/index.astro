@@ -1,0 +1,126 @@
+---
+import "#src/styles/app.css";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteFooter from "#brand/components/site-footer.astro";
+import Container from "#brand/blocks/site/container.astro";
+import Button from "#brand/starwind/button/Button.astro";
+import CopyRow from "#brand/components/copy-row.astro";
+import Cursor from "#src/components/cursor.astro";
+import Line from "#src/components/line.astro";
+import Title from "#src/components/title.astro";
+import { FILM, HASHES, INSTALL, INSTALL_SOURCE, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
+import site, { REFERENCE, REPO } from "#src/site.ts";
+import { SIZES } from "#runner/lib/camera.ts";
+import { LOOKS } from "#runner/lib/looks.ts";
+
+const wear = { "data-wear": "", "data-look": "pencil" };
+const link = "underline underline-offset-4 decoration-2";
+const copy = "max-w-md text-lg md:text-xl";
+const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-32";
+---
+
+<SiteLayout head={{ title: "Super Motion: write video in TSX", description: site.description }} rhythm="flush" nav={{ ...wear, toggle: false }}>
+  <SiteFooter slot="footer" data-look="line" class="bg-background text-foreground" />
+  <div id="stage" data-wear data-look="pencil"><canvas aria-hidden="true"></canvas></div>
+  <section data-scene="look" class="flex min-h-[130svh] flex-col pt-12 md:pt-24">
+    <Container size="wide" class="flex flex-col items-start gap-6">
+      <Title as="h1" text="Write video in TSX." />
+      <p class={`${copy} strip`} {...wear}><span>Super Motion is a command line tool that renders TSX to finished video. It needs no browser and no Chromium.</span></p>
+      <div class="w-full max-w-md" {...wear}>
+        <CopyRow value={INSTALL} size="control" copy="icon" class="bg-background max-w-full" />
+      </div>
+      <fieldset data-tray="look" class="pad flex max-w-md flex-wrap gap-1 p-2" data-live {...wear}>
+        <legend class="strip-one text-base">Yellow is yours to change. Type a look, or pick one.</legend>
+        {LOOKS.map((look) => <Button variant="ghost" size="sm" class="look-name font-mono" data-pick={look} aria-pressed={look === "pencil" ? "true" : "false"}>{look}</Button>)}
+      </fieldset>
+    </Container>
+  </section>
+
+  <section data-scene="frame" class={shot}>
+    <Container size="wide" class="flex flex-col items-start gap-6">
+      <Title text="A frame is a function of its number." />
+      <p class={`${copy} strip`} {...wear}><span>Drag to another frame and come back. Frame <span data-frame-text>128</span> is the same drawing every time, so eight workers can render a video out of order and still match one.</span></p>
+      <div class="solid pad w-full max-w-xl px-4 py-2" data-tray="frame" data-live {...wear}>
+        <input class="dial" type="range" min="0" max="239" value="128" aria-label="Frame" data-frame-dial />
+        <p class="font-mono text-sm">frame <span data-frame-text>128</span>, fingerprint <output data-hash>computing</output></p>
+      </div>
+      <div class="later max-w-full" {...wear}><CopyRow value={HASHES} size="control" copy="icon" class="bg-background max-w-full" /></div>
+    </Container>
+  </section>
+
+  <section data-scene="gravity" class={shot}>
+    <Container size="wide" class="flex flex-col items-start gap-6">
+      <Title text="Direct it with props." />
+      <div class="solid pad w-full max-w-md px-4 py-2" data-tray="gravity" data-live {...wear}>
+        <input class="dial" type="range" min="-9.8" max="9.8" step="0.1" value="9.8" aria-label="Gravity" data-gravity-dial />
+        <p class="flex justify-between font-mono text-sm"><span>-9.8</span><span>0</span><span>9.8</span></p>
+      </div>
+      <p class={`${copy} strip`} {...wear}><span>Props are ordinary TypeScript, and <code class="font-mono whitespace-nowrap">--props</code> changes them from the command line.</span></p>
+      <p class={`${copy} strip later`} {...wear}><span>A composition can also use <a class={link} href={`${REFERENCE}/audio-captions.md`}>audio and captions</a>, <a class={link} href={`${REFERENCE}/charts-geo.md`}>charts and maps</a>, <a class={link} href={`${REFERENCE}/media-fx.md`}>shaders and effects</a>, <a class={link} href={`${REFERENCE}/three.md`}>3D scenes</a> and <a class={link} href={`${REFERENCE}/physics.md`}>physics</a> (Apple silicon Macs only).</span></p>
+    </Container>
+  </section>
+
+  <section data-scene="size" class={shot}>
+    <Container size="wide" class="flex flex-col items-start gap-6">
+      <Title text="Crop the shot in code." />
+      <div class="pad flex gap-2 p-2" role="group" aria-label="Size" data-tray="size" data-live {...wear}>
+        {Object.keys(SIZES).map((size) => <Button variant="ghost" class="look-name font-mono" data-size={size} aria-pressed={size === "16:9" ? "true" : "false"}>{size}</Button>)}
+      </div>
+      <p class={`${copy} strip later`} {...wear}><span>Start a project in any of the three with <code class="font-mono">supermotion init --format</code>. Write H.264, HEVC, ProRes, VP9, AV1, GIF, WebP, APNG or a single still.</span></p>
+    </Container>
+  </section>
+
+  <section data-scene="agent" class={shot}>
+    <Container size="wide" class="flex flex-col items-start gap-6">
+      <Title text="Or let an agent type it." />
+      <p class={`${copy} strip`} {...wear}><span><code class="font-mono">supermotion skill</code> prints a guide that teaches a coding agent to make videos. <code class="font-mono">supermotion mcp</code> gives it fifteen tools to render stills, check layouts and compare frames.</span></p>
+      <p class={`${copy} strip later`} {...wear}><span><code class="font-mono">supermotion check</code> finds clipped text, low contrast, blank spans and one-frame glitches before anyone watches the video.</span></p>
+    </Container>
+  </section>
+
+  <section id="film" data-scene="ledge" class="flex flex-col pt-[45svh] pb-32">
+    <Container size="wide">
+      <div class="solid mx-auto max-w-5xl" data-ledge data-look="line">
+        <video class="block aspect-video w-full bg-background" controls muted playsinline preload="none" poster={FILM.poster} src={FILM.video} aria-label="Excerpt from the Super Motion launch film"></video>
+        <div class="flex flex-wrap items-baseline justify-between gap-3 bg-background px-6 py-4 text-foreground">
+          <h2 class="text-xl font-semibold">The launch film</h2>
+          <p class="text-muted-foreground">{FILM.note}</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section id="take" data-scene="ledge" class="pt-[45svh]">
+    <div class="solid bg-background py-24 text-foreground" data-ledge data-look="line">
+      <Container size="wide" class="grid gap-16 lg:grid-cols-2">
+        <div class="flex min-w-0 flex-col items-start gap-6">
+          <h2 class="title small">Take this Runner with you.</h2>
+          <p class={copy}>You made this one. The command below renders it to video on your own machine, from the same source this page draws with.</p>
+          <p class="line max-w-full overflow-x-auto text-lg md:text-xl" data-final-line dir="ltr" tabindex="0">&lt;Runner look="<span class="value" data-out="look">pencil</span>" gravity=&lbrace;<span class="value" data-out="gravity">9.8</span>&rbrace; size="<span class="value" data-out="size">16:9</span>" /&gt;</p>
+          <pre class="w-full overflow-x-auto rounded-card border p-4 font-mono text-sm" tabindex="0"><code data-command>git clone https://github.com/supermotionfyi/website
+cd website/runner
+supermotion render video.tsx -o runner.mp4</code></pre>
+          <Button data-copy-command data-live>Copy the commands</Button>
+          <p class="sr-only" role="status" data-copied></p>
+        </div>
+        <div class="flex min-w-0 flex-col items-start gap-6">
+          <h3 class="text-section font-semibold">Install Super Motion</h3>
+          <p>macOS and Linux</p>
+          <CopyRow value={INSTALL} size="control" copy="icon" class="max-w-full" />
+          <p>Windows</p>
+          <CopyRow value={INSTALL_WINDOWS} size="control" copy="icon" class="max-w-full" />
+          <p>From source</p>
+          <CopyRow value={INSTALL_SOURCE} size="control" copy="icon" class="max-w-full" />
+          <p>Then make a project of your own</p>
+          <CopyRow value={START.join(" && ")} size="control" copy="icon" class="max-w-full" />
+          <p class="text-muted-foreground">Super Motion is in development and has no versioned release yet, so the installer fetches the newest build. It is tested on macOS; Linux and Windows are covered by CI only. Encoding uses ffmpeg 9.1 or newer, or the encoder built into your system. MIT licensed, <a class={link} href={REPO}>source on GitHub</a>.</p>
+        </div>
+      </Container>
+    </div>
+  </section>
+  <Line />
+  <Cursor />
+  <script>
+    import "#src/stage/main.ts";
+  </script>
+</SiteLayout>

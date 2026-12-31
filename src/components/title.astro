@@ -1,0 +1,11 @@
+---
+interface Props {
+  text: string;
+  as?: "h1" | "h2";
+}
+const { text, as: Tag = "h2" } = Astro.props;
+---
+
+<Tag class:list={["title", Tag === "h2" && "small"]}>
+  {text.split(" ").map((word) => <Fragment><span data-wear data-look="pencil">{word}</span>{" "}</Fragment>)}
+</Tag>

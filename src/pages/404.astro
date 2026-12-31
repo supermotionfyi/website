@@ -1,0 +1,14 @@
+---
+import "#src/styles/app.css";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import Container from "#brand/blocks/site/container.astro";
+import Button from "#brand/starwind/button/Button.astro";
+---
+
+<SiteLayout head={{ title: "Page not found, Super Motion", description: "There is no page at this address.", noindex: true, image: { src: "/og-404.png", width: 1200, height: 630, alt: "The Runner at frame 404, which does not exist." } }} nav={{ toggle: false }}>
+  <Container size="wide" class="flex flex-col items-start gap-6">
+    <h1 class="title small">No frame here.</h1>
+    <p class="text-lg">There is no page at this address.</p>
+    <Button href="/">Back to the Runner</Button>
+  </Container>
+</SiteLayout>
