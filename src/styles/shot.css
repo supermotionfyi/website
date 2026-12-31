@@ -737,3 +737,50 @@ html[data-flat] #finale::before {
   object-fit: contain;
   cursor: auto;
 }
+
+@media print {
+  #stage,
+  #line,
+  #cursor,
+  #finale,
+  [data-live],
+  .play,
+  [data-slot="nav-bar"] {
+    display: none !important;
+  }
+
+  section[data-scene] {
+    min-height: 0;
+    padding-block: 1.5rem;
+  }
+
+  section[data-scene] .solid {
+    padding-block: 0;
+  }
+
+  .later {
+    margin-top: 0;
+  }
+
+  [data-under] {
+    opacity: 1;
+  }
+
+  .title,
+  .title [data-look][data-look] {
+    color: var(--text);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    font-size: 2.5rem;
+  }
+
+  .pad,
+  .strip {
+    text-shadow: none;
+  }
+
+  .lane .run {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

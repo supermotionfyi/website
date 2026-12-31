@@ -8,12 +8,14 @@ import Bench from "#src/components/bench.astro";
 import Command from "#src/components/command.astro";
 import Cursor from "#src/components/cursor.astro";
 import Finale from "#src/components/finale.astro";
+import Fonts from "#src/components/fonts.astro";
 import Line from "#src/components/line.astro";
 import Title from "#src/components/title.astro";
 import Play from "@lucide/astro/icons/play";
 import { published } from "#src/lib/bench.ts";
 import { FILM, HASHES, INSTALL, INSTALL_SHORT, INSTALL_SOURCE, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
-import site, { REFERENCE, REPO } from "#src/site.ts";
+import { HOME } from "#src/lib/structured.ts";
+import site, { HEAD_PALETTE, REFERENCE, REPO } from "#src/site.ts";
 import { SIZES } from "#runner/lib/camera.ts";
 import { LOOKS } from "#runner/lib/looks.ts";
 
@@ -24,7 +26,8 @@ const copy = "max-w-md text-lg md:text-xl";
 const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
 ---
 
-<SiteLayout head={{ title: "Super Motion: write video in TSX", description: site.description }} rhythm="flush" nav={{ ...wear, toggle: false }}>
+<SiteLayout head={{ title: "Super Motion: write video in TSX", description: site.description, structuredData: HOME, palette: HEAD_PALETTE }} rhythm="flush" nav={{ ...wear, toggle: false }}>
+  <Fonts slot="head" />
   <Fragment slot="footer">
     <SiteFooter {...wear} class="bg-background text-foreground" />
     <Finale />
@@ -111,7 +114,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
       <Container size="wide" class="grid gap-16 lg:grid-cols-2">
         <div class="flex min-w-0 flex-col items-start gap-6">
           <Title text="Take this Runner with you." />
-          <p class={copy}>This is the one on your screen. Click its values to change it. With Super Motion installed, the commands below render it to video from the same source this page draws with.</p>
+          <p class={copy}>This is the one on your screen. <span data-live>Click its values to change it. </span>With Super Motion installed, the commands below render it to video from the same source this page draws with.</p>
           <div class="line final" dir="ltr">&lt;Runner<br />&nbsp;&nbsp;look="<button type="button" class="value" data-turn="look" aria-label="pencil, change look"><span data-out="look">pencil</span></button>"<br />&nbsp;&nbsp;gravity=&lbrace;<button type="button" class="value" data-turn="gravity" aria-label="9.8, change gravity"><span data-out="gravity">9.8</span></button>&rbrace;<br />&nbsp;&nbsp;size="<button type="button" class="value" data-turn="size" aria-label="16:9, change size"><span data-out="size">16:9</span></button>"<br />/&gt;</div>
           <pre class="w-full rounded-card border p-4 whitespace-pre-wrap wrap-anywhere font-mono text-xs md:text-sm"><code data-command>git clone https://github.com/supermotionfyi/website
 cd website/runner

@@ -1,0 +1,6 @@
+---
+import mono from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
+import sans from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
+---
+
+{[sans, mono].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}

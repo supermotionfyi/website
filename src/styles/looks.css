@@ -135,3 +135,19 @@
   --ink: #fff6df;
   --side: #8e2a22;
 }
+
+@media print {
+  :root,
+  [data-look][data-look] {
+    color-scheme: light;
+    --world: #fff;
+    --text: #000;
+    --soft: #222;
+    --ink: #000;
+    --edge: #999;
+    --side: #999;
+    --background: #fff;
+    --foreground: #000;
+    --muted-foreground: #333;
+  }
+}

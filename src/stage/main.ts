@@ -36,8 +36,18 @@ let edges: { el: HTMLElement; x: number }[] = [];
 let tearing: Look | undefined;
 let covered = false;
 
+function tint(bar: HTMLElement) {
+  const color = getComputedStyle(bar).getPropertyValue("--world").trim();
+  for (const meta of all<HTMLMetaElement>('meta[name="theme-color"]')) {
+    meta.content = color;
+    Object.assign(meta.dataset, { dark: color, light: color });
+  }
+}
+
 function flip(el: HTMLElement, look: Look) {
-  if (el.dataset.look !== look) el.dataset.look = look;
+  if (el.dataset.look === look) return;
+  el.dataset.look = look;
+  if (el.dataset.slot === "nav-bar") tint(el);
 }
 
 function onTear(x: number, to: Look) {

@@ -3,6 +3,8 @@ import { defineSite } from "@hmziqrs/brand-core/site";
 export const REPO = "https://github.com/SuperNSH/supermotion";
 export const REFERENCE = `${REPO}/tree/master/skills/supermotion/reference`;
 
+export const HEAD_PALETTE = ":root{--background:#16161a}";
+
 export default defineSite({
   id: "supermotion-fyi",
   url: "https://supermotion.fyi",
