@@ -1,0 +1,28 @@
+{
+  "entry": "video.tsx",
+  "nsh": ">=0.9.0",
+  "resolve": {
+    "alias": {
+      "supermotion": "./.supermotion/supermotion/index.tsx",
+      "supermotion/player": "./.supermotion/supermotion/player.tsx"
+    }
+  },
+  "capabilities": {
+    "clipboard": true,
+    "audio": true,
+    "fs": {
+      "read": ["."],
+      "write": ["."]
+    },
+    "process": {
+      "execute": ["supermotion"],
+      "env": ["FFMPEG", "FFPROBE"]
+    },
+    "application": true,
+    "picker": true,
+    "notifications": true,
+    "openUrl": {
+      "schemes": ["vscode", "cursor", "zed"]
+    }
+  }
+}
