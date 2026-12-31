@@ -198,6 +198,7 @@ const seen = new Set<Prop>(["look"]);
 const grounded = (name: SceneName) => name === "ledge" || name === "finale";
 const finale = one("#finale");
 const take = one("#take [data-ledge]");
+const panels = all(".bench[data-ledge]");
 const texts = all("section[data-scene]:not([data-scene=ledge]) :is(.title, p, [data-slot=copy-row])");
 const SHAPES = Object.keys(SIZES).filter(isSize);
 const PULLS = [9.8, 4, 1.6, -9.8];
@@ -245,7 +246,7 @@ function yieldToLine() {
 function stand(name: SceneName) {
   if (!stage) return;
   const open = finale.getBoundingClientRect().top, shut = take.getBoundingClientRect().top <= 0;
-  covered = shut && open >= innerHeight;
+  covered = (shut && open >= innerHeight) || panels.some((el) => el.getBoundingClientRect().top <= 0 && el.getBoundingClientRect().bottom >= innerHeight);
   const ledge = ledges.map((el) => el.getBoundingClientRect().top).find((top) => top > innerHeight * 0.12) ?? innerHeight * 1.4;
   stage.ledge = grounded(name) ? Math.min(innerHeight * 1.4, ledge) : undefined;
   stage.dusk = shut ? [open, Math.min(420, innerHeight * 0.46)] : [0, 0];

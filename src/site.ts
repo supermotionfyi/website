@@ -14,6 +14,7 @@ export default defineSite({
   description: "Super Motion renders TSX to finished video from the command line, without a browser or Chromium. The same input gives the same frames.",
   nav: [
     { label: "The film", href: "/#film", current: false },
+    { label: "Benchmarks", href: "/#benchmarks", current: false },
     { label: "Install", href: "/#take", current: false },
     { label: "Reference", href: REFERENCE },
   ],

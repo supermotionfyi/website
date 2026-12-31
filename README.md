@@ -55,6 +55,14 @@ The Runner is one example. A composition can be about anything.
 
 ## Benchmarks
 
-The page has a benchmarks section that is switched off. It reads `src/data/benchmarks.json` and appears only when `published` is `true`. The build then stops unless every tool has one result for every scene and track.
+The benchmarks section reads `src/data/benchmarks.json`. It is on the page while `published` is `true`; to take it off, set that to `false` and remove its link from `src/site.ts`. The build stops unless every tool has one result for every scene and track, and one `setup` entry.
 
-A result that worked has `status` `ok`, `version` and `seconds` with `median`, `min` and `max`. `cold`, `compile` (both in seconds), `memory` (in MB), `encoder` and `note` are optional. One that did not has `status` `failed`, `unsupported` or `invalid`, and a `note` that says what happened. Tools are listed from fastest to slowest in each scene. The measuring rules are in [supermotionfyi/benchmarks](https://github.com/supermotionfyi/benchmarks).
+A result that worked has `status` `ok`, `version` and `seconds` with `median`, `min` and `max`. `cold`, `compile` (both in seconds), `memory` (in MB), `encoder` and `note` are optional. One that did not has `status` `failed`, `unsupported` or `invalid`, and a `note` that says what happened. Tools are listed from fastest to slowest in each scene. The totals and the sentence that names the fastest tool are worked out from the file.
+
+Each `setup` entry has the `tool` and these fields:
+
+- `install`: seconds to install from an empty folder, first compile included
+- `recompile`: extra seconds to compile after changing one line, or `null` if the tool has no compile step. The page then says "no compile step", and the build stops if one of that tool's results has a `compile` time.
+- `disk_gb`: disk space after the install, in GB
+
+The measuring rules are in [supermotionfyi/benchmarks](https://github.com/supermotionfyi/benchmarks).

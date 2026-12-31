@@ -84,12 +84,15 @@
   background: repeating-linear-gradient(-55deg, var(--border) 0 2px, transparent 2px 10px);
 }
 
-.lane :is(.time, .who) span,
+.lane .time span,
 .lane .more {
   color: var(--muted-foreground);
 }
 
 .lane .time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
   grid-column: 1 / -1;
   font-family: var(--font-mono);
 }
@@ -104,7 +107,7 @@
   }
 
   .lane {
-    grid-template-columns: 11rem 1fr 14rem;
+    grid-template-columns: 8rem 1fr 15rem;
   }
 
   .lane :is(.run, .time) {
@@ -112,7 +115,7 @@
   }
 
   .lane .time {
-    text-align: end;
+    justify-content: space-between;
   }
 
   .lane .more {

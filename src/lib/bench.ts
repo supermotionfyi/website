@@ -6,6 +6,7 @@ export type Result = { scene: string; track: string; tool: string; version: stri
   | { status: "ok"; seconds: Spread; cold?: number; compile?: number; memory?: number; note?: string }
   | { status: "failed" | "unsupported" | "invalid"; note: string }
 );
+export type Setup = { tool: string; install: number; recompile: number | null; disk_gb: number };
 export type Benchmarks = {
   published: boolean;
   repository: string;
@@ -14,6 +15,7 @@ export type Benchmarks = {
   tracks: (Named & { about: string })[];
   scenes: (Named & { about: string })[];
   results: Result[];
+  setup: Setup[];
 };
 
 const all = data as unknown as Benchmarks;
@@ -32,16 +34,65 @@ function verify(scene: string, track: string, tool: string) {
   if (wrong) throw new Error(where + wrong);
 }
 
+function verifySetup(tool: string) {
+  const found = all.setup.filter((s) => s.tool === tool), [setup] = found, where = "benchmarks.json: setup / " + tool + " ";
+  if (!setup || found.length > 1) throw new Error(where + "needs exactly one entry");
+  if (!(setup.install > 0 && setup.disk_gb > 0)) throw new Error(where + "needs install and disk_gb");
+  if (setup.recompile !== null && !(setup.recompile > 0)) throw new Error(where + "needs recompile in seconds, or null for no compile step");
+  if (setup.recompile === null && all.results.some((r) => r.tool === tool && r.status === "ok" && r.compile !== undefined))
+    throw new Error(where + "has no compile step, but a result has a compile time");
+}
+
 export function published(): Benchmarks | undefined {
   if (!all.published) return undefined;
   if (!all.machine) throw new Error("benchmarks.json: name the machine");
   for (const scene of all.scenes) for (const track of all.tracks) for (const tool of all.tools) verify(scene.id, track.id, tool.id);
+  for (const tool of all.tools) verifySetup(tool.id);
   return all;
 }
 
 const time = (result: Result) => (result.status === "ok" ? result.seconds.median : Infinity);
+const byTime = (a: number, b: number) => (a === b ? 0 : a - b);
+const named = (from: Benchmarks, id: string) => from.tools.find((tool) => tool.id === id)?.name ?? id;
+const share = (value: number, most: number) => (value / most) * 100 + "%";
+
 export function lanes(from: Benchmarks, scene: string, track: string) {
-  const rows = from.results.filter((r) => r.scene === scene && r.track === track).toSorted((a, b) => (time(a) === time(b) ? 0 : time(a) - time(b)));
+  const rows = from.results.filter((r) => r.scene === scene && r.track === track).toSorted((a, b) => byTime(time(a), time(b)));
   const longest = Math.max(...rows.map((r) => (r.status === "ok" ? r.seconds.max : 0)));
-  return rows.map((row) => ({ row, name: from.tools.find((tool) => tool.id === row.tool)?.name ?? row.tool, at: (seconds: number) => (seconds / longest) * 100 + "%" }));
+  return rows.map((row) => ({ row, name: named(from, row.tool), at: (seconds: number) => share(seconds, longest) }));
 }
+
+export function totals(from: Benchmarks, track: string) {
+  const rows = from.tools.map(({ id, name }) => {
+    const own = from.results.filter((r) => r.tool === id && r.track === track);
+    return { tool: id, name, seconds: own.reduce((sum, r) => sum + time(r), 0), compile: own.reduce((sum, r) => sum + (r.status === "ok" ? (r.compile ?? 0) : 0), 0) };
+  }).toSorted((a, b) => byTime(a.seconds, b.seconds));
+  const longest = Math.max(...rows.map((r) => r.seconds).filter(Number.isFinite));
+  return rows.map((row) => ({ ...row, width: Number.isFinite(row.seconds) ? share(row.seconds, longest) : undefined }));
+}
+
+export function winners(from: Benchmarks, track: string) {
+  const list = new Intl.ListFormat("en-GB");
+  const won = from.tools.map(({ id, name }) => ({ name, scenes: from.scenes.filter((scene) => {
+    const [first] = lanes(from, scene.id, track);
+    return first?.row.tool === id && first.row.status === "ok";
+  }).map((scene) => scene.name) }));
+  return won.filter((w) => w.scenes.length > 0).map((w) => w.name + " is fastest in " + list.format(w.scenes) + ".").join(" ");
+}
+
+const COSTS = [
+  { key: "install", name: "Install", about: "From an empty folder to ready to render, with the first compile included.", unit: "s" },
+  { key: "recompile", name: "Compile again", about: "Extra time to compile after changing one line.", unit: "s" },
+  { key: "disk_gb", name: "Disk space", about: "Used after the install.", unit: "GB" },
+] as const;
+export const costs = (from: Benchmarks) =>
+  COSTS.map(({ key, name, about, unit }) => {
+    const rows = from.setup.toSorted((a, b) => (a[key] ?? 0) - (b[key] ?? 0)), most = Math.max(...rows.map((r) => r[key] ?? 0));
+    return { name, about, rows: rows.map((r) => {
+      const value = r[key];
+      return { tool: r.tool, name: named(from, r.tool), text: value === null ? "no compile step" : value + " " + unit, width: value === null ? undefined : share(value, most) };
+    }) };
+  });
+
+export const versions = (from: Benchmarks) =>
+  from.tools.map(({ id, name }) => name + " " + [...new Set(from.results.filter((r) => r.tool === id).map((r) => r.version))].join(" and ")).join(", ");

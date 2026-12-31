@@ -1,37 +1,56 @@
 ---
 import "#src/styles/bench.css";
 import Container from "#brand/blocks/site/container.astro";
+import Lane from "#src/components/lane.astro";
 import Title from "#src/components/title.astro";
-import { lanes, type Benchmarks, type Result } from "#src/lib/bench.ts";
+import { costs, lanes, totals, versions, winners, type Benchmarks, type Result } from "#src/lib/bench.ts";
 
 interface Props {
   data: Benchmarks;
 }
 const { data } = Astro.props;
 const WORDS = { failed: "Failed", unsupported: "Not supported", invalid: "Invalid" };
-const s = (value: number) => value.toFixed(value < 10 ? 2 : 1) + " s";
-const extras = (row: Result) =>
-  row.status !== "ok" ? [] : [
+const link = "underline decoration-2 underline-offset-4";
+const s = (value: number) => value.toFixed(2) + " s";
+const about = (row: Result) =>
+  (row.status !== "ok" ? [row.note] : [
     row.cold !== undefined && "first run " + s(row.cold),
-    row.compile !== undefined && "compile " + s(row.compile),
-    row.memory !== undefined && "peak memory " + Math.round(row.memory) + " MB",
-  ].filter(Boolean);
+    row.memory !== undefined && "peak memory " + (row.memory / 1000).toFixed(1) + " GB",
+    row.compile !== undefined && s(row.compile) + " of the time is its compile check",
+    row.encoder?.endsWith("faster") && "x264 preset faster",
+    row.note,
+  ]).filter(Boolean).join(", ");
 ---
 
 <section id="benchmarks" data-scene="ledge" class="pt-[45svh]">
-  <div class="solid bench bg-background py-24 text-foreground" data-ledge data-wear data-look="pencil">
+  <div class="solid bench bg-background py-24 text-foreground" data-ledge data-wear data-look="pencil" data-small>
     <Container size="wide" class="flex flex-col gap-12">
-      <div class="flex flex-col items-start gap-6">
-        <Title text="Same scenes, same clock." />
-        <p class="max-w-xl text-lg">The bar is the median time from launch to a finished file, so shorter is faster. The bracket runs from the fastest run to the slowest.</p>
-        <fieldset class="line final" dir="ltr">
-          <legend class="sr-only">Settings used by every tool</legend>
-          <span aria-hidden="true">track="</span>{data.tracks.map((track, i) => <label class="track"><input type="radio" name="track" value={track.id} checked={i === 0} data-track={i} /><span>{track.name}</span></label>)}<span aria-hidden="true">"</span>
-        </fieldset>
+      <div class="grid items-end gap-x-16 gap-y-6 lg:grid-cols-2">
+        <Title text="How long a render takes." />
+        <div class="flex max-w-xl flex-col gap-4">
+          <p class="text-lg">The Super Motion project runs this benchmark. The rules, scripts and raw logs are in the <a class={link} href={data.repository}>benchmarks repository</a>, and corrections are welcome.</p>
+          <p>Each bar is the median time from starting the command to a finished file, so shorter is faster. The bracket runs from the fastest run to the slowest. <a class={link} href="#setup">Setup time and disk space</a> are measured separately.</p>
+          <p>HyperFrames encodes with the x264 preset <code class="font-mono">faster</code>, because it has no setting for it. The others use <code class="font-mono">medium</code>, which is more work.</p>
+        </div>
       </div>
+      <fieldset class="line final" dir="ltr">
+        <legend class="sr-only">Settings</legend>
+        <span aria-hidden="true">settings="</span>{data.tracks.map((track, i) => <label class="track"><input type="radio" name="track" value={track.id} checked={i === 0} data-track={i} /><span>{track.name}</span></label>)}<span aria-hidden="true">"</span>
+      </fieldset>
       {data.tracks.map((track, i) => (
         <div class="heats" data-heats={i}>
-          <p class="text-muted-foreground">{track.about}</p>
+          <p class="max-w-xl text-lg">{track.about} {winners(data, track.id)}</p>
+          <article class="heat">
+            <header>
+              <h3 class="text-xl font-semibold">All scenes</h3>
+              <p class="text-muted-foreground">The medians below, added together.</p>
+            </header>
+            <ol>
+              {totals(data, track.id).map((row) => (
+                <Lane tool={row.tool} name={row.name} width={row.width} broken={!row.width} text={row.width ? row.seconds.toFixed(1) + " s" : "No total"} more={row.width && row.compile > 0 ? (row.seconds - row.compile).toFixed(1) + " s without its compile check" : undefined} />
+              ))}
+            </ol>
+          </article>
           {data.scenes.map((scene) => (
             <article class="heat">
               <header>
@@ -39,32 +58,32 @@ const extras = (row: Result) =>
                 <p class="text-muted-foreground">{scene.about}</p>
               </header>
               <ol>
-                {lanes(data, scene.id, track.id).map(({ row, name, at }) => (
-                  <li class="lane" data-tool={row.tool} data-status={row.status}>
-                    <p class="who"><strong>{name}</strong> <span>{row.version}</span></p>
-                    {row.status === "ok" ? (
-                      <Fragment>
-                        <div class="run" aria-hidden="true">
-                          <i class="bar" style={{ width: at(row.seconds.median) }}></i>
-                          <i class="spread" style={{ left: at(row.seconds.min), width: at(row.seconds.max - row.seconds.min) }}></i>
-                        </div>
-                        <p class="time"><strong>{s(row.seconds.median)}</strong> <span>{s(row.seconds.min)} to {s(row.seconds.max)}</span></p>
-                      </Fragment>
-                    ) : (
-                      <Fragment>
-                        <div class="run broken" aria-hidden="true"></div>
-                        <p class="time"><strong>{WORDS[row.status]}</strong></p>
-                      </Fragment>
-                    )}
-                    {(row.note ?? row.encoder ?? extras(row)[0]) && <p class="more">{[row.encoder, ...extras(row), row.note].filter(Boolean).join(", ")}</p>}
-                  </li>
+                {lanes(data, scene.id, track.id).map(({ row, name, at }) => row.status === "ok" ? (
+                  <Lane tool={row.tool} name={name} width={at(row.seconds.median)} spread={{ left: at(row.seconds.min), width: at(row.seconds.max - row.seconds.min) }} text={s(row.seconds.median)} range={row.seconds.min.toFixed(2) + " to " + row.seconds.max.toFixed(2)} more={about(row)} />
+                ) : (
+                  <Lane tool={row.tool} name={name} broken text={WORDS[row.status]} more={about(row)} />
                 ))}
               </ol>
             </article>
           ))}
         </div>
       ))}
-      <p class="max-w-xl">Super Motion's own project ran these on {data.machine}. The rules, scripts and raw logs are in the <a class="underline decoration-2 underline-offset-4" href={data.repository}>benchmarks repository</a>, and corrections are welcome.</p>
+      <div id="setup" class="grid gap-12 pt-12">
+        <div class="flex flex-col gap-6">
+          <Title text="Before the first render." />
+          <p class="max-w-xl text-lg">An FFrames video is a Rust program, so it has to be compiled before it can render. The other three have no compile step.</p>
+        </div>
+        {costs(data).map((cost) => (
+          <article class="heat">
+            <header>
+              <h3 class="text-xl font-semibold">{cost.name}</h3>
+              <p class="text-muted-foreground">{cost.about}</p>
+            </header>
+            <ol>{cost.rows.map((row) => <Lane {...row} />)}</ol>
+          </article>
+        ))}
+      </div>
+      <p class="max-w-3xl text-muted-foreground">Measured on {data.machine}. Versions: {versions(data)}.</p>
     </Container>
   </div>
 </section>
