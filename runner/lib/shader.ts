@@ -51,6 +51,21 @@ float tear(float y){
   float b=i<1.0?-34.0:i<2.0?30.0:i<3.0?-16.0:i<4.0?52.0:i<5.0?8.0:i<6.0?-40.0:i<7.0?22.0:-12.0;
   return mix(a*1.6-(i-4.0)*26.0,b*1.6-(i-3.0)*26.0,f);
 }
+float b2(vec2 a){ a=floor(a); return fract(a.x/2.0+a.y*a.y*0.75); }
+float b8(vec2 a){ return (b2(a*0.25)*0.25+b2(a*0.5))*0.25+b2(a); }
+vec3 melt(vec3 c, vec2 raw){
+  vec2 q=floor(raw/9.0), m=(q+0.5)*9.0;
+  float y=(m.y-dusk.x)/dusk.y, t=cam.x*0.00055, u=m.x/res.x;
+  if(y<=0.0) return panel;
+  float wave=0.16*sin(u*9.0+t)+0.12*sin(u*23.0-y*7.0+t*1.7)+0.08*sin((u+y)*31.0-t*2.6);
+  float warm=exp(-dot(m-dusk.zw,m-dusk.zw)/52000.0);
+  float v=pow(max(0.0,1.0-y),1.5)*1.08+wave*(1.0-y)*step(y,1.0);
+  vec2 o=abs(raw-m);
+  float lit=step(b8(q)+0.01,v-warm*0.9), hot=step(b8(q)+0.03,warm*0.8*(1.0-smoothstep(0.7,1.3,y)))*step(max(o.x,o.y),3.0);
+  float s=v>0.92?4.6:3.6;
+  c=mix(c,panel,lit*step(max(o.x,o.y),s));
+  return mix(c,vec3(1.0,0.824,0.247),hot);
+}
 vec4 paint(vec2 raw){
   float e=raw.x-cut.x-tear(raw.y), a0=cut.y>0.5?smoothstep(-1.0,1.0,e):1.0;
   if(a0<=0.0){ float w=smoothstep(-64.0,0.0,e); return vec4(0.0,0.0,0.0,0.42*w*w); }
@@ -88,11 +103,12 @@ vec4 paint(vec2 raw){
     float fallen=smoothstep(60.0,0.0,side-6.0)*0.6;
     c=mix(mix(c,vec3(1.0),smoothstep(-5.0,-4.0,side)),night*(1.0-fallen),smoothstep(-0.5,0.5,side));
   }
+  if(dusk.y>0.0) c=melt(c,raw);
   if(cut.y>0.5) c=mix(vec3(1.0,0.965,0.875),c,smoothstep(27.0,29.0,e));
   return vec4(clamp(c,0.0,1.0)*a0,a0);
 }`;
 
-export const UNIFORMS = [["vec2","res"],["vec2","mid"],["float","fit"],["vec4","cam"],["float","speed"],["vec2","hip"],["vec2","cut"],["float","roll"],["vec4","hole"],["float","bow"],["float","framed"],["vec3","ghost"],["float","sun"],["float","lift"],["float","texel"]] as const;
+export const UNIFORMS = [["vec2","res"],["vec2","mid"],["float","fit"],["vec4","cam"],["float","speed"],["vec2","hip"],["vec2","cut"],["float","roll"],["vec4","hole"],["float","bow"],["float","framed"],["vec3","ghost"],["float","sun"],["float","lift"],["float","texel"],["vec4","dusk"],["vec3","panel"]] as const;
 const declared = UNIFORMS.map(([type, name]) => `uniform ${type} ${name};`).join("\n");
 const body = (look: Medium) => [NOISE, SKIN, SOFT, PAINT].join("\n").replace(/\bID\b/g, String(shaderId(look)));
 

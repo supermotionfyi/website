@@ -26,6 +26,7 @@ export class Stage {
   scrubbing = false;
   scene: SceneName = "look";
   ledge: number | undefined;
+  dusk: [number, number] = [0, 0];
   pointer: P | undefined;
   readonly still: boolean;
   private readonly painter: Painter;
@@ -33,6 +34,7 @@ export class Stage {
   private tear: Tear | undefined;
   private queue: Medium | undefined;
   private action: { kind: ActionKind; t: number } | undefined;
+  private readonly panels = new Map<Medium, number[]>();
   private offset = 0;
   private shift = 0;
   private goal: number | undefined;
@@ -208,7 +210,7 @@ export class Stage {
   }
 
   private rollTo() {
-    return this.gravity < 0 && this.scene !== "ledge" && this.scene !== "size" ? Math.PI : 0;
+    return this.gravity < 0 && !["ledge", "finale", "size"].includes(this.scene) ? Math.PI : 0;
   }
 
   screen(p: P): P {
@@ -260,6 +262,7 @@ export class Stage {
       mid: [w / 2, h / 2], fit, cam, hip, roll: this.roll, speed: pace, hole: this.box,
       bow: this.bow.x, framed: this.framed > 0.02 ? 1 : 0, sun, lift: Math.max(0, 1 - Math.max(0, -414 - body.y) / 420),
     };
+    const dusk = this.horizon();
     const paint = (look: Medium, cut: P) => {
       const { batch } = this.painter;
       batch.size = 0;
@@ -268,7 +271,7 @@ export class Stage {
       if (this.open > 0.04) {
         drawFigure(batch, build(body.pose, hip, z), look, z, look === "3d" ? this.lamp(hip) : undefined);
       }
-      this.painter.paint(look, { ...shared, cut }, [w, h], cut[1] > 0);
+      this.painter.paint(look, { ...shared, cut, dusk, panel: this.panel(look) }, [w, h], cut[1] > 0);
     };
     if (this.tear) this.rip(this.tear, dt, w, paint);
     else paint(this.look, [0, 0]);
@@ -285,6 +288,24 @@ export class Stage {
     this.tear = undefined;
     this.hooks.onTear(-1e4, tear.to);
     this.next();
+  }
+
+  private horizon() {
+    const { unit } = virtual(this.width, this.height), [x, y] = this.pointer ?? [-9999, -9999];
+    return [this.dusk[0] / unit, this.dusk[1] / unit, x, y];
+  }
+
+  private panel(look: Medium) {
+    const kept = this.panels.get(look);
+    if (kept) return kept;
+    const probe = document.createElement("i");
+    probe.dataset.look = look;
+    probe.style.color = "var(--world)";
+    this.canvas.after(probe);
+    const made = (getComputedStyle(probe).color.match(/[\d.]+/g) ?? []).slice(0, 3).map((v) => Number(v) / 255);
+    probe.remove();
+    this.panels.set(look, made);
+    return made;
   }
 
   private lamp(hip: P): [number, number, number] | undefined {
@@ -326,7 +347,7 @@ export class Stage {
     const { w, h, unit } = virtual(this.width, this.height);
     const q: P = [p[0] / unit, p[1] / unit];
     this.pointer = q;
-    if (this.scene !== "look" && this.scene !== "agent" && this.scene !== "gravity") return;
+    if (!["look", "agent", "gravity", "finale"].includes(this.scene)) return;
     const { foot } = lens(this.shot, w, h, 0), near: P = this.rollTo() ? [2 * foot[0] - q[0], h - q[1]] : q;
     const dx = near[0] - foot[0], up = (foot[1] - near[1]) / this.shot.z;
     if (speed < 260 || Math.abs(dx) > 230 * this.shot.z || up < 0 || up > 900) return;

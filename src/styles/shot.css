@@ -13,6 +13,14 @@ html[data-cursor="yours"] * {
   cursor: none;
 }
 
+html[data-cursor="yours"] [data-look-input] {
+  cursor: text;
+}
+
+html:has([data-look-input]:hover) #cursor {
+  opacity: 0;
+}
+
 #stage {
   position: fixed;
   inset: 0;
@@ -534,6 +542,67 @@ section[data-scene] [data-wear],
   pointer-events: auto;
 }
 
+#finale {
+  position: relative;
+  height: 96svh;
+  overflow: hidden;
+}
+
+.giant {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 16.4vw;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+.giant [data-ledge] {
+  height: 0.62em;
+  line-height: 0.9em;
+  -webkit-text-stroke: 0.035em var(--side);
+  paint-order: stroke fill;
+  text-shadow: 0.012em 0.012em 0 var(--side), 0.024em 0.024em 0 var(--side), 0.036em 0.036em 0 var(--side);
+}
+
+.giant [data-ledge]::first-line {
+  line-height: 0.36em;
+}
+
+[data-dot] {
+  position: relative;
+  width: 0.2em;
+  height: 0.2em;
+  margin: 0 0 0.12em 0.07em;
+  background: var(--cursor);
+  box-shadow: 0.012em 0.012em 0 0.01em var(--side);
+}
+
+[data-dot]::before {
+  content: "";
+  position: absolute;
+  inset: -0.9rem;
+}
+
+@media (width < 48rem) {
+  #finale {
+    height: 80svh;
+  }
+}
+
+[data-dot]:focus-visible {
+  outline: 0.02em solid var(--ink);
+  outline-offset: 0.02em;
+}
+
+html[data-flat] #finale {
+  height: 60svh;
+}
+
 [data-dock] {
   display: flex;
   min-width: 0;
@@ -596,5 +665,14 @@ section[data-scene] [data-wear],
   #cursor,
   [data-live] {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #line,
+  #line *,
+  #stage *,
+  #cursor {
+    transition: none !important;
   }
 }

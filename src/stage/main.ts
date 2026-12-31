@@ -193,8 +193,11 @@ copyButton.addEventListener("click", () => void copy(copyButton));
 const trays = all("[data-tray]");
 one("[data-dock]").append(...trays);
 
-const sections = all("section[data-scene]");
+const sections = all(":is(section, #finale)[data-scene]");
 const seen = new Set<Prop>(["look"]);
+const grounded = (name: SceneName) => name === "ledge" || name === "finale";
+const finale = one("#finale");
+const take = one("#take [data-ledge]");
 const texts = all("section[data-scene]:not([data-scene=ledge]) :is(.title, p, [data-slot=copy-row])");
 const SHAPES = Object.keys(SIZES).filter(isSize);
 const PULLS = [9.8, 4, 1.6, -9.8];
@@ -203,29 +206,41 @@ const turns: Record<string, () => void> = {
   gravity: () => setGravity(PULLS[(PULLS.indexOf(state.gravity) + 1) % PULLS.length] ?? 9.8),
   size: () => setSize(SHAPES[(SHAPES.indexOf(state.size) + 1) % SHAPES.length] ?? "16:9"),
 };
+one("[data-dot]").addEventListener("click", () => {
+  stop();
+  cursor.tap();
+  setLook(step(1));
+});
 for (const button of all("[data-turn]"))
   button.addEventListener("click", () => {
     stop();
     const name = button.dataset.turn as Prop;
     turns[name]?.();
-    button.setAttribute("aria-label", `Change ${name}, now ${state[name]}`);
+    button.setAttribute("aria-label", `${state[name]}, change ${name}`);
   });
 const roof = one("#line .line");
 function yieldToLine() {
   const top = Math.min(roof.getBoundingClientRect().top, one("[data-dock]").getBoundingClientRect().top) - 4;
-  for (const el of texts) el.toggleAttribute("data-under", scene !== "ledge" && el.getBoundingClientRect().bottom > top);
+  for (const el of texts) el.toggleAttribute("data-under", !grounded(scene) && el.getBoundingClientRect().bottom > top);
+}
+function stand(name: SceneName) {
+  if (!stage) return;
+  const open = finale.getBoundingClientRect().top, shut = take.getBoundingClientRect().top <= 0;
+  covered = shut && open >= innerHeight;
+  const ledge = ledges.map((el) => el.getBoundingClientRect().top).find((top) => top > innerHeight * 0.12) ?? innerHeight * 1.4;
+  stage.ledge = grounded(name) ? Math.min(innerHeight * 1.4, ledge) : undefined;
+  stage.dusk = shut ? [open, Math.min(300, innerHeight * 0.34)] : [0, 0];
+  stage.show(!document.hidden && !covered);
 }
 function survey() {
   const middle = innerHeight * 0.5;
   const current = sections.findLast((el) => el.getBoundingClientRect().top < middle) ?? sections[0];
   const next = (current?.dataset.scene ?? "look") as SceneName;
-  const ledge = next === "ledge" ? ledges.map((el) => el.getBoundingClientRect().top).filter((top) => top > innerHeight * 0.12).at(0) : undefined;
-  if (stage) stage.ledge = next === "ledge" ? Math.min(innerHeight * 1.4, ledge ?? innerHeight * 1.4) : undefined;
-  covered = (ledges.at(-1)?.getBoundingClientRect().top ?? 1) <= 0;
-  stage?.show(!document.hidden && !covered);
+  stand(next);
   if (next !== scene) enter(next);
   else if (still) stage?.refresh();
   yieldToLine();
+  if (scene === "finale") rest();
 }
 
 const SIZES_OF_LINE = ["", "", "3rem", "2.5rem", "2rem"];
@@ -254,12 +269,12 @@ function cue(last: SceneName) {
 }
 
 function enter(next: SceneName) {
-  const last = scene, away = next === "ledge";
+  const last = scene, away = grounded(next);
   scene = next;
   document.documentElement.dataset.scene = next;
   line.toggleAttribute("data-away", away);
   line.inert = away;
-  dress(next === "agent" || next === "ledge" ? "look" : next);
+  dress(next === "agent" || grounded(next) ? "look" : next);
   cue(last);
   rest();
   if (last === "agent") giveBack();
@@ -271,6 +286,11 @@ function enter(next: SceneName) {
 function rest() {
   const field = scene === "look" || scene === "agent" ? lookInput : scene === "frame" ? frameInput : scene === "gravity" ? gravityInput : scene === "size" ? sizeInput : undefined;
   if (!field) {
+    if (scene === "finale") {
+      const dot = one("[data-dot]").getBoundingClientRect();
+      cursor.fly(dot.left + dot.width * 0.6, dot.top + dot.height * 0.5, 0.9);
+      return;
+    }
     cursor.fly(innerWidth * 0.86, innerHeight * 0.16, 0.5);
     return;
   }

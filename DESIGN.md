@@ -4,6 +4,8 @@
 
 The page is a single shot that never cuts. The Runner from the launch film runs behind the whole page, drawn live by a shader, and stands on one line of code. The visitor's pointer is the Cursor, the film's other character.
 
+The Runner is one example of what Super Motion can draw, not the product. The page can host other demos later: a demo is a `runner/`-style folder with a composition, plus a scene on the page.
+
 One rule holds everywhere: **anything yellow is yours to change**. Each part of the page adds one yellow value to the same line (`look`, `frame`, `gravity`, `size`), the world answers, and the last part hands over the command that renders the visitor's version with Super Motion.
 
 - Violet belongs to the Runner. Yellow belongs to the Cursor and to what the Cursor can change. Neither is used for decoration.
@@ -19,12 +21,13 @@ Header with its frosted blur, footer and credit, buttons, copy rows, Onest and J
 
 | Kit rule | What we do | Why |
 |---|---|---|
-| One palette, light and dark | Ten palettes, one per look, in `src/styles/looks.css`. No theme toggle | The look is the theme, and the visitor picks it in the code line |
+| One palette, light and dark | Ten palettes, one per look, plus one for a half-typed look, in `src/styles/looks.css`. No theme toggle | The look is the theme, and the visitor picks it in the code line |
 | Orange is the accent | Yellow marks what can be changed. Everything else is ink | One colour with one meaning |
 | Titles stay on the type scale | Titles up to 11rem, and each look draws them its own way: outlined, misprinted, extruded, inked | The type is part of the world, so it changes medium too |
 | Content sits in bordered cards and grids | No cards. Text sits on strips of the world's own colour over a full screen stage | A picture this busy needs solid ground behind small text |
 | The system pointer is left alone | With a mouse, the Cursor replaces it. The tip is the exact click point and it shrinks near controls | The pointer is a character. On touch screens it acts on its own and follows taps. With reduced motion the system pointer stays |
 | Wordmark ends in a square | The bolt leads and the square is gone | Super Motion has its own mark |
+| Footer shader is a heat field over the page colour | The page colour breaks up into dither cells, warmed by the pointer, and opens onto the live stage. The Runner crosses the wordmark, and its yellow square changes the look | The kit's footer idea, drawn by the shader that is already running |
 | Sections share one rhythm | Each part is a tall, open stretch of the same shot | The camera moves between them, so they need room |
 
 ## Reduced motion, no WebGL, no script

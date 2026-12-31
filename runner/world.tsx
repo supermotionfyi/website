@@ -31,7 +31,7 @@ function draw(props: Props) {
         uniforms={{
           unit, res: [w, h], mid: [w / 2, h / 2], fit, cam, speed: props.moving === false ? 0 : SPEED * 0.8, hip,
           cut: [props.cut ?? 0, props.cut === undefined ? 0 : 1], roll: gravity < 0 ? Math.PI : 0, hole: [w / 2, h / 2, w, h], bow: 0, framed: 0,
-          ghost: GHOST[look], sun: 0.6, lift: Math.max(0, 1 - Math.max(0, -414 - body.y) / 420), texel: 1 / unit,
+          ghost: GHOST[look], sun: 0.6, lift: Math.max(0, 1 - Math.max(0, -414 - body.y) / 420), texel: 1 / unit, dusk: [0, 0, 0, 0], panel: [0, 0, 0],
         }}
         images={{
           sky: plate("sky", "mirror"),

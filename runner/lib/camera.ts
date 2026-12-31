@@ -1,5 +1,5 @@
 export type Shot = { x: number; feet: number; z: number; eye: number };
-export type SceneName = "look" | "frame" | "gravity" | "size" | "agent" | "ledge";
+export type SceneName = "look" | "frame" | "gravity" | "size" | "agent" | "ledge" | "finale";
 type Pair = { wide: Shot; tall: Shot };
 
 export const SHOTS: Record<SceneName, Pair> = {
@@ -9,6 +9,7 @@ export const SHOTS: Record<SceneName, Pair> = {
   size: { wide: { x: 0.7, feet: 0.68, z: 0.44, eye: 170 }, tall: { x: 0.5, feet: 0.66, z: 0.42, eye: 170 } },
   agent: { wide: { x: 0.74, feet: 0.8, z: 0.7, eye: 160 }, tall: { x: 0.53, feet: 0.8, z: 0.55, eye: 170 } },
   ledge: { wide: { x: 0.7, feet: 0.4, z: 0.42, eye: 200 }, tall: { x: 0.6, feet: 0.4, z: 0.36, eye: 200 } },
+  finale: { wide: { x: 0.56, feet: 0.6, z: 0.62, eye: 190 }, tall: { x: 0.52, feet: 0.6, z: 0.58, eye: 190 } },
 };
 
 export const isTall = (width: number, height: number) => width / height < 0.8;

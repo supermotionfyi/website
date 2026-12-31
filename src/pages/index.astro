@@ -6,6 +6,7 @@ import Container from "#brand/blocks/site/container.astro";
 import Button from "#brand/starwind/button/Button.astro";
 import CopyRow from "#brand/components/copy-row.astro";
 import Cursor from "#src/components/cursor.astro";
+import Finale from "#src/components/finale.astro";
 import Line from "#src/components/line.astro";
 import Title from "#src/components/title.astro";
 import { FILM, HASHES, INSTALL, INSTALL_SOURCE, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
@@ -20,14 +21,17 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
 ---
 
 <SiteLayout head={{ title: "Super Motion: write video in TSX", description: site.description }} rhythm="flush" nav={{ ...wear, toggle: false }}>
-  <SiteFooter slot="footer" {...wear} class="bg-background text-foreground" />
+  <Fragment slot="footer">
+    <SiteFooter {...wear} class="bg-background text-foreground" />
+    <Finale />
+  </Fragment>
   <div id="stage" data-wear data-look="pencil"><canvas aria-hidden="true"></canvas></div>
   <section data-scene="look" class="flex min-h-[130svh] flex-col hero">
     <Container size="wide" class="flex flex-col items-start gap-6">
       <Title as="h1" text="Write video in TSX." />
       <p class={`${copy} strip`} {...wear}><span>Super Motion is a command line tool that renders TSX to finished video. A render needs no browser and no Chromium.</span></p>
       <div class="w-full max-w-md" {...wear}>
-        <CopyRow value={INSTALL} size="control" copy="icon" class="bg-background max-w-full" />
+        <CopyRow value={INSTALL} labels={{ copy: "Copy the install command" }} size="control" copy="icon" class="bg-background max-w-full" />
       </div>
       <fieldset data-tray="look" class="pad flex gap-1 p-1" data-live {...wear}>
         <legend>Pick a look</legend>
@@ -46,7 +50,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
         <input class="dial" type="range" min="0" max="239" value="128" aria-label="Frame" data-frame-dial />
         <p class="font-mono text-sm">frame <span data-frame-text>128</span>, fingerprint <output data-hash>computing</output></p>
       </div>
-      <div class="later max-w-full" {...wear}><CopyRow value={HASHES} size="control" copy="icon" class="bg-background max-w-full" /></div>
+      <div class="later max-w-full" {...wear}><CopyRow value={HASHES} labels={{ copy: "Copy the render command" }} size="control" copy="icon" class="bg-background max-w-full" /></div>
     </Container>
   </section>
 
@@ -58,7 +62,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
         <p class="flex justify-between font-mono text-sm"><span>-9.8</span><span>0</span><span>9.8</span></p>
       </div>
       <p class={`${copy} strip`} {...wear}><span>Props are ordinary TypeScript, and <code class="font-mono whitespace-nowrap">--props</code> changes them from the command line.</span></p>
-      <p class={`${copy} strip later`} {...wear}><span>A composition can also use <a class={link} href={`${REFERENCE}/audio-captions.md`}>audio and captions</a>, <a class={link} href={`${REFERENCE}/charts-geo.md`}>charts and maps</a>, <a class={link} href={`${REFERENCE}/media-fx.md`}>shaders and effects</a>, <a class={link} href={`${REFERENCE}/three.md`}>3D scenes</a> and <a class={link} href={`${REFERENCE}/physics.md`}>physics</a> (Apple silicon Macs only).</span></p>
+      <p class={`${copy} strip later`} {...wear}><span>The Runner is only one example. Super Motion has 23 templates and 66 ready-made items, and a composition can use <a class={link} href={`${REFERENCE}/audio-captions.md`}>audio and captions</a>, <a class={link} href={`${REFERENCE}/charts-geo.md`}>charts and maps</a>, <a class={link} href={`${REFERENCE}/media-fx.md`}>shaders and effects</a>, <a class={link} href={`${REFERENCE}/three.md`}>3D scenes</a> and <a class={link} href={`${REFERENCE}/physics.md`}>physics</a> (Apple silicon Macs only).</span></p>
     </Container>
   </section>
 
@@ -98,7 +102,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
         <div class="flex min-w-0 flex-col items-start gap-6">
           <Title text="Take this Runner with you." />
           <p class={copy}>You made this one, and you can still click its values. With Super Motion installed, the commands below render it to video from the same source this page draws with.</p>
-          <div class="line final" dir="ltr">&lt;Runner<br />&nbsp;&nbsp;look="<button type="button" class="value" data-turn="look" aria-label="Change look"><span data-out="look">pencil</span></button>"<br />&nbsp;&nbsp;gravity=&lbrace;<button type="button" class="value" data-turn="gravity" aria-label="Change gravity"><span data-out="gravity">9.8</span></button>&rbrace;<br />&nbsp;&nbsp;size="<button type="button" class="value" data-turn="size" aria-label="Change size"><span data-out="size">16:9</span></button>"<br />/&gt;</div>
+          <div class="line final" dir="ltr">&lt;Runner<br />&nbsp;&nbsp;look="<button type="button" class="value" data-turn="look" aria-label="pencil, change look"><span data-out="look">pencil</span></button>"<br />&nbsp;&nbsp;gravity=&lbrace;<button type="button" class="value" data-turn="gravity" aria-label="9.8, change gravity"><span data-out="gravity">9.8</span></button>&rbrace;<br />&nbsp;&nbsp;size="<button type="button" class="value" data-turn="size" aria-label="16:9, change size"><span data-out="size">16:9</span></button>"<br />/&gt;</div>
           <pre class="w-full overflow-x-auto rounded-card border p-4 font-mono text-sm" tabindex="0"><code data-command>git clone https://github.com/supermotionfyi/website
 cd website/runner
 supermotion render video.tsx -o runner.mp4</code></pre>
@@ -108,13 +112,13 @@ supermotion render video.tsx -o runner.mp4</code></pre>
         <div class="flex min-w-0 flex-col items-start gap-6">
           <h3 class="text-section font-semibold">Install Super Motion</h3>
           <p>macOS and Linux</p>
-          <CopyRow value={INSTALL} size="control" copy="icon" class="max-w-full" />
+          <CopyRow value={INSTALL} labels={{ copy: "Copy the install command" }} size="control" copy="icon" class="max-w-full" />
           <p>Windows</p>
-          <CopyRow value={INSTALL_WINDOWS} size="control" copy="icon" class="max-w-full" />
+          <CopyRow value={INSTALL_WINDOWS} labels={{ copy: "Copy the Windows install command" }} size="control" copy="icon" class="max-w-full" />
           <p>From source, with Rust 1.97 or newer</p>
-          <CopyRow value={INSTALL_SOURCE} size="control" copy="icon" class="max-w-full" />
+          <CopyRow value={INSTALL_SOURCE} labels={{ copy: "Copy the build from source command" }} size="control" copy="icon" class="max-w-full" />
           <p>Then make a project of your own</p>
-          <CopyRow value={START.join(" && ")} size="control" copy="icon" class="max-w-full" />
+          <CopyRow value={START.join(" && ")} labels={{ copy: "Copy the first video command" }} size="control" copy="icon" class="max-w-full" />
           <p class="text-muted-foreground">Super Motion is in development and has no versioned release yet, so the installer fetches the newest build. It is tested on macOS; Linux and Windows are covered by CI only. H.264 and HEVC can use your system's own encoder (on Linux that needs GStreamer plugins). GIF, WebP, APNG and AV1 need ffmpeg 9.1 or newer. MIT licensed, with bundled fonts under their own licences, <a class={link} href={REPO}>source on GitHub</a>.</p>
         </div>
       </Container>
