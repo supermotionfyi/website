@@ -14,6 +14,7 @@ type Tear = { from: Medium; to: Medium; t: number };
 export type StageHooks = {
   onTear: (x: number, to: Medium) => void;
   onReady: () => void;
+  onLost: () => void;
 };
 
 export class Stage {
@@ -60,7 +61,8 @@ export class Stage {
     canvas.addEventListener("webglcontextlost", (event) => {
       event.preventDefault();
       cancelAnimationFrame(this.raf);
-      canvas.hidden = true;
+      this.started = false;
+      this.hooks.onLost();
     });
   }
 
@@ -147,8 +149,8 @@ export class Stage {
   }
 
   async wear(look: Medium) {
-    if (look === (this.tear?.to ?? this.look)) return;
-    this.queue = look;
+    this.queue = look === (this.tear?.to ?? this.look) ? undefined : look;
+    if (!this.queue) return;
     if (!this.started) return;
     await this.painter.load(look);
     if (this.queue !== look) return;

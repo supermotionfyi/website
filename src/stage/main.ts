@@ -72,7 +72,11 @@ function command() {
 
 function show() {
   if (document.activeElement !== lookInput || isLook(lookInput.value)) lookInput.value = state.look;
-  for (const button of all("[data-pick]")) button.setAttribute("aria-pressed", String(button.dataset.pick === state.look));
+  for (const button of all("[data-pick]")) {
+    const on = button.dataset.pick === state.look;
+    if (on && button.parentElement) button.parentElement.scrollTo({ left: button.offsetLeft - button.parentElement.offsetLeft - 80 });
+    button.setAttribute("aria-pressed", String(on));
+  }
   for (const button of all("[data-size]")) button.setAttribute("aria-pressed", String(button.dataset.size === state.size));
   for (const [input, value] of [[frameInput, state.frame], [frameDial, state.frame], [gravityInput, state.gravity], [gravityDial, state.gravity]] as const)
     if (document.activeElement !== input) input.value = String(value);
@@ -336,11 +340,21 @@ show();
 enter(scene);
 survey();
 
+function flatten(why: string) {
+  stage = undefined;
+  live = false;
+  delete stageBox.dataset.ready;
+  Object.assign(stageBox.dataset, { flat: "", why });
+  document.documentElement.dataset.flat = "";
+  wear(state.look);
+}
+
 async function light() {
   try {
     const { Stage } = await import("./stage.ts");
     stage = new Stage(one<HTMLCanvasElement>("#stage canvas"), state.look, still, {
       onTear,
+      onLost: () => flatten("context lost"),
       onReady: () => {
         live = true;
         stageBox.dataset.ready = "";
@@ -356,11 +370,7 @@ async function light() {
     await wait(1200);
     if (innerWidth >= 768) stage.warm(["bare", "riso", "paper", "comic"]);
   } catch (error) {
-    stageBox.dataset.why = error instanceof Error ? error.message : "unknown";
-    stage = undefined;
-    live = false;
-    stageBox.dataset.flat = "";
-    document.documentElement.dataset.flat = "";
+    flatten(error instanceof Error ? error.message : "unknown");
   }
 }
 if ("requestIdleCallback" in window) requestIdleCallback(() => void light(), { timeout: 600 });

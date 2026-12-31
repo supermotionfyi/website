@@ -23,12 +23,12 @@ Header with its frosted blur, footer and credit, buttons, copy rows, Onest and J
 | Orange is the accent | Yellow marks what can be changed. Everything else is ink | One colour with one meaning |
 | Titles stay on the type scale | Titles up to 11rem, and each look draws them its own way: outlined, misprinted, extruded, inked | The type is part of the world, so it changes medium too |
 | Content sits in bordered cards and grids | No cards. Text sits on strips of the world's own colour over a full screen stage | A picture this busy needs solid ground behind small text |
-| The system pointer is left alone | With a mouse, the Cursor replaces it. The tip is the exact click point and it shrinks near controls | The pointer is a character. It is off for touch and for reduced motion |
+| The system pointer is left alone | With a mouse, the Cursor replaces it. The tip is the exact click point and it shrinks near controls | The pointer is a character. On touch screens it acts on its own and follows taps. With reduced motion the system pointer stays |
 | Wordmark ends in a square | The bolt leads and the square is gone | Super Motion has its own mark |
 | Sections share one rhythm | Each part is a tall, open stretch of the same shot | The camera moves between them, so they need room |
 
 ## Reduced motion, no WebGL, no script
 
 - Reduced motion shows one composed frame. Every value still works and the picture changes at once, without the tear.
-- Without WebGL, the page shows stills of the same worlds, rendered by Super Motion.
+- Without WebGL, the page shows stills of the same worlds, rendered by Super Motion. The look still changes; the frame, gravity and size controls are hidden because a still cannot answer them.
 - Without JavaScript, the page keeps the pencil still, all the text and all the commands.
