@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+src/paraglide/
+.supermotion/
+out/
+.env
+.env.*
+.DS_Store
+.idea/
+.agent-browser/
+*.log
+*.wav
+*.mp3

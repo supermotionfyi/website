@@ -1,0 +1,41 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [
+    ".astro/types.d.ts",
+    "src/**/*",
+    "runner/lib/**/*"
+  ],
+  "exclude": [
+    "dist",
+    "src/paraglide"
+  ],
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "$paraglide/*": [
+        "./src/paraglide/*"
+      ],
+      "#src/*": [
+        "./src/*"
+      ],
+      "#runner/*": [
+        "./runner/*"
+      ],
+      "#root/*": [
+        "./*"
+      ]
+    }
+  },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [
+        ".astro"
+      ]
+    }
+  ]
+}
