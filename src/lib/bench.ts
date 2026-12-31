@@ -6,7 +6,7 @@ export type Result = { scene: string; track: string; tool: string; version: stri
   | { status: "ok"; seconds: Spread; cold?: number; compile?: number; memory?: number; note?: string }
   | { status: "failed" | "unsupported" | "invalid"; note: string }
 );
-export type Setup = { tool: string; install: number; recompile: number | null; disk_gb: number };
+export type Setup = { tool: string; install: number; recompile: number | null; disk_gb: number; ffmpeg_gb: number | null };
 export type Benchmarks = {
   published: boolean;
   repository: string;
@@ -38,6 +38,7 @@ function verifySetup(tool: string) {
   const found = all.setup.filter((s) => s.tool === tool), [setup] = found, where = "benchmarks.json: setup / " + tool + " ";
   if (!setup || found.length > 1) throw new Error(where + "needs exactly one entry");
   if (!(setup.install > 0 && setup.disk_gb > 0)) throw new Error(where + "needs install and disk_gb");
+  if (setup.ffmpeg_gb !== null && !(setup.ffmpeg_gb > 0)) throw new Error(where + "needs ffmpeg_gb, or null when the tool uses the system's ffmpeg");
   if (setup.recompile !== null && !(setup.recompile > 0)) throw new Error(where + "needs recompile in seconds, or null for no compile step");
   if (setup.recompile === null && all.results.some((r) => r.tool === tool && r.status === "ok" && r.compile !== undefined))
     throw new Error(where + "has no compile step, but a result has a compile time");
@@ -81,16 +82,17 @@ export function winners(from: Benchmarks, track: string) {
 }
 
 const COSTS = [
-  { key: "install", name: "Install", about: "From an empty folder to ready to render, with the first compile included.", unit: "s" },
-  { key: "recompile", name: "Compile again", about: "Extra time to compile after changing one line.", unit: "s" },
-  { key: "disk_gb", name: "Disk space", about: "Used after the install.", unit: "GB" },
+  { key: "install", name: "Install", about: "From an empty folder to ready to render, with the first compile included.", unit: "s", none: "" },
+  { key: "recompile", name: "Compile again", about: "Extra time to compile after changing one line.", unit: "s", none: "no compile step" },
+  { key: "disk_gb", name: "Disk space", about: "Used after the install, without ffmpeg.", unit: "GB", none: "" },
+  { key: "ffmpeg_gb", name: "Its ffmpeg", about: "Every tool needs ffmpeg. This is the copy each one installs.", unit: "GB", none: "uses the system's" },
 ] as const;
 export const costs = (from: Benchmarks) =>
-  COSTS.map(({ key, name, about, unit }) => {
+  COSTS.map(({ key, name, about, unit, none }) => {
     const rows = from.setup.toSorted((a, b) => (a[key] ?? 0) - (b[key] ?? 0)), most = Math.max(...rows.map((r) => r[key] ?? 0));
     return { name, about, rows: rows.map((r) => {
       const value = r[key];
-      return { tool: r.tool, name: named(from, r.tool), text: value === null ? "no compile step" : value + " " + unit, width: value === null ? undefined : share(value, most) };
+      return { tool: r.tool, name: named(from, r.tool), text: value === null ? none : value + " " + unit, width: value === null ? undefined : share(value, most) };
     }) };
   });
 

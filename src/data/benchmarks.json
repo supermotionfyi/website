@@ -98,7 +98,7 @@
       "version": "0.10.84",
       "seconds": {
         "median": 8.11,
-        "min": 8.0,
+        "min": 8,
         "max": 8.23
       },
       "cold": 7.81,
@@ -158,7 +158,7 @@
       "status": "ok",
       "version": "0.10.84",
       "seconds": {
-        "median": 11.0,
+        "median": 11,
         "min": 10.71,
         "max": 11.21
       },
@@ -540,7 +540,7 @@
       "version": "1.5.1-rc.54",
       "seconds": {
         "median": 6.1,
-        "min": 6.0,
+        "min": 6,
         "max": 6.26
       },
       "cold": 6.06,
@@ -674,27 +674,31 @@
   "setup": [
     {
       "tool": "supermotion",
-      "install": 9.7,
+      "install": 9.5,
       "recompile": null,
-      "disk_gb": 0.71
+      "disk_gb": 0.13,
+      "ffmpeg_gb": 0.36
     },
     {
       "tool": "remotion",
       "install": 12.1,
       "recompile": null,
-      "disk_gb": 0.62
+      "disk_gb": 0.56,
+      "ffmpeg_gb": 0.03
     },
     {
       "tool": "hyperframes",
       "install": 12.2,
       "recompile": null,
-      "disk_gb": 0.49
+      "disk_gb": 0.45,
+      "ffmpeg_gb": null
     },
     {
       "tool": "fframes",
       "install": 99.7,
       "recompile": 0.86,
-      "disk_gb": 3.38
+      "disk_gb": 2.03,
+      "ffmpeg_gb": 1.34
     }
   ]
 }
