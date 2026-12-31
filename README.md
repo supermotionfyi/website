@@ -19,6 +19,8 @@ bun run dev
 | `bun run preview` | Serves `dist/` |
 | `bun run typecheck` | Type checks the site |
 | `bun run brand` | Runs the brand kit's checks |
+| `bun run verify` | Builds, type checks, runs the brand checks, checks everything in `dist/`, then does a dry run of the deploy. Needs no Cloudflare login |
+| `bun run deploy` | Runs `verify`, then publishes `dist/` |
 | `scripts/stills.sh` | Renders the OG images and the stills shown without WebGL. Needs `supermotion` on your PATH, or `SUPERMOTION=/path/to/supermotion` |
 
 ## Render the Runner
@@ -51,7 +53,33 @@ The Runner is one example. A composition can be about anything.
 
 ## The film
 
-`public/film/launch.mp4` is a web-sized encode, and `FILM` in `src/lib/facts.ts` holds its poster and text. It never plays by itself: the button starts it, with sound unless the visitor turns it off first, and until then only the poster is downloaded. The Runner behind the page rests while the film plays.
+`src/film/url.ts` says where the film is, and that line is the only thing to change when it moves. `FILM` in `src/lib/facts.ts` holds its poster and text. It never plays by itself: the button starts it, with sound unless the visitor turns it off first, and until then only the poster is downloaded. The Runner behind the page rests while the film plays.
+
+## Publish
+
+The site is a Cloudflare Worker with static files and no server code. `cloudflare.config.ts` sets its name, its 404 page and its domain, which comes from `src/site.ts`. `public/_headers` sets caching and security headers. The CLI is Cloudflare's `cf`, installed with the other packages. It runs on Node.js, not on Bun, so you need a current Node.js too.
+
+### The film
+
+Workers static files can be at most 25 MiB each, and they do not answer range requests, which Safari needs to play video. So the film is in the R2 bucket `supermotion-media`, served from `media.supermotion.fyi`. The copy in `src/film` is not published.
+
+To publish a new cut, upload it under a new name and put that name in `src/film/url.ts`. Never replace a file under the same name: two rules on the `supermotion.fyi` zone keep everything on `media.supermotion.fyi` for a year, at Cloudflare's edge and in browsers.
+
+```sh
+bunx cf r2 objects put launch-2.mp4 --bucket-name supermotion-media --file src/film/launch.mp4 --content-type video/mp4
+```
+
+If the film moves to another host, add that host to `media-src` in `public/_headers`.
+
+### The site
+
+Every push to `master` is checked and then published by `.github/workflows/ci.yml`. Pull requests are checked and never published. Changes to only the Markdown files at the top of the repo skip both.
+
+The deploy job reads two secrets from the `cloudflare` environment, which only `master` can use: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
+
+To publish by hand, sign in with `bunx cf auth login` and run `bun run deploy`. The domain has to be a zone in the account you signed in to. To send `www.supermotion.fyi` to the main address, add a proxied DNS record for `www` and a Redirect Rule in the dashboard.
+
+If `verify` says an inline script would be blocked, a brand kit update changed that script. Put the hash it prints in `script-src` in `public/_headers`.
 
 ## Benchmarks
 

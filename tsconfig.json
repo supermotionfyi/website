@@ -3,7 +3,9 @@
   "include": [
     ".astro/types.d.ts",
     "src/**/*",
-    "runner/lib/**/*"
+    "runner/lib/**/*",
+    "scripts/**/*",
+    "cloudflare.config.ts"
   ],
   "exclude": [
     "dist",

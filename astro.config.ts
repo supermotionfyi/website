@@ -1,8 +1,9 @@
 import { defineConfig } from "astro/config";
 import brand from "@hmziqrs/brand-astro/integration";
+import site from "./src/site.ts";
 
 export default defineConfig({
-  site: "https://supermotion.fyi",
+  site: site.url,
   output: "static",
   trailingSlash: "always",
   devToolbar: { enabled: false },

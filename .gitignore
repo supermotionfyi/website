@@ -13,4 +13,6 @@ out/
 *.wav
 *.mp3
 dist-next/
+.cloudflare/
+.wrangler/
 runner/*.mp4
