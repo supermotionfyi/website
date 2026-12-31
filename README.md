@@ -49,4 +49,8 @@ The Runner is one example. A composition can be about anything.
 - `src/lib/facts.ts`: every command shown on the page, and the slot for the film
 - [DESIGN.md](DESIGN.md): the idea, and where it leaves the brand kit's rules
 
-To put the finished film on the page, save it as `public/film/launch.mp4` with a poster beside it and change `FILM` in `src/lib/facts.ts`.
+## The film slot
+
+The film plays with sound, and only when someone presses the button. Nothing is downloaded before that except the poster, and the slot keeps its 16:9 shape while it loads.
+
+To put the finished film in, change `FILM` in `src/lib/facts.ts`: the video, a 16:9 poster, the button text, the label and the note. Use a web-sized H.264 encode with the index at the front (`-movflags +faststart`). Keep files above about 50 MB out of git and point `video` at the address where the file is hosted.

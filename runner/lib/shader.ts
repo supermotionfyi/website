@@ -1,4 +1,4 @@
-import { shaderId, type Medium } from "./looks";
+import { shaderId, type Look } from "./looks";
 
 const NOISE = `float h1(vec2 p){ p=fract(p*vec2(0.1031,0.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
 float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
@@ -9,7 +9,6 @@ const SKIN = `vec3 inkOf(int id){ return id==0?vec3(0.957,0.945,1.0):id==1?vec3(
 float inkForce(int id){ return id==5?0.5:id==4?0.55:id==0?0.92:1.0; }
 vec3 skin(int id,int mat,float t,vec2 b,float flow){
   vec3 c;
-  if(id==10&&mat!=2) return mat==1?vec3(0.957,0.945,1.0):mix(vec3(0.07,0.066,0.09),vec3(0.43,0.24,0.89),0.16+0.4*t);
   if(mat==2) return id==0||id==1||id==8?vec3(0.03,0.02,0.07)+(id==1?vec3(0.05,0.2,0.62):vec3(0)):vec3(0.075,0.035,0.2);
   bool w=mat==1, y=false;
   vec3 v0=y?vec3(0.54,0.35,0.0):w?vec3(0.60,0.60,0.75):vec3(0.20,0.11,0.51), v1=y?vec3(0.79,0.54,0.04):w?vec3(0.75,0.74,0.86):vec3(0.32,0.19,0.77), v2=y?vec3(0.93,0.72,0.14):w?vec3(0.88,0.87,0.94):vec3(0.47,0.29,0.93), v3=y?vec3(1.0,0.824,0.247):w?vec3(0.96,0.95,0.98):vec3(0.60,0.42,0.99), v4=y?vec3(1.0,0.914,0.56):w?vec3(1):vec3(0.82,0.73,1.0);
@@ -28,7 +27,6 @@ const SOFT = `float at(vec2 p){ vec4 q=FIG(p); return q.a*(1.0-step(0.7,q.g)); }
 float soft(vec2 p,float r){ float s=0.0; for(int i=0;i<32;i++){ float g=float(i)*2.399, d=sqrt((float(i)+0.5)/32.0)*r; s+=at(p+vec2(cos(g),sin(g))*d); } return s/32.0; }`;
 const PAINT = `vec3 back(vec2 p){
   vec2 s=vec2((p.x-mid.x)*fit+960.0+cam.x*(ID==4?0.018:0.05),(p.y-cam.z)*fit+(ID==9?866.0:900.0));
-  if(ID==10) return vec3(0.055,0.054,0.075)*(0.94+0.12*n(p*0.7));
   vec3 c=SKY(vec2(s.x,max(2.0,s.y)));
   vec4 m=NEAR(vec2((p.x-mid.x)*fit+960.0+cam.x*0.12,max(2.0,s.y)));
   c=c*(1.0-m.a)+m.rgb;
@@ -57,11 +55,12 @@ vec3 melt(vec3 c, vec2 raw){
   vec2 q=floor(raw/9.0), m=(q+0.5)*9.0;
   float y=(m.y-dusk.x)/dusk.y, t=cam.x*0.00055, u=m.x/res.x;
   if(y<=0.0) return panel;
+  float reach=min(1.0,y*3.0);
   float wave=0.16*sin(u*9.0+t)+0.12*sin(u*23.0-y*7.0+t*1.7)+0.08*sin((u+y)*31.0-t*2.6);
   float warm=exp(-dot(m-dusk.zw,m-dusk.zw)/52000.0);
-  float v=pow(max(0.0,1.0-y),1.5)*1.08+wave*(1.0-y)*step(y,1.0);
+  float v=pow(max(0.0,1.0-y),1.4)*1.16+wave*(1.0-y)*reach*step(y,1.0);
   vec2 o=abs(raw-m);
-  float lit=step(b8(q)+0.01,v-warm*0.9), hot=step(b8(q)+0.03,warm*0.8*(1.0-smoothstep(0.7,1.3,y)))*step(max(o.x,o.y),3.0);
+  float lit=step(b8(q)+0.01,v-warm*0.9*reach), hot=step(b8(q)+0.03,warm*0.8*reach*(1.0-smoothstep(0.7,1.3,y)))*step(max(o.x,o.y),3.0);
   float s=v>0.92?4.6:3.6;
   c=mix(c,panel,lit*step(max(o.x,o.y),s));
   return mix(c,vec3(1.0,0.824,0.247),hot);
@@ -75,10 +74,11 @@ vec4 paint(vec2 raw){
   vec2 pivot=vec2(hip.x,mid.y), turned=pivot+spin(raw-pivot,roll);
   turned.x+=pull*smoothstep(0.0,1.0,(d.x+h.x)/(2.0*h.x))*0.6;
   vec2 p=ID==3?(floor(turned/6.0)+0.5)*6.0:turned;
-  if(ID==0||ID==8||ID==10) p+=(vec2(n(p*0.05),n(p*0.05+40.0))-0.5)*3.0;
+  if(ID==0||ID==8) p+=(vec2(n(p*0.05),n(p*0.05+40.0))-0.5)*3.0;
   vec3 c=back(p);
+  if(ID==0||ID==1||ID==3||ID==7||ID==8){ vec2 a=max(calm.xy-raw,raw-calm.zw); c=mix(c,panel,hush*(1.0-smoothstep(0.0,210.0,length(max(a,0.0))))); }
   float fy=cam.z+cam.y*cam.w;
-  if(ID!=1&&ID!=8&&ID!=10){ vec2 o=(p-vec2(hip.x,fy))/vec2(300.0,30.0)/cam.w; c*=1.0-0.34*(1.0-smoothstep(0.1,1.0,length(o)))*lift; }
+  if(ID!=1&&ID!=8){ vec2 o=(p-vec2(hip.x,fy))/vec2(300.0,30.0)/cam.w; c*=1.0-0.34*(1.0-smoothstep(0.1,1.0,length(o)))*lift; }
   if(ID==9&&p.y>fy-4.0){ float q=p.y-fy; c*=1.0-0.42*at(vec2(p.x-q*sun*1.5,fy-q*2.6)); }
   if(ID==5) c*=1.0-0.5*soft(p-vec2(18.0,26.0),24.0);
   if(ID==2){ c=mix(c,vec3(1.0,0.31,0.47),at(p-vec2(-9.0,6.0))*0.85); c=mix(c,c*vec3(0.10,0.58,0.62),at(p-vec2(10.0,-6.0))*0.8); }
@@ -99,23 +99,22 @@ vec4 paint(vec2 raw){
   if(ID==2) c=c*(0.965+0.05*n(p*0.5))+0.05*step(0.996,h1(floor(p*0.45)));
   if(ID==5){ float v=n(p*0.3)-n(p*0.3-0.6)+n(p*0.8)-n(p*0.8-0.9); c*=1.0+v*0.07; }
   if(framed>0.0){
-    vec3 night=vec3(0.052,0.052,0.09);
     float fallen=smoothstep(60.0,0.0,side-6.0)*0.6;
-    c=mix(mix(c,vec3(1.0),smoothstep(-5.0,-4.0,side)),night*(1.0-fallen),smoothstep(-0.5,0.5,side));
+    c=mix(mix(c,vec3(1.0),smoothstep(-5.0,-4.0,side)),panel*(1.0-fallen),smoothstep(-0.5,0.5,side));
   }
   if(dusk.y>0.0) c=melt(c,raw);
   if(cut.y>0.5) c=mix(vec3(1.0,0.965,0.875),c,smoothstep(27.0,29.0,e));
   return vec4(clamp(c,0.0,1.0)*a0,a0);
 }`;
 
-export const UNIFORMS = [["vec2","res"],["vec2","mid"],["float","fit"],["vec4","cam"],["float","speed"],["vec2","hip"],["vec2","cut"],["float","roll"],["vec4","hole"],["float","bow"],["float","framed"],["vec3","ghost"],["float","sun"],["float","lift"],["float","texel"],["vec4","dusk"],["vec3","panel"]] as const;
+export const UNIFORMS = [["vec2","res"],["vec2","mid"],["float","fit"],["vec4","cam"],["float","speed"],["vec2","hip"],["vec2","cut"],["float","roll"],["vec4","hole"],["float","bow"],["float","framed"],["vec3","ghost"],["float","sun"],["float","lift"],["float","texel"],["vec4","dusk"],["vec3","panel"],["vec4","calm"],["float","hush"]] as const;
 const declared = UNIFORMS.map(([type, name]) => `uniform ${type} ${name};`).join("\n");
-const body = (look: Medium) => [NOISE, SKIN, SOFT, PAINT].join("\n").replace(/\bID\b/g, String(shaderId(look)));
+const body = (look: Look) => [NOISE, SKIN, SOFT, PAINT].join("\n").replace(/\bID\b/g, String(shaderId(look)));
 
 export const VERTEX = `#version 300 es
 in vec2 at; void main(){ gl_Position=vec4(at,0.0,1.0); }`;
 
-export const glsl = (look: Medium) => `#version 300 es
+export const glsl = (look: Look) => `#version 300 es
 precision highp float; precision highp int;
 uniform sampler2D skyMap, nearMap, tileMap, codeMap;
 uniform float px;
@@ -133,7 +132,7 @@ const sampled = (source: string) =>
   source
     .replace(/SKY\(/g, "SKY_(").replace(/NEAR\(/g, "NEAR_(").replace(/TILE\(/g, "TILE_(").replace(/CODE\(/g, "CODE_(").replace(/FIG\(/g, "FIG_(");
 
-export const sksl = (look: Medium) => `uniform shader sky; uniform shader near; uniform shader tile; uniform shader code; uniform float unit;
+export const sksl = (look: Look) => `uniform shader sky; uniform shader near; uniform shader tile; uniform shader code; uniform float unit;
 ${declared}
 vec3 SKY_(vec2 p){ return vec3(sky.eval(p*0.75).rgb); }
 vec4 NEAR_(vec2 p){ return vec4(near.eval(p*0.75)); }

@@ -1,0 +1,19 @@
+---
+import CopyButton from "#brand/components/copy-button.astro";
+
+interface Props {
+  value: string;
+  copy: string;
+  short?: string;
+}
+const { value, copy, short } = Astro.props;
+const parts = value.split(/(?<=[/ ])/);
+---
+
+<div class="command flex w-fit max-w-full items-start gap-2 rounded-card border bg-background p-2 ps-4 text-foreground" data-slot="copy-row">
+  <code class="min-w-0 py-1 font-mono text-sm" dir="ltr">
+    {short && <span class="md:hidden">{short}</span>}
+    <span class:list={[short && "hidden md:inline"]}>{parts.map((part) => <Fragment>{part}<wbr /></Fragment>)}</span>
+  </code>
+  <CopyButton text={value} labels={{ copy }} class="shrink-0" />
+</div>

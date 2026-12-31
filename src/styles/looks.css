@@ -45,16 +45,6 @@
   --side: #4a4658;
 }
 
-[data-look="bare"] {
-  color-scheme: dark;
-  --world: #0f0f13;
-  --text: #f4f1ff;
-  --soft: #cfcadf;
-  --edge: #3a3650;
-  --ink: #f4f1ff;
-  --side: #3a3650;
-}
-
 [data-look="line"] {
   color-scheme: dark;
   --world: #101014;

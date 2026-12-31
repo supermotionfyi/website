@@ -1,5 +1,5 @@
 import { isSize, SIZES, type SceneName, type Size } from "#runner/lib/camera.ts";
-import { isLook, LOOKS, type Look, type Medium } from "#runner/lib/looks.ts";
+import { isLook, LOOKS, type Look } from "#runner/lib/looks.ts";
 import { Cursor } from "./cursor.ts";
 import type { Stage } from "./stage.ts";
 
@@ -33,14 +33,14 @@ let touched = false;
 let typing = 0;
 let borrowed: Look | undefined;
 let edges: { el: HTMLElement; x: number }[] = [];
-let tearing: Medium | undefined;
+let tearing: Look | undefined;
 let covered = false;
 
-function flip(el: HTMLElement, look: Medium) {
+function flip(el: HTMLElement, look: Look) {
   if (el.dataset.look !== look) el.dataset.look = look;
 }
 
-function onTear(x: number, to: Medium) {
+function onTear(x: number, to: Look) {
   if (tearing !== to) {
     tearing = to;
     edges = wearers.map((el) => {
@@ -52,7 +52,7 @@ function onTear(x: number, to: Medium) {
   if (x < -100) tearing = undefined;
 }
 
-function wear(medium: Medium) {
+function wear(medium: Look) {
   if (live && stage) void stage.wear(medium).catch(() => wearers.forEach((el) => flip(el, medium)));
   else {
     if (stage) stage.look = medium;
@@ -132,7 +132,7 @@ lookInput.addEventListener("input", () => {
   const word = lookInput.value.trim().toLowerCase();
   fit();
   if (isLook(word)) setLook(word);
-  else wear("bare");
+  else stage?.act("flinch");
 });
 lookInput.addEventListener("focus", () => lookInput.select());
 lookInput.addEventListener("blur", () => setLook(state.look));
@@ -219,6 +219,25 @@ for (const button of all("[data-turn]"))
     button.setAttribute("aria-label", `${state[name]}, change ${name}`);
   });
 const roof = one("#line .line");
+const ROUTE: Partial<Record<SceneName, Look>> = { look: "riso", frame: "paper", gravity: "comic", size: "blueprint" };
+let led: Look | undefined;
+function lead() {
+  if (touched || still || (scene === "look" && scrollY < 40)) return;
+  const to = ROUTE[scene];
+  if (to === led) return;
+  led = to;
+  if (!to) return;
+  typing++;
+  setLook(to);
+}
+function quieten() {
+  if (!stage) return;
+  const boxes = texts.filter((el) => !el.hasAttribute("data-under")).map((el) => el.getBoundingClientRect()).filter((box) => box.width > 0 && box.bottom > 0 && box.top < innerHeight);
+  stage.calm = boxes.length === 0 ? undefined : [
+    Math.min(...boxes.map((box) => box.left)), Math.min(...boxes.map((box) => box.top)),
+    Math.max(...boxes.map((box) => Math.min(box.right, innerWidth * 0.62))), Math.max(...boxes.map((box) => box.bottom)),
+  ];
+}
 function yieldToLine() {
   const top = Math.min(roof.getBoundingClientRect().top, one("[data-dock]").getBoundingClientRect().top) - 4;
   for (const el of texts) el.toggleAttribute("data-under", !grounded(scene) && el.getBoundingClientRect().bottom > top);
@@ -229,7 +248,7 @@ function stand(name: SceneName) {
   covered = shut && open >= innerHeight;
   const ledge = ledges.map((el) => el.getBoundingClientRect().top).find((top) => top > innerHeight * 0.12) ?? innerHeight * 1.4;
   stage.ledge = grounded(name) ? Math.min(innerHeight * 1.4, ledge) : undefined;
-  stage.dusk = shut ? [open, Math.min(300, innerHeight * 0.34)] : [0, 0];
+  stage.dusk = shut ? [open, Math.min(420, innerHeight * 0.46)] : [0, 0];
   stage.show(!document.hidden && !covered);
 }
 function survey() {
@@ -240,6 +259,8 @@ function survey() {
   if (next !== scene) enter(next);
   else if (still) stage?.refresh();
   yieldToLine();
+  quieten();
+  lead();
   if (scene === "finale") rest();
 }
 
@@ -276,6 +297,7 @@ function enter(next: SceneName) {
   line.inert = away;
   dress(next === "agent" || grounded(next) ? "look" : next);
   cue(last);
+  if (next === "frame") stage?.warm(["comic", "blueprint"]);
   rest();
   if (last === "agent") giveBack();
   if (next !== "agent") return;
@@ -295,7 +317,8 @@ function rest() {
     return;
   }
   const box = field.getBoundingClientRect();
-  cursor.fly(box.right - 6, box.top + box.height * 0.55, innerWidth < 768 ? 0.6 : 1);
+  if (innerWidth < 768) cursor.fly(box.left + box.width * 0.5, box.bottom - 5, 0.5);
+  else cursor.fly(box.right - 6, box.top + box.height * 0.55, 1);
 }
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -319,7 +342,7 @@ async function perform(looks: readonly Look[], insist = false) {
   if (still || (touched && !insist)) return;
   const turn = ++typing;
   const mine = () => turn === typing && document.activeElement !== lookInput && !document.hidden && stage?.playing !== false;
-  await wait(insist ? 900 : 2600);
+  await wait(900);
   for (const word of looks) {
     if (!mine()) break;
     rest();
@@ -327,12 +350,12 @@ async function perform(looks: readonly Look[], insist = false) {
     await wait(260);
     await erase(mine);
     if (!mine()) break;
-    wear("bare");
-    await wait(420);
+    stage?.act("flinch");
+    await wait(260);
     await write(word, mine);
     if (!mine()) break;
     setLook(word);
-    await wait(4200);
+    await wait(3200);
   }
   if (turn === typing) giveBack();
   if (document.activeElement !== lookInput) setLook(state.look);
@@ -347,8 +370,19 @@ addEventListener("pointerdown", (event) => {
   }
   cursor.fly(event.clientX, event.clientY, 1);
   stage?.act(event.clientY < innerHeight * 0.5 ? "slide" : "jump");
+  setTimeout(rest, 1400);
 }, { passive: true });
 
+const film = one<HTMLVideoElement>("[data-film] video");
+const playFilm = one("[data-film] button");
+film.controls = false;
+playFilm.hidden = false;
+playFilm.addEventListener("click", () => {
+  playFilm.hidden = true;
+  film.controls = true;
+  film.focus();
+  void film.play();
+});
 addEventListener("scroll", survey, { passive: true });
 addEventListener("resize", () => {
   stage?.measure();
@@ -360,6 +394,7 @@ show();
 enter(scene);
 survey();
 
+let tries = 0;
 function flatten(why: string) {
   stage = undefined;
   live = false;
@@ -367,6 +402,12 @@ function flatten(why: string) {
   Object.assign(stageBox.dataset, { flat: "", why });
   document.documentElement.dataset.flat = "";
   wear(state.look);
+  if (why === "no webgl2" || ++tries > 3) return;
+  setTimeout(() => {
+    const canvas = one<HTMLCanvasElement>("#stage canvas");
+    canvas.replaceWith(canvas.cloneNode());
+    void light();
+  }, 700 * tries);
 }
 
 async function light() {
@@ -377,6 +418,8 @@ async function light() {
       onLost: () => flatten("context lost"),
       onReady: () => {
         live = true;
+        delete stageBox.dataset.flat;
+        delete document.documentElement.dataset.flat;
         stageBox.dataset.ready = "";
         wear(state.look);
       },
@@ -387,8 +430,9 @@ async function light() {
     show();
     await stage.start();
     void perform(["riso", "paper", "comic"]);
+    stage?.warm(["riso"]);
     await wait(1200);
-    if (innerWidth >= 768) stage.warm(["bare", "riso", "paper", "comic"]);
+    stage?.warm(innerWidth >= 768 ? ["paper", "comic", "blueprint", "oil"] : ["paper"]);
   } catch (error) {
     flatten(error instanceof Error ? error.message : "unknown");
   }

@@ -1,4 +1,4 @@
-import { GHOST, REPEATS, plateLook, type Medium } from "#runner/lib/looks.ts";
+import { GHOST, REPEATS, type Look } from "#runner/lib/looks.ts";
 import type { Pen } from "#runner/lib/ink.ts";
 import type { P } from "#runner/lib/rig.ts";
 import { glsl, UNIFORMS, VERTEX } from "#runner/lib/shader.ts";
@@ -115,8 +115,8 @@ export class Painter {
   readonly batch = new Batch();
   private readonly gl: WebGL2RenderingContext;
   private readonly ink: Program;
-  private readonly worlds = new Map<Medium, Promise<World>>();
-  private readonly loaded = new Map<Medium, World>();
+  private readonly worlds = new Map<Look, Promise<World>>();
+  private readonly loaded = new Map<Look, World>();
   private readonly quad: WebGLVertexArrayObject;
   private readonly shapes: WebGLVertexArrayObject;
   private readonly buffer: WebGLBuffer;
@@ -149,11 +149,11 @@ export class Painter {
     this.target = gl.createFramebuffer();
   }
 
-  has(look: Medium) {
+  has(look: Look) {
     return this.loaded.has(look);
   }
 
-  load(look: Medium): Promise<World> {
+  load(look: Look): Promise<World> {
     const kept = this.worlds.get(look);
     if (kept) return kept;
     const made = this.make(look);
@@ -162,10 +162,10 @@ export class Painter {
     return made;
   }
 
-  private async make(look: Medium): Promise<World> {
+  private async make(look: Look): Promise<World> {
     const { gl } = this, names = [...UNIFORMS.map(([, name]) => name), "px", "skyMap", "nearMap", "tileMap", "codeMap"];
     const built = compile(gl, VERTEX, glsl(look), names);
-    const source = plates[plateLook(look)];
+    const source = plates[look];
     const [sky, near, tile] = await Promise.all([picture(source.sky), picture(source.near), picture(source.floor), ready(gl, built.program)]);
     for (const name of names) built.at.set(name, gl.getUniformLocation(built.program, name));
     const nearWrap = REPEATS.includes(look) ? gl.REPEAT : gl.MIRRORED_REPEAT;
@@ -192,7 +192,7 @@ export class Painter {
 
   resize(width: number, height: number, scale: number) {
     const w = Math.max(1, Math.round(width * scale)), h = Math.max(1, Math.round(height * scale));
-    if (this.canvas.width === w && this.canvas.height === h) return;
+    if (this.codeSize[0] > 0 && this.canvas.width === w && this.canvas.height === h) return;
     this.canvas.width = w;
     this.canvas.height = h;
     const { gl } = this, limit = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number, k = Math.min(2, limit / Math.max(w, h));
@@ -206,7 +206,7 @@ export class Painter {
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.code, 0);
   }
 
-  paint(look: Medium, uniforms: Uniforms, res: [number, number], over: boolean) {
+  paint(look: Look, uniforms: Uniforms, res: [number, number], over: boolean) {
     const world = this.loaded.get(look), { gl, batch } = this;
     if (!world) return false;
     gl.disable(gl.BLEND);

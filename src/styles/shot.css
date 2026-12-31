@@ -186,8 +186,7 @@ html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
 
 #cursor[data-look="pencil"],
 #cursor[data-look="blueprint"],
-#cursor[data-look="line"],
-#cursor[data-look="bare"] {
+#cursor[data-look="line"] {
   --rim: var(--cursor);
   --rim-width: 3;
 }
@@ -197,8 +196,7 @@ html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
   fill-opacity: calc(var(--lit) * 0.55);
 }
 
-#cursor[data-look="line"] .facet,
-#cursor[data-look="bare"] .facet {
+#cursor[data-look="line"] .facet .facet {
   fill-opacity: 0;
 }
 
@@ -236,16 +234,6 @@ html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
 
 .title span {
   color: var(--foreground);
-}
-
-html[data-scene="size"] [data-slot="nav-bar"] {
-  --frost-fill: 92%;
-}
-
-[data-scene="size"] .title span[data-look] {
-  color: var(--ink);
-  -webkit-text-stroke: 0;
-  text-shadow: none;
 }
 
 [data-nav-aura="brand"] {
@@ -310,8 +298,7 @@ html[data-scene="size"] [data-slot="nav-bar"] {
   text-shadow: 0.045em 0.045em 0 var(--edge);
 }
 
-.title [data-look="line"],
-.title [data-look="bare"] {
+.title [data-look="line"] {
   color: transparent;
   -webkit-text-stroke: 0.026em var(--foreground);
 }
@@ -357,18 +344,28 @@ html[data-scene="size"] [data-slot="nav-bar"] {
   --world: var(--ink);
 }
 
-:is([data-look="pencil"], [data-look="line"], [data-look="bare"], [data-look="cel"], [data-look="blueprint"], [data-look="pixel"]):is(.pad, .strip) {
+:is([data-look="pencil"], [data-look="line"], [data-look="cel"], [data-look="blueprint"], [data-look="pixel"]):is(.pad, .strip) {
   --label: transparent;
   text-shadow: 0 0 0.25em var(--world), 0 0 0.5em var(--world), 0 0 0.9em var(--world), 0 0 1.4em var(--world);
 }
 
-:is([data-look="pencil"], [data-look="line"], [data-look="bare"], [data-look="cel"], [data-look="blueprint"], [data-look="pixel"]).strip > span {
+:is([data-look="pencil"], [data-look="line"], [data-look="cel"], [data-look="blueprint"], [data-look="pixel"]).strip > span {
   padding-inline: 0;
 }
 
 [data-look="oil"].strip {
   --label: var(--ink);
   --label-text: var(--side);
+}
+
+@media (width < 48rem) {
+  [data-look]:not([data-look="oil"]).strip.later {
+    --label: var(--world);
+  }
+
+  [data-look].strip.later > span {
+    padding-inline: 0.5em;
+  }
 }
 
 #line .line {
@@ -599,8 +596,53 @@ section[data-scene] [data-wear],
   outline-offset: 0.02em;
 }
 
-html[data-flat] #finale {
-  height: 60svh;
+html[data-flat] #finale::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45svh;
+  background: linear-gradient(var(--world), transparent);
+}
+
+.play {
+  position: absolute;
+  inset-inline-end: 1.5rem;
+  bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding-inline: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--cursor);
+  color: var(--cursor-ink);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (width < 48rem) {
+  .play {
+    inset-inline-end: 0.75rem;
+    bottom: 0.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+.play[hidden] {
+  display: none;
+}
+
+.play:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 [data-dock] {
@@ -654,6 +696,10 @@ html[data-flat] #finale {
 }
 
 @media (width < 48rem) {
+  #line {
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  }
+
   .later {
     margin-top: 62svh;
   }

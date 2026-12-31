@@ -101,7 +101,7 @@ const lowest = (pose: Pose) => {
   return y;
 };
 
-export type RunState = { phase: number; hang: number; action?: Action | undefined; gaze?: number; open?: number };
+export type RunState = { phase: number; hang: number; action?: Action | undefined; gaze?: number };
 export type Body = { pose: Pose; y: number };
 export function runner(state: RunState): Body {
   const step = Math.floor(state.phase), q = state.phase - step;
@@ -119,18 +119,7 @@ export function runner(state: RunState): Body {
     y = spec.ground ? mix(y, -lowest(pose), w) : y - spec.lift * Math.sin(Math.PI * Math.max(0, Math.min(1, action.t / spec.frames)));
   }
   if (state.gaze) pose = { ...pose, head: pose.head + state.gaze };
-  const { open } = state;
-  if (open !== undefined && open < 1) pose = { ...pose, open: () => Math.max(0.001, open) };
   return { pose, y };
-}
-
-export function spine(pose: Pose, at: P, scale: number): P[] {
-  const j = build({ ...pose, open: undefined }, at, scale).joints;
-  const h = (pose.head * Math.PI) / 180, c = Math.cos(h), s = Math.sin(h);
-  const need = (name: string): P => j[name] ?? at;
-  const neck = need("neck"), hip = need("hip");
-  const pt = (x: number, y: number): P => [neck[0] + (c * x - s * y) * scale, neck[1] + (s * x + c * y) * scale];
-  return [pt(-150, -190), pt(-40, -96), neck, [(neck[0] + hip[0]) / 2 + 14 * scale, (neck[1] + hip[1]) / 2], hip, need("kneeN"), need("ankN"), need("ballN")];
 }
 
 export const at = (frame: number, gravity: number) => ({ phase: frame / stepFor(gravity).frames, dist: frame * SPEED });
