@@ -1,0 +1,70 @@
+---
+import "#src/styles/bench.css";
+import Container from "#brand/blocks/site/container.astro";
+import Title from "#src/components/title.astro";
+import { lanes, type Benchmarks, type Result } from "#src/lib/bench.ts";
+
+interface Props {
+  data: Benchmarks;
+}
+const { data } = Astro.props;
+const WORDS = { failed: "Failed", unsupported: "Not supported", invalid: "Invalid" };
+const s = (value: number) => value.toFixed(value < 10 ? 2 : 1) + " s";
+const extras = (row: Result) =>
+  row.status !== "ok" ? [] : [
+    row.cold !== undefined && "first run " + s(row.cold),
+    row.compile !== undefined && "compile " + s(row.compile),
+    row.memory !== undefined && "peak memory " + Math.round(row.memory) + " MB",
+  ].filter(Boolean);
+---
+
+<section id="benchmarks" data-scene="ledge" class="pt-[45svh]">
+  <div class="solid bench bg-background py-24 text-foreground" data-ledge data-wear data-look="pencil">
+    <Container size="wide" class="flex flex-col gap-12">
+      <div class="flex flex-col items-start gap-6">
+        <Title text="Same scenes, same clock." />
+        <p class="max-w-xl text-lg">The bar is the median time from launch to a finished file, so shorter is faster. The bracket runs from the fastest run to the slowest.</p>
+        <fieldset class="line final" dir="ltr">
+          <legend class="sr-only">Settings used by every tool</legend>
+          <span aria-hidden="true">track="</span>{data.tracks.map((track, i) => <label class="track"><input type="radio" name="track" value={track.id} checked={i === 0} data-track={i} /><span>{track.name}</span></label>)}<span aria-hidden="true">"</span>
+        </fieldset>
+      </div>
+      {data.tracks.map((track, i) => (
+        <div class="heats" data-heats={i}>
+          <p class="text-muted-foreground">{track.about}</p>
+          {data.scenes.map((scene) => (
+            <article class="heat">
+              <header>
+                <h3 class="text-xl font-semibold">{scene.name}</h3>
+                <p class="text-muted-foreground">{scene.about}</p>
+              </header>
+              <ol>
+                {lanes(data, scene.id, track.id).map(({ row, name, at }) => (
+                  <li class="lane" data-tool={row.tool} data-status={row.status}>
+                    <p class="who"><strong>{name}</strong> <span>{row.version}</span></p>
+                    {row.status === "ok" ? (
+                      <Fragment>
+                        <div class="run" aria-hidden="true">
+                          <i class="bar" style={{ width: at(row.seconds.median) }}></i>
+                          <i class="spread" style={{ left: at(row.seconds.min), width: at(row.seconds.max - row.seconds.min) }}></i>
+                        </div>
+                        <p class="time"><strong>{s(row.seconds.median)}</strong> <span>{s(row.seconds.min)} to {s(row.seconds.max)}</span></p>
+                      </Fragment>
+                    ) : (
+                      <Fragment>
+                        <div class="run broken" aria-hidden="true"></div>
+                        <p class="time"><strong>{WORDS[row.status]}</strong></p>
+                      </Fragment>
+                    )}
+                    {(row.note ?? row.encoder ?? extras(row)[0]) && <p class="more">{[row.encoder, ...extras(row), row.note].filter(Boolean).join(", ")}</p>}
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      ))}
+      <p class="max-w-xl">Super Motion's own project ran these on {data.machine}. The rules, scripts and raw logs are in the <a class="underline decoration-2 underline-offset-4" href={data.repository}>benchmarks repository</a>, and corrections are welcome.</p>
+    </Container>
+  </div>
+</section>

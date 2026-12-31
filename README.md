@@ -46,11 +46,15 @@ The Runner is one example. A composition can be about anything.
 - `runner/lib`: the figure, the run cycle, the camera and the shader source, which compiles to both WebGL and SkSL
 - `src/stage`: the live stage, the Cursor and the controls
 - `src/pages/index.astro`: the page
-- `src/lib/facts.ts`: every command shown on the page, and the slot for the film
+- `src/lib/facts.ts`: every command shown on the page, and the film's details
 - [DESIGN.md](DESIGN.md): the idea, and where it leaves the brand kit's rules
 
-## The film slot
+## The film
 
-The film plays with sound, and only when someone presses the button. Nothing is downloaded before that except the poster, and the slot keeps its 16:9 shape while it loads.
+`public/film/launch.mp4` is a web-sized encode, and `FILM` in `src/lib/facts.ts` holds its poster and text. It never plays by itself: the button starts it, with sound unless the visitor turns it off first, and until then only the poster is downloaded. The Runner behind the page rests while the film plays.
 
-To put the finished film in, change `FILM` in `src/lib/facts.ts`: the video, a 16:9 poster, the button text, the label and the note. Use a web-sized H.264 encode with the index at the front (`-movflags +faststart`). Keep files above about 50 MB out of git and point `video` at the address where the file is hosted.
+## Benchmarks
+
+The page has a benchmarks section that is switched off. It reads `src/data/benchmarks.json` and appears only when `published` is `true`. The build then stops unless every tool has one result for every scene and track.
+
+A result that worked has `status` `ok`, `version` and `seconds` with `median`, `min` and `max`. `cold`, `compile` (both in seconds), `memory` (in MB), `encoder` and `note` are optional. One that did not has `status` `failed`, `unsupported` or `invalid`, and a `note` that says what happened. Tools are listed from fastest to slowest in each scene. The measuring rules are in [supermotionfyi/benchmarks](https://github.com/supermotionfyi/benchmarks).

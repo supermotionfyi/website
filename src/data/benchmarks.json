@@ -1,0 +1,63 @@
+{
+  "published": false,
+  "repository": "https://github.com/supermotionfyi/benchmarks",
+  "machine": "",
+  "tools": [
+    {
+      "id": "supermotion",
+      "name": "Super Motion"
+    },
+    {
+      "id": "remotion",
+      "name": "Remotion"
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames"
+    },
+    {
+      "id": "fframes",
+      "name": "FFrames"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "default",
+      "name": "default",
+      "about": "The documented render command, with only the size, codec and output path set."
+    },
+    {
+      "id": "tuned",
+      "name": "tuned",
+      "about": "The fastest documented settings found for each tool on this machine."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "title",
+      "name": "Title",
+      "about": "Little work per frame, so start-up cost shows."
+    },
+    {
+      "id": "cards",
+      "name": "Cards",
+      "about": "Many moving, rotating cards with shadows and changing text."
+    },
+    {
+      "id": "effects",
+      "name": "Effects",
+      "about": "Large blurs, gradients, transparency and masks."
+    },
+    {
+      "id": "footage",
+      "name": "Footage",
+      "about": "A video clip with text and a picture-in-picture."
+    },
+    {
+      "id": "long",
+      "name": "Long",
+      "about": "Captions and simple motion with an audio track."
+    }
+  ],
+  "results": []
+}
