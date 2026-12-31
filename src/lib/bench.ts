@@ -85,7 +85,7 @@ const COSTS = [
   { key: "install", name: "Install", about: "From an empty folder to ready to render, with the first compile included.", unit: "s", none: "" },
   { key: "recompile", name: "Compile again", about: "Extra time to compile after changing one line.", unit: "s", none: "no compile step" },
   { key: "disk_gb", name: "Disk space", about: "Used after the install, without ffmpeg.", unit: "GB", none: "" },
-  { key: "ffmpeg_gb", name: "Its ffmpeg", about: "Every tool needs ffmpeg. This is the copy each one installs.", unit: "GB", none: "uses the system's" },
+  { key: "ffmpeg_gb", name: "Its ffmpeg", about: "Every tool uses ffmpeg in this benchmark. Super Motion can also use your system's own encoder. This is the copy each one installs.", unit: "GB", none: "uses the system's" },
 ] as const;
 export const costs = (from: Benchmarks) =>
   COSTS.map(({ key, name, about, unit, none }) => {
