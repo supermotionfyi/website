@@ -12,3 +12,5 @@ out/
 *.log
 *.wav
 *.mp3
+dist-next/
+runner/*.mp4

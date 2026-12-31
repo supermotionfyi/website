@@ -157,7 +157,7 @@ html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
 
 .title {
   max-width: 6em;
-  font-size: clamp(3.4rem, min(9.4vw, 17svh), 11rem);
+  font-size: clamp(3.4rem, min(9.4vw, 16svh), 11rem);
   line-height: 0.86;
   letter-spacing: -0.055em;
   font-weight: var(--font-weight-semibold);
@@ -166,7 +166,7 @@ html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
 
 .title.small {
   max-width: 7.4em;
-  font-size: clamp(2.75rem, min(6vw, 12svh), 7rem);
+  font-size: clamp(2.75rem, min(6vw, 10.5svh), 7rem);
   line-height: 0.95;
 }
 
@@ -261,22 +261,50 @@ html[data-scene="size"] [data-slot="nav-bar"] {
   color: var(--foreground);
 }
 
+.hero {
+  padding-top: clamp(2.5rem, 9svh, 6rem);
+}
+
+@media (width >= 48rem) {
+  #line {
+    padding-inline: max(1.5rem, calc((100vw - 79rem) / 2));
+  }
+}
+
 .strip {
   line-height: 1.7;
 }
 
-.strip > span,
-legend.strip-one {
+.strip > span {
   padding: 0.18em 0.5em;
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--label, var(--world));
+  color: var(--label-text, var(--text));
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
 .pad {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--label, var(--world));
+  color: var(--label-text, var(--text));
+}
+
+.pad[data-look="oil"] {
+  --text: var(--side);
+  --world: var(--ink);
+}
+
+:is([data-look="pencil"], [data-look="line"], [data-look="bare"], [data-look="cel"], [data-look="blueprint"], [data-look="pixel"]):is(.pad, .strip) {
+  --label: transparent;
+  text-shadow: 0 0 0.25em var(--world), 0 0 0.5em var(--world), 0 0 0.9em var(--world), 0 0 1.4em var(--world);
+}
+
+:is([data-look="pencil"], [data-look="line"], [data-look="bare"], [data-look="cel"], [data-look="blueprint"], [data-look="pixel"]).strip > span {
+  padding-inline: 0;
+}
+
+[data-look="oil"].strip {
+  --label: var(--ink);
+  --label-text: var(--side);
 }
 
 #line .line {
@@ -303,7 +331,7 @@ legend.strip-one {
   inset-inline: 0;
   bottom: 0;
   z-index: 30;
-  padding: 0 max(1rem, calc((100vw - 90rem) / 2 + 2rem)) max(1.25rem, env(safe-area-inset-bottom));
+  padding: 0 max(1rem, calc((100vw - 79rem) / 2)) max(1.25rem, env(safe-area-inset-bottom));
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.45s;
 }
 
@@ -323,7 +351,7 @@ legend.strip-one {
   }
 }
 
-html[data-flat] :is([data-tray]:not([data-tray="look"]), [data-pause], [data-prop]:not([data-prop="look"])),
+html[data-flat] :is([data-dock] [data-tray]:not([data-tray="look"]), [data-pause], [data-prop]:not([data-prop="look"])),
 html[data-flat] [data-scene="frame"] [data-live] {
   display: none;
 }
@@ -450,36 +478,44 @@ section[data-scene] [data-wear],
   pointer-events: auto;
 }
 
+[data-dock] {
+  display: flex;
+}
+
+[data-dock] [data-tray] {
+  max-width: min(100%, 40rem);
+  margin-bottom: 0.75rem;
+}
+
+[data-dock] fieldset {
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+}
+
+[data-dock] fieldset > * {
+  flex-shrink: 0;
+}
+
+[data-dock] fieldset legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+[data-dock] [data-tray]:not([data-on]) {
+  display: none;
+}
+
+[data-dock] fieldset[data-tray] {
+  max-width: 100%;
+}
+
 @media (width < 48rem) {
   .later {
     margin-top: 62svh;
-  }
-
-  #line [data-tray] {
-    max-width: none;
-    margin-bottom: 0.75rem;
-  }
-
-  #line fieldset[data-tray] {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  #line fieldset[data-tray] > * {
-    flex-shrink: 0;
-  }
-
-  #line fieldset[data-tray] legend {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
-  #line [data-tray]:not([data-on]) {
-    display: none;
   }
 }
 

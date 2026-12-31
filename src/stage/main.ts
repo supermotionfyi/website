@@ -186,20 +186,8 @@ async function copy(button: HTMLElement) {
 const copyButton = one("[data-copy-command]");
 copyButton.addEventListener("click", () => void copy(copyButton));
 
-const trays = all("[data-tray]").map((el) => {
-  const mark = document.createComment("tray");
-  el.before(mark);
-  return { el, mark };
-});
-const narrow = matchMedia("(width < 48rem)");
-function dock() {
-  for (const { el, mark } of trays) {
-    if (narrow.matches) one("[data-dock]").append(el);
-    else mark.after(el);
-  }
-}
-dock();
-narrow.addEventListener("change", dock);
+const trays = all("[data-tray]");
+one("[data-dock]").append(...trays);
 
 const sections = all("section[data-scene]");
 const seen = new Set<Prop>(["look"]);
@@ -240,7 +228,7 @@ const SIZES_OF_LINE = ["", "", "3rem", "2.5rem", "2rem"];
 function dress(active: Prop) {
   seen.add(active);
   const wide = innerWidth >= 1200;
-  for (const { el } of trays) el.toggleAttribute("data-on", el.dataset.tray === active);
+  for (const el of trays) el.toggleAttribute("data-on", el.dataset.tray === active);
   for (const prop of all("[data-prop]")) prop.hidden = wide ? !seen.has(prop.dataset.prop as Prop) : prop.dataset.prop !== active;
   one("#line .line").style.setProperty("--line-size", wide ? (SIZES_OF_LINE[seen.size] ?? "") : "");
 }

@@ -11,7 +11,7 @@ export default defineSite({
   wordmark: "supermotion",
   maker: false,
   tagline: "Write video in TSX. Render it from one command.",
-  description: "Super Motion turns TSX into finished video from the command line, with no browser and no Chromium. The same input gives the same frames.",
+  description: "Super Motion renders TSX to finished video from the command line, without a browser or Chromium. The same input gives the same frames.",
   nav: [
     { label: "The film", href: "/#film", current: false },
     { label: "Install", href: "/#take", current: false },
@@ -41,6 +41,6 @@ export default defineSite({
     ],
   },
   signature: false,
-  og: { image: { src: "/og.png", width: 1200, height: 630, alt: "The Runner sprints past the line of TSX that draws them." } },
+  og: { image: { src: "/og.png", width: 1200, height: 630, alt: "A violet runner crosses a torn edge from a pencil drawing into a comic. Below, the line of code: Runner look equals comic." } },
   icons: { dir: "./icons" },
 });
