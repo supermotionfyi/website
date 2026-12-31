@@ -655,6 +655,16 @@ html[data-flat] #finale::before {
   margin-bottom: 0.75rem;
 }
 
+[data-dock] .pad[data-look] {
+  --label: var(--world);
+  text-shadow: none;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+[data-wear] button {
+  transition: none;
+}
+
 [data-dock] fieldset {
   min-width: 0;
   overflow-x: auto;
@@ -721,4 +731,9 @@ html[data-flat] #finale::before {
   #cursor {
     transition: none !important;
   }
+}
+
+[data-film] video:fullscreen {
+  object-fit: contain;
+  cursor: auto;
 }

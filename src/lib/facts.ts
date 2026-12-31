@@ -5,11 +5,11 @@ export const INSTALL_SOURCE = "cargo install --locked --git https://github.com/S
 export const HASHES = "supermotion render video.tsx -o out.mp4 --concurrency 8 --frame-hashes frames.txt";
 export const START = ["supermotion init demo", "cd demo", "supermotion render video.tsx -o out.mp4"];
 export const FILM = {
-  video: "/film/excerpt.mp4",
+  video: "/film/launch.mp4",
   poster: "/film/poster.webp",
-  width: 1920,
-  height: 1080,
-  play: "Play the excerpt",
-  label: "Excerpt from the Super Motion launch film",
-  note: "Eighteen seconds from the last act, silent. The full film is still being cut.",
+  width: 1600,
+  height: 900,
+  play: "Play with sound",
+  label: "The Super Motion launch film",
+  note: "65 seconds. One Runner, one line of code, and a Cursor that keeps changing it.",
 };

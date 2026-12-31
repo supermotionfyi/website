@@ -377,12 +377,30 @@ const film = one<HTMLVideoElement>("[data-film] video");
 const playFilm = one("[data-film] button");
 film.controls = false;
 playFilm.hidden = false;
+const sound = one("[data-sound]");
+let rested = false;
 playFilm.addEventListener("click", () => {
   playFilm.hidden = true;
   film.controls = true;
-  film.focus();
+  film.focus({ preventScroll: true });
   void film.play();
 });
+sound.addEventListener("click", () => (film.muted = !film.muted));
+film.addEventListener("volumechange", () => {
+  const quiet = film.muted || film.volume === 0;
+  one("[data-sound-state]").textContent = quiet ? "off" : "on";
+  one("[data-film] button span").textContent = quiet ? "Play without sound" : "Play with sound";
+});
+film.addEventListener("play", () => {
+  if (!stage?.playing) return;
+  rested = true;
+  setPlaying(false);
+});
+for (const name of ["pause", "ended"])
+  film.addEventListener(name, () => {
+    if (rested) setPlaying(true);
+    rested = false;
+  });
 addEventListener("scroll", survey, { passive: true });
 addEventListener("resize", () => {
   stage?.measure();

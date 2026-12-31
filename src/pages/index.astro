@@ -4,17 +4,20 @@ import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import SiteFooter from "#brand/components/site-footer.astro";
 import Container from "#brand/blocks/site/container.astro";
 import Button from "#brand/starwind/button/Button.astro";
+import Bench from "#src/components/bench.astro";
 import Command from "#src/components/command.astro";
 import Cursor from "#src/components/cursor.astro";
 import Finale from "#src/components/finale.astro";
 import Line from "#src/components/line.astro";
 import Title from "#src/components/title.astro";
 import Play from "@lucide/astro/icons/play";
+import { published } from "#src/lib/bench.ts";
 import { FILM, HASHES, INSTALL, INSTALL_SHORT, INSTALL_SOURCE, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
 import site, { REFERENCE, REPO } from "#src/site.ts";
 import { SIZES } from "#runner/lib/camera.ts";
 import { LOOKS } from "#runner/lib/looks.ts";
 
+const bench = published();
 const wear = { "data-wear": "", "data-look": "pencil" };
 const link = "underline underline-offset-4 decoration-2";
 const copy = "max-w-md text-lg md:text-xl";
@@ -90,15 +93,18 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
       <div class="solid mx-auto max-w-5xl" data-ledge {...wear}>
         <div class="relative aspect-video bg-background" data-film>
           <video class="absolute inset-0 size-full object-cover" width={FILM.width} height={FILM.height} controls playsinline preload="none" poster={FILM.poster} src={FILM.video} aria-label={FILM.label}></video>
-          <button type="button" class="play" hidden><Play class="size-6" aria-hidden="true" />{FILM.play}</button>
+          <button type="button" class="play" hidden><Play class="size-6" aria-hidden="true" /><span>{FILM.play}</span></button>
         </div>
-        <div class="flex flex-wrap items-baseline justify-between gap-3 bg-background px-6 py-4 text-foreground">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 bg-background px-6 py-4 text-foreground">
           <h2 class="text-xl font-semibold">The launch film</h2>
           <p class="text-muted-foreground">{FILM.note}</p>
+          <Button variant="outline" size="sm" data-sound data-live>Sound: <span data-sound-state>on</span></Button>
         </div>
       </div>
     </Container>
   </section>
+
+  {bench && <Bench data={bench} />}
 
   <section id="take" data-scene="ledge" class="pt-[45svh]">
     <div class="solid bg-background py-24 text-foreground" data-ledge {...wear}>
