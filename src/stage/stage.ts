@@ -117,6 +117,11 @@ export class Stage {
   show(visible: boolean) {
     if (visible === this.visible) return;
     this.visible = visible;
+    if (this.tear && !visible) {
+      this.look = this.tear.to;
+      this.tear = undefined;
+      this.hooks.onTear(-1e4, this.look);
+    }
     if (visible) this.wake();
   }
 
@@ -147,7 +152,7 @@ export class Stage {
     if (!this.started) return;
     await this.painter.load(look);
     if (this.queue !== look) return;
-    if (this.still) {
+    if (this.still || !this.visible) {
       this.look = look;
       this.queue = undefined;
       this.hooks.onTear(-1e4, look);
@@ -194,7 +199,7 @@ export class Stage {
 
   private watch(dt: number) {
     this.slow = dt > 0.027 ? this.slow + 1 : Math.max(0, this.slow - 0.5);
-    if (this.slow < 40 || this.quality < 0.5) return;
+    if (this.slow < 40 || this.quality < 0.7) return;
     this.slow = 0;
     this.quality *= 0.78;
     this.measure();

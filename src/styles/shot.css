@@ -82,6 +82,14 @@ html[data-cursor="yours"] * {
   will-change: transform;
 }
 
+#cursor {
+  transition: opacity 0.2s;
+}
+
+html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
+  opacity: 0;
+}
+
 #cursor svg {
   position: absolute;
   top: 0;
@@ -191,7 +199,7 @@ html[data-scene="size"] [data-slot="nav-bar"] {
   background-image: url("/logo.svg");
 }
 
-[data-nav-aura="brand"] [data-slot="wordmark"] > i {
+[data-slot="wordmark"] > i {
   display: none;
 }
 
@@ -201,7 +209,7 @@ html[data-scene="size"] [data-slot="nav-bar"] {
 
 .title [data-look="blueprint"] {
   color: color-mix(in oklab, var(--background) 82%, transparent);
-  -webkit-text-stroke: 0.022em var(--foreground);
+  -webkit-text-stroke: 0.034em var(--foreground);
   paint-order: stroke fill;
 }
 
@@ -241,7 +249,7 @@ html[data-scene="size"] [data-slot="nav-bar"] {
 .title [data-look="line"],
 .title [data-look="bare"] {
   color: transparent;
-  -webkit-text-stroke: 0.018em var(--foreground);
+  -webkit-text-stroke: 0.026em var(--foreground);
 }
 
 .title [data-look="3d"] {
@@ -304,6 +312,22 @@ legend.strip-one {
   visibility: hidden;
 }
 
+.final {
+  font-size: clamp(1.5rem, 3.4vw, 3rem);
+  line-height: 1.35;
+}
+
+@media (width >= 48rem) {
+  [data-scene="size"] p {
+    max-width: min(28rem, 36vw);
+  }
+}
+
+html[data-flat] :is([data-tray]:not([data-tray="look"]), [data-pause], [data-prop]:not([data-prop="look"])),
+html[data-flat] [data-scene="frame"] [data-live] {
+  display: none;
+}
+
 .line > .prop::before {
   content: " ";
   white-space: pre;
@@ -351,6 +375,11 @@ legend.strip-one {
 
 .line input[type="number"] {
   appearance: textfield;
+}
+
+.line .value:focus-visible {
+  outline: 0.09em solid var(--foreground);
+  outline-offset: 0.06em;
 }
 
 .line .value {

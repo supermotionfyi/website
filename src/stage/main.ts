@@ -1,4 +1,4 @@
-import { isSize, type SceneName, type Size } from "#runner/lib/camera.ts";
+import { isSize, SIZES, type SceneName, type Size } from "#runner/lib/camera.ts";
 import { isLook, LOOKS, type Look, type Medium } from "#runner/lib/looks.ts";
 import { Cursor } from "./cursor.ts";
 import type { Stage } from "./stage.ts";
@@ -34,6 +34,7 @@ let typing = 0;
 let borrowed: Look | undefined;
 let edges: { el: HTMLElement; x: number }[] = [];
 let tearing: Medium | undefined;
+let covered = false;
 
 function flip(el: HTMLElement, look: Medium) {
   if (el.dataset.look !== look) el.dataset.look = look;
@@ -203,6 +204,20 @@ narrow.addEventListener("change", dock);
 const sections = all("section[data-scene]");
 const seen = new Set<Prop>(["look"]);
 const texts = all("section[data-scene]:not([data-scene=ledge]) :is(.title, p, [data-slot=copy-row])");
+const SHAPES = Object.keys(SIZES).filter(isSize);
+const PULLS = [9.8, 4, 1.6, -9.8];
+const turns: Record<string, () => void> = {
+  look: () => setLook(step(1)),
+  gravity: () => setGravity(PULLS[(PULLS.indexOf(state.gravity) + 1) % PULLS.length] ?? 9.8),
+  size: () => setSize(SHAPES[(SHAPES.indexOf(state.size) + 1) % SHAPES.length] ?? "16:9"),
+};
+for (const button of all("[data-turn]"))
+  button.addEventListener("click", () => {
+    stop();
+    const name = button.dataset.turn as Prop;
+    turns[name]?.();
+    button.setAttribute("aria-label", `Change ${name}, now ${state[name]}`);
+  });
 const roof = one("#line .line");
 function yieldToLine() {
   const top = Math.min(roof.getBoundingClientRect().top, one("[data-dock]").getBoundingClientRect().top) - 4;
@@ -214,6 +229,8 @@ function survey() {
   const next = (current?.dataset.scene ?? "look") as SceneName;
   const ledge = next === "ledge" ? ledges.map((el) => el.getBoundingClientRect().top).filter((top) => top > innerHeight * 0.12).at(0) : undefined;
   if (stage) stage.ledge = next === "ledge" ? Math.min(innerHeight * 1.4, ledge ?? innerHeight * 1.4) : undefined;
+  covered = (ledges.at(-1)?.getBoundingClientRect().top ?? 1) <= 0;
+  stage?.show(!document.hidden && !covered);
   if (next !== scene) enter(next);
   else if (still) stage?.refresh();
   yieldToLine();
@@ -326,7 +343,7 @@ addEventListener("resize", () => {
   survey();
   rest();
 });
-document.addEventListener("visibilitychange", () => stage?.show(!document.hidden));
+document.addEventListener("visibilitychange", () => stage?.show(!document.hidden && !covered));
 show();
 enter(scene);
 survey();
@@ -355,6 +372,7 @@ async function light() {
     stage = undefined;
     live = false;
     stageBox.dataset.flat = "";
+    document.documentElement.dataset.flat = "";
   }
 }
 if ("requestIdleCallback" in window) requestIdleCallback(() => void light(), { timeout: 600 });

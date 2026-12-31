@@ -8,7 +8,7 @@ export const SHOTS: Record<SceneName, Pair> = {
   gravity: { wide: { x: 0.72, feet: 0.8, z: 0.68, eye: 170 }, tall: { x: 0.53, feet: 0.79, z: 0.6, eye: 170 } },
   size: { wide: { x: 0.7, feet: 0.68, z: 0.44, eye: 170 }, tall: { x: 0.5, feet: 0.66, z: 0.42, eye: 170 } },
   agent: { wide: { x: 0.74, feet: 0.8, z: 0.7, eye: 160 }, tall: { x: 0.53, feet: 0.8, z: 0.55, eye: 170 } },
-  ledge: { wide: { x: 0.7, feet: 0.4, z: 0.3, eye: 200 }, tall: { x: 0.62, feet: 0.4, z: 0.3, eye: 200 } },
+  ledge: { wide: { x: 0.7, feet: 0.4, z: 0.42, eye: 200 }, tall: { x: 0.6, feet: 0.4, z: 0.36, eye: 200 } },
 };
 
 export const isTall = (width: number, height: number) => width / height < 0.8;

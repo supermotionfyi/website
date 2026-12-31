@@ -20,7 +20,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-32";
 ---
 
 <SiteLayout head={{ title: "Super Motion: write video in TSX", description: site.description }} rhythm="flush" nav={{ ...wear, toggle: false }}>
-  <SiteFooter slot="footer" data-look="line" class="bg-background text-foreground" />
+  <SiteFooter slot="footer" {...wear} class="bg-background text-foreground" />
   <div id="stage" data-wear data-look="pencil"><canvas aria-hidden="true"></canvas></div>
   <section data-scene="look" class="flex min-h-[130svh] flex-col pt-12 md:pt-24">
     <Container size="wide" class="flex flex-col items-start gap-6">
@@ -35,11 +35,12 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-32";
       </fieldset>
     </Container>
   </section>
+  <Line />
 
   <section data-scene="frame" class={shot}>
     <Container size="wide" class="flex flex-col items-start gap-6">
       <Title text="A frame is a function of its number." />
-      <p class={`${copy} strip`} {...wear}><span>Drag to another frame and come back. Frame <span data-frame-text>128</span> is the same drawing every time, so eight workers can render a video out of order and still match one.</span></p>
+      <p class={`${copy} strip`} {...wear}><span><span data-live>Drag to another frame and come back. </span>Frame <span data-frame-text>128</span> is the same drawing every time, so eight workers can render a video out of order and still match one.</span></p>
       <div class="solid pad w-full max-w-xl px-4 py-2" data-tray="frame" data-live {...wear}>
         <input class="dial" type="range" min="0" max="239" value="128" aria-label="Frame" data-frame-dial />
         <p class="font-mono text-sm">frame <span data-frame-text>128</span>, fingerprint <output data-hash>computing</output></p>
@@ -80,7 +81,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-32";
 
   <section id="film" data-scene="ledge" class="flex flex-col pt-[45svh] pb-32">
     <Container size="wide">
-      <div class="solid mx-auto max-w-5xl" data-ledge data-look="line">
+      <div class="solid mx-auto max-w-5xl" data-ledge {...wear}>
         <video class="block aspect-video w-full bg-background" controls muted playsinline preload="none" poster={FILM.poster} src={FILM.video} aria-label="Excerpt from the Super Motion launch film"></video>
         <div class="flex flex-wrap items-baseline justify-between gap-3 bg-background px-6 py-4 text-foreground">
           <h2 class="text-xl font-semibold">The launch film</h2>
@@ -91,12 +92,12 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-32";
   </section>
 
   <section id="take" data-scene="ledge" class="pt-[45svh]">
-    <div class="solid bg-background py-24 text-foreground" data-ledge data-look="line">
+    <div class="solid bg-background py-24 text-foreground" data-ledge {...wear}>
       <Container size="wide" class="grid gap-16 lg:grid-cols-2">
         <div class="flex min-w-0 flex-col items-start gap-6">
-          <h2 class="title small">Take this Runner with you.</h2>
-          <p class={copy}>You made this one. The command below renders it to video on your own machine, from the same source this page draws with.</p>
-          <p class="line max-w-full overflow-x-auto text-lg md:text-xl" data-final-line dir="ltr" tabindex="0">&lt;Runner look="<span class="value" data-out="look">pencil</span>" gravity=&lbrace;<span class="value" data-out="gravity">9.8</span>&rbrace; size="<span class="value" data-out="size">16:9</span>" /&gt;</p>
+          <Title text="Take this Runner with you." />
+          <p class={copy}>You made this one, and you can still click its values. The command below renders it to video on your own machine, from the same source this page draws with.</p>
+          <div class="line final" dir="ltr">&lt;Runner<br />&nbsp;&nbsp;look="<button type="button" class="value" data-turn="look" aria-label="Change look"><span data-out="look">pencil</span></button>"<br />&nbsp;&nbsp;gravity=&lbrace;<button type="button" class="value" data-turn="gravity" aria-label="Change gravity"><span data-out="gravity">9.8</span></button>&rbrace;<br />&nbsp;&nbsp;size="<button type="button" class="value" data-turn="size" aria-label="Change size"><span data-out="size">16:9</span></button>"<br />/&gt;</div>
           <pre class="w-full overflow-x-auto rounded-card border p-4 font-mono text-sm" tabindex="0"><code data-command>git clone https://github.com/supermotionfyi/website
 cd website/runner
 supermotion render video.tsx -o runner.mp4</code></pre>
@@ -118,7 +119,6 @@ supermotion render video.tsx -o runner.mp4</code></pre>
       </Container>
     </div>
   </section>
-  <Line />
   <Cursor />
   <script>
     import "#src/stage/main.ts";
