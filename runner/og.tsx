@@ -17,7 +17,7 @@ function Card(props: Card) {
       <World look={props.from} frame={props.frame} gravity={9.8} shot={SHOT} width={width} height={height} />
       <World look={props.to} frame={props.frame} gravity={9.8} shot={SHOT} width={width} height={height} cut={1480} />
       <Svg style={{ position: "absolute", left: 60, top: 52, width: 50, height: 55 }} width={50} height={55} src={'<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 170 600 660" width="50" height="55">' + BOLT + "</svg>"} />
-      <Text style={{ position: "absolute", left: 124, top: 58, fontFamily: onest, fontSize: 32, fontWeight: 600, lineHeight: 42, color: "#F4F1FF" }}>Super Motion</Text>
+      <Text style={{ position: "absolute", left: 124, top: 58, fontFamily: onest, fontSize: 32, fontWeight: 600, lineHeight: 42, letterSpacing: -0.8, color: "#F4F1FF" }}>supermotion</Text>
       <Text style={{ position: "absolute", left: 56, top: 136, width: 620, fontFamily: onest, fontSize: 116, fontWeight: 600, lineHeight: 106, letterSpacing: -5, color: "#F4F1FF" }}>{props.title}</Text>
       <CodeLine look={props.from} parts={props.line} x={58} y={height - 48} size={size} width={width} height={height} />
     </AbsoluteFill>
