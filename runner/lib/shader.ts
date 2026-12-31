@@ -24,7 +24,8 @@ vec3 skin(int id,int mat,float t,vec2 b,float flow){
   if(id==8) return y?mix(vec3(0.07,0.066,0.09),v3,0.2+0.5*t):w?vec3(0.95):mix(vec3(0.07,0.066,0.09),vec3(0.43,0.24,0.89),0.16+0.4*t);
   return mix(mix(v0,v2,clamp(t*2.0,0.0,1.0)),v4,clamp(t*2.0-1.0,0.0,1.0));
 }`;
-const SOFT = `float soft(vec2 p,float r){ float s=0.0; for(int i=0;i<32;i++){ float g=float(i)*2.399, d=sqrt((float(i)+0.5)/32.0)*r; s+=FIG(p+vec2(cos(g),sin(g))*d).a; } return s/32.0; }`;
+const SOFT = `float at(vec2 p){ vec4 q=FIG(p); return q.a*(1.0-step(0.7,q.g)); }
+float soft(vec2 p,float r){ float s=0.0; for(int i=0;i<32;i++){ float g=float(i)*2.399, d=sqrt((float(i)+0.5)/32.0)*r; s+=at(p+vec2(cos(g),sin(g))*d); } return s/32.0; }`;
 const PAINT = `vec3 back(vec2 p){
   vec2 s=vec2((p.x-mid.x)*fit+960.0+cam.x*(ID==4?0.018:0.05),(p.y-cam.z)*fit+(ID==9?866.0:900.0));
   if(ID==10) return vec3(0.055,0.054,0.075)*(0.94+0.12*n(p*0.7));
@@ -50,7 +51,6 @@ float tear(float y){
   float b=i<1.0?-34.0:i<2.0?30.0:i<3.0?-16.0:i<4.0?52.0:i<5.0?8.0:i<6.0?-40.0:i<7.0?22.0:-12.0;
   return mix(a*1.6-(i-4.0)*26.0,b*1.6-(i-3.0)*26.0,f);
 }
-float at(vec2 p){ vec4 q=FIG(p); return q.a*(1.0-step(0.7,q.g)); }
 vec4 paint(vec2 raw){
   float e=raw.x-cut.x-tear(raw.y), a0=cut.y>0.5?smoothstep(-1.0,1.0,e):1.0;
   if(a0<=0.0){ float w=smoothstep(-64.0,0.0,e); return vec4(0.0,0.0,0.0,0.42*w*w); }

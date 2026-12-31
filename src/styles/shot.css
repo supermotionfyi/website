@@ -20,39 +20,95 @@ html[data-cursor="yours"] * {
   background: var(--background) center / cover no-repeat;
 }
 
-#stage[data-flat][data-look="pencil"] {
+
+#stage:not([data-ready])[data-look="pencil"] {
   background-image: url("/stills/pencil.webp");
 }
+
 #stage[data-flat][data-look="riso"] {
   background-image: url("/stills/riso.webp");
 }
+
 #stage[data-flat][data-look="paper"] {
   background-image: url("/stills/paper.webp");
 }
+
 #stage[data-flat][data-look="comic"] {
   background-image: url("/stills/comic.webp");
 }
+
 #stage[data-flat][data-look="blueprint"] {
   background-image: url("/stills/blueprint.webp");
 }
+
 #stage[data-flat][data-look="pixel"] {
   background-image: url("/stills/pixel.webp");
 }
+
 #stage[data-flat][data-look="cel"] {
   background-image: url("/stills/cel.webp");
 }
+
 #stage[data-flat][data-look="oil"] {
   background-image: url("/stills/oil.webp");
 }
+
 #stage[data-flat][data-look="line"] {
   background-image: url("/stills/line.webp");
 }
+
 #stage[data-flat][data-look="3d"] {
   background-image: url("/stills/3d.webp");
 }
 
-#stage[data-flat] {
+#stage:not([data-ready]) {
   background-position: 74% 100%;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  #stage:not([data-ready])[data-look="pencil"] {
+    background-image: url("/stills/pencil-tall.webp");
+  }
+
+  #stage[data-flat][data-look="riso"] {
+    background-image: url("/stills/riso-tall.webp");
+  }
+
+  #stage[data-flat][data-look="paper"] {
+    background-image: url("/stills/paper-tall.webp");
+  }
+
+  #stage[data-flat][data-look="comic"] {
+    background-image: url("/stills/comic-tall.webp");
+  }
+
+  #stage[data-flat][data-look="blueprint"] {
+    background-image: url("/stills/blueprint-tall.webp");
+  }
+
+  #stage[data-flat][data-look="pixel"] {
+    background-image: url("/stills/pixel-tall.webp");
+  }
+
+  #stage[data-flat][data-look="cel"] {
+    background-image: url("/stills/cel-tall.webp");
+  }
+
+  #stage[data-flat][data-look="oil"] {
+    background-image: url("/stills/oil-tall.webp");
+  }
+
+  #stage[data-flat][data-look="line"] {
+    background-image: url("/stills/line-tall.webp");
+  }
+
+  #stage[data-flat][data-look="3d"] {
+    background-image: url("/stills/3d-tall.webp");
+  }
+
+  #stage:not([data-ready]) {
+    background-position: 50% 100%;
+  }
 }
 
 #stage[data-flat] canvas {
@@ -520,10 +576,6 @@ section[data-scene] [data-wear],
 }
 
 @media (scripting: none) {
-  #stage {
-    background-image: url("/stills/pencil.webp");
-    background-position: 74% 100%;
-  }
 
   #line,
   #cursor,
