@@ -1,0 +1,7 @@
+{
+  "tag": "v0.2.4",
+  "sha256": {
+    "install.sh": "a91f55083c620165bafc6529d967d79673b4d8e3dd2f9940122cf881f0228e88",
+    "install.ps1": "4878c009317fd545f63b7a76095a379f3a07b6f11dfd05fdcce7c8da73c473ca"
+  }
+}

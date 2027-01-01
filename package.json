@@ -17,6 +17,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "installers": "bun scripts/installers.ts",
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro sync && bun check --no-script --runExternalCode",
