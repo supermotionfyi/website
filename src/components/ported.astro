@@ -16,7 +16,7 @@ const list = new Intl.ListFormat("en-GB");
 
 <section id="ported-demos" class="part">
   <Title look="sheet" text={"FFrames' own demos, up to " + mostSooner(machines) + " sooner."} />
-  <p class="lead">FFrames' time is its first compile plus one render. {counts(machines)}, one run each.</p>
+  <p class="lead">FFrames' time is its first compile plus one render. {counts(machines)}. Super Motion is the middle of three runs, FFrames one run.</p>
   {machines.length > 1 && <Switch all name="machine" legend="Show every demo on" options={machines.map(({ id, short }) => ({ id, label: short }))} />}
   <div class="stack">
     <h3 class="sr-only">The demos</h3>

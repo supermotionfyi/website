@@ -7,7 +7,7 @@
       "short": "Colab A100",
       "tag": "A100",
       "date": "2027-01-01",
-      "supermotion_version": "0.2.4 with changes that are not released yet",
+      "supermotion_version": "0.2.4, build b87855d",
       "tested": 22,
       "demos": [
         {
@@ -18,7 +18,7 @@
           "width": 1280,
           "height": 720,
           "fps": 30,
-          "supermotion_seconds": 0.866,
+          "supermotion_seconds": 0.766,
           "fframes_compile_seconds": 98.242,
           "fframes_render_seconds": 1.017
         },
@@ -30,7 +30,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 60,
-          "supermotion_seconds": 46.465,
+          "supermotion_seconds": 33.764,
           "fframes_compile_seconds": 132.179,
           "fframes_render_seconds": 20.241
         },
@@ -42,7 +42,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 30,
-          "supermotion_seconds": 12.937,
+          "supermotion_seconds": 11.964,
           "fframes_compile_seconds": 98.568,
           "fframes_render_seconds": 13.337
         },
@@ -54,7 +54,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 60,
-          "supermotion_seconds": 17.303,
+          "supermotion_seconds": 16.385,
           "fframes_compile_seconds": 294.527,
           "fframes_render_seconds": 21.049
         },
@@ -66,7 +66,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 30,
-          "supermotion_seconds": 1.671,
+          "supermotion_seconds": 1.574,
           "fframes_compile_seconds": 97.685,
           "fframes_render_seconds": 1.822
         },
@@ -78,7 +78,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 24,
-          "supermotion_seconds": 5.191,
+          "supermotion_seconds": 5.058,
           "fframes_compile_seconds": 101.854,
           "fframes_render_seconds": 2.723
         },
@@ -90,7 +90,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 60,
-          "supermotion_seconds": 77.732,
+          "supermotion_seconds": 72.526,
           "fframes_compile_seconds": 99.827,
           "fframes_render_seconds": 76.096
         },
@@ -102,7 +102,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 30,
-          "supermotion_seconds": 4.835,
+          "supermotion_seconds": 4.696,
           "fframes_compile_seconds": 291.276,
           "fframes_render_seconds": 5.042
         },
@@ -114,7 +114,7 @@
           "width": 1080,
           "height": 1920,
           "fps": 60,
-          "supermotion_seconds": 11.457,
+          "supermotion_seconds": 10.785,
           "fframes_compile_seconds": 294.527,
           "fframes_render_seconds": 8.679
         },
@@ -126,7 +126,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 60,
-          "supermotion_seconds": 3.342,
+          "supermotion_seconds": 3.242,
           "fframes_compile_seconds": 172.725,
           "fframes_render_seconds": 4.528
         },
@@ -138,7 +138,7 @@
           "width": 1440,
           "height": 1080,
           "fps": 24,
-          "supermotion_seconds": 9.616,
+          "supermotion_seconds": 9.39,
           "fframes_compile_seconds": 102.956,
           "fframes_render_seconds": 17.029
         },
@@ -150,7 +150,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 60,
-          "supermotion_seconds": 9.18,
+          "supermotion_seconds": 9.24,
           "fframes_compile_seconds": 98.036,
           "fframes_render_seconds": 8.718
         },
@@ -162,7 +162,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 60,
-          "supermotion_seconds": 3.126,
+          "supermotion_seconds": 2.878,
           "fframes_compile_seconds": 102.174,
           "fframes_render_seconds": 2.635
         },
@@ -174,7 +174,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 30,
-          "supermotion_seconds": 40.903,
+          "supermotion_seconds": 38.178,
           "fframes_compile_seconds": 106.885,
           "fframes_render_seconds": 244.192
         },
@@ -186,7 +186,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 60,
-          "supermotion_seconds": 13.128,
+          "supermotion_seconds": 12.275,
           "fframes_compile_seconds": 98.357,
           "fframes_render_seconds": 14.152
         },
@@ -198,7 +198,7 @@
           "width": 1080,
           "height": 1350,
           "fps": 48,
-          "supermotion_seconds": 19.778,
+          "supermotion_seconds": 18.939,
           "fframes_compile_seconds": 98.699,
           "fframes_render_seconds": 31.413
         },
@@ -210,7 +210,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 30,
-          "supermotion_seconds": 14.451,
+          "supermotion_seconds": 12.635,
           "fframes_compile_seconds": 101.258,
           "fframes_render_seconds": 8.317
         },
@@ -222,7 +222,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 30,
-          "supermotion_seconds": 2.888,
+          "supermotion_seconds": 2.628,
           "fframes_compile_seconds": 98.606,
           "fframes_render_seconds": 3.128
         },
@@ -234,7 +234,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 30,
-          "supermotion_seconds": 3.633,
+          "supermotion_seconds": 3.276,
           "fframes_compile_seconds": 98.412,
           "fframes_render_seconds": 4.046
         },
@@ -246,7 +246,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 30,
-          "supermotion_seconds": 8.949,
+          "supermotion_seconds": 2.475,
           "fframes_compile_seconds": 128.21,
           "fframes_render_seconds": 2.382
         },
@@ -258,7 +258,7 @@
           "width": 1920,
           "height": 1080,
           "fps": 24,
-          "supermotion_seconds": 66.64,
+          "supermotion_seconds": 62.796,
           "fframes_compile_seconds": 98.593,
           "fframes_render_seconds": 67.632
         },
@@ -270,7 +270,7 @@
           "width": 1080,
           "height": 1920,
           "fps": 60,
-          "supermotion_seconds": 13.987,
+          "supermotion_seconds": 13.08,
           "fframes_compile_seconds": 293.713,
           "fframes_render_seconds": 13.781
         }

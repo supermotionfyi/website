@@ -24,7 +24,7 @@ const { title, charts } = summary(data);
   {machine && (
     <div id="ported-demos" class="stack">
       <h3>FFrames' own demos, up to {mostSooner([machine])} sooner</h3>
-      <p>Super Motion finished first in {machine.shown} of {machine.tested}. FFrames' time is its first compile plus one render. One run each on {machine.label}.</p>
+      <p>Super Motion finished first in {machine.shown} of {machine.tested}. FFrames' time is its first compile plus one render. Measured on {machine.label}.</p>
       <div class="features">{key.map((demo) => <Demo demo={demo} feature linked={false} />)}</div>
     </div>
   )}
