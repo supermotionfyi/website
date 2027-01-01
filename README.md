@@ -1,6 +1,6 @@
 # supermotion.fyi
 
-The website for [Super Motion](https://github.com/SuperNSH/supermotion), a command line tool that renders TSX to finished video.
+The website for [Super Motion](https://github.com/supermotionfyi/supermotion), a command line tool that renders TSX to finished video.
 
 The page is one continuous shot with one line of code in it: `<Runner look="pencil" />`. Anything yellow is yours to change, and the world the Runner is in changes with it.
 
@@ -69,7 +69,7 @@ curl -fsSL https://supermotion.fyi/install.sh | sh
 irm https://supermotion.fyi/install.ps1 | iex
 ```
 
-`public/install.sh` and `public/install.ps1` are byte-for-byte copies from [Super Motion](https://github.com/SuperNSH/supermotion), served as plain text and cached for five minutes. `src/data/installers.json` records the tag they came from and their SHA-256, and `verify` fails if a built file differs. Change the scripts in the Super Motion repository, never here.
+`public/install.sh` and `public/install.ps1` are byte-for-byte copies from [Super Motion](https://github.com/supermotionfyi/supermotion), served as plain text and cached for five minutes. `src/data/installers.json` records the tag they came from and their SHA-256, and `verify` fails if a built file differs. Change the scripts in the Super Motion repository, never here.
 
 The tag pins the script only. The script itself picks which Super Motion build to download.
 

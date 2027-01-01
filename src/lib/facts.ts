@@ -3,7 +3,7 @@ import site, { INSTALL_PS1, INSTALL_SH } from "#src/site.ts";
 
 export const INSTALL = `curl -fsSL ${site.url}${INSTALL_SH} | sh`;
 export const INSTALL_WINDOWS = `irm ${site.url}${INSTALL_PS1} | iex`;
-export const INSTALL_SOURCE = "cargo install --locked --git https://github.com/SuperNSH/supermotion supermotion";
+export const INSTALL_SOURCE = "cargo install --locked --git https://github.com/supermotionfyi/supermotion supermotion";
 export const HASHES = "supermotion render video.tsx -o out.mp4 --concurrency 8 --frame-hashes frames.txt";
 export const START = ["supermotion init demo", "cd demo", "supermotion render video.tsx -o out.mp4"];
 export const FILM = {

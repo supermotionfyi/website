@@ -1,6 +1,6 @@
 import { defineSite } from "@hmziqrs/brand-core/site";
 
-export const REPO = "https://github.com/SuperNSH/supermotion";
+export const REPO = "https://github.com/supermotionfyi/supermotion";
 export const REFERENCE = `${REPO}/tree/master/skills/supermotion/reference`;
 
 export const INSTALL_SH = "/install.sh";

@@ -6,14 +6,15 @@ import pinned from "../src/data/installers.json" with { type: "json" };
 import { REPO } from "../src/site.ts";
 
 const tag = process.argv[2] ?? pinned.tag;
-if (!/^v\d+\.\d+\.\d+$/.test(tag)) throw new Error("give a release tag such as v0.2.4, not " + tag);
+if (!/^(v\d+\.\d+\.\d+|[0-9a-f]{40})$/.test(tag)) throw new Error("give a release tag such as v0.2.4 or a full commit id, not " + tag);
+const ref = tag.startsWith("v") ? "refs/tags/" + tag : tag;
 
 const local = process.env.SUPERMOTION_SOURCE;
 const raw = REPO.replace("github.com", "raw.githubusercontent.com");
 
 async function source(name: string) {
-  if (local) return execFileSync("git", ["-C", local, "show", "refs/tags/" + tag + ":" + name]);
-  const response = await fetch(raw + "/refs/tags/" + tag + "/" + name);
+  if (local) return execFileSync("git", ["-C", local, "show", ref + ":" + name]);
+  const response = await fetch(raw + "/" + ref + "/" + name);
   if (!response.ok) throw new Error(name + " at " + tag + " answered " + response.status);
   return Buffer.from(await response.arrayBuffer());
 }
