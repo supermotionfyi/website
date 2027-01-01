@@ -1,0 +1,12 @@
+---
+import type { Part } from "#src/lib/row.ts";
+
+interface Props {
+  parts: Part[];
+  broken?: boolean | undefined;
+  own?: boolean;
+}
+const { parts, broken = false, own = false } = Astro.props;
+---
+
+<div class:list={["run", { broken }]} aria-hidden="true">{parts.map((part) => <i class={part.kind} data-own={own && part.kind === "tool" ? "bar" : undefined} style={{ width: part.width }}></i>)}</div>

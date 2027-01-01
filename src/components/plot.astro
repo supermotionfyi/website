@@ -1,0 +1,23 @@
+---
+import Bar from "#src/components/bar.astro";
+import type { Plot } from "#src/lib/bench.ts";
+import { OWN } from "#src/lib/row.ts";
+
+interface Props {
+  plot: Plot;
+}
+const { plot } = Astro.props;
+const own = plot.marks.find(({ tool }) => tool === OWN), others = plot.marks.filter(({ tool }) => tool !== OWN);
+---
+
+<li class="race plot" id={plot.id}>
+  <h3>{plot.name}</h3>
+  <p class="about">{plot.about}</p>
+  <ul class="marks">
+    {plot.marks.map((mark) => <li data-own={mark.tool === OWN}><span class="who">{mark.tool !== OWN && <i class="badge" aria-hidden="true">{mark.letter}</i>}{mark.name}</span> <span class="figure"><strong>{mark.value}</strong>{mark.at && " s"}</span></li>)}
+  </ul>
+  <div class="track lane" data-own="true" aria-hidden="true">
+    <Bar parts={own?.at ? [{ kind: "tool", width: own.at }] : []} own />
+    {others.map((mark) => mark.at && <span class:list={["mark", { low: mark.low }]} style={{ left: mark.at }}><i class="badge">{mark.letter}</i></span>)}
+  </div>
+</li>

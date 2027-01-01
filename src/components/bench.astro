@@ -1,12 +1,9 @@
 ---
 import Choice from "#src/components/choice.astro";
-import Fact from "#src/components/fact.astro";
-import Lane from "#src/components/lane.astro";
-import Legend from "#src/components/legend.astro";
 import Measured from "#src/components/measured.astro";
-import Race from "#src/components/race.astro";
+import Plot from "#src/components/plot.astro";
 import Title from "#src/components/title.astro";
-import { sceneRaces, totals, versions, winners, type Benchmarks } from "#src/lib/bench.ts";
+import { scenePlots, sceneTables, sceneTitle, versions, winners, type Benchmarks } from "#src/lib/bench.ts";
 
 interface Props {
   data: Benchmarks;
@@ -15,25 +12,41 @@ const { data } = Astro.props;
 ---
 
 <section id="benchmarks" class="part" data-choose="settings">
-  <Title look="sheet" text="The same scenes in every tool." />
-  <p class="lead">All the scenes, added together. Shorter is faster.</p>
+  <Title look="sheet" text={sceneTitle(data)} />
+  {data.tracks.map((track) => <p class="lead" data-for={track.id}>{winners(data, track.id)} {track.about}</p>)}
   <Choice name="settings" legend="Settings" options={data.tracks} />
-  <Legend parts={["own", "other", "compile"]} />
   {data.tracks.map((track) => (
     <div class="stack" data-for={track.id}>
-      <ol class="key">{totals(data, track.id).map((row) => <Lane {...row} />)}</ol>
-      <div class="stack">
-        <h3>Scene by scene</h3>
-        <p class="lead">{winners(data, track.id)}</p>
-        <p>{track.about} The bracket on each bar runs from the fastest run to the slowest, and each scene has its own scale.</p>
-        <div class="races">{sceneRaces(data, track.id).map((race) => <Race race={race} />)}</div>
-      </div>
+      <ol class="plots">{scenePlots(data, track.id).map((plot) => <Plot plot={plot} />)}</ol>
+      <Measured title="Every number">
+        <div class="tables">
+          {sceneTables(data, track.id).map((table) => (
+            <table>
+              <caption>{table.name}</caption>
+              <thead><tr><th scope="col">Tool</th><th scope="col">Time</th><th scope="col">First run</th><th scope="col">Memory</th></tr></thead>
+              <tbody>
+                {table.rows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.name}{row.note && <small>{row.note}</small>}</th>
+                    <td>{row.time}{row.range && <small>{row.range}</small>}</td>
+                    <td>{row.cold ?? <span class="sr-only">Not applicable</span>}</td>
+                    <td>{row.memory ?? <span class="sr-only">Not measured</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
+        </div>
+      </Measured>
     </div>
   ))}
-  <Measured title="How we measured">
-    <div><dt>Time</dt><dd>The median time from starting the command to a finished file.</dd></div>
-    <div><dt>Encoder</dt><dd>HyperFrames encodes with the x264 preset <code>faster</code>, because it has no setting for it. The others use <code>medium</code>, which is more work.</dd></div>
-    <div><dt>Machine</dt><dd><Fact kind="machine" label={data.machine} /></dd></div>
-    <div><dt>Versions</dt><dd>{versions(data)}.</dd></div>
+  <Measured title="How we measured the four tools">
+    <dl>
+      <div><dt>Time</dt><dd>The median time from starting the command to a finished file. The small figures under it are the fastest and the slowest run.</dd></div>
+      <div><dt>Encoder</dt><dd>HyperFrames encodes with the x264 preset <code>faster</code>, because it has no setting for it. The others use <code>medium</code>, which is more work.</dd></div>
+      <div><dt>Machine</dt><dd>{data.machine}.</dd></div>
+      <div><dt>Versions</dt><dd>{versions(data)}.</dd></div>
+      <div><dt>Check it yourself</dt><dd>The rules, scripts and raw logs are in the <a href={data.repository}>benchmarks repository</a>, and corrections are welcome.</dd></div>
+    </dl>
   </Measured>
 </section>

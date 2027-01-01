@@ -1,0 +1,29 @@
+---
+import Bar from "#src/components/bar.astro";
+import { PICTURE } from "#src/lib/pictures.ts";
+import type { DemoCard } from "#src/lib/ported.ts";
+
+interface Props {
+  demo: DemoCard;
+  feature?: boolean;
+  linked?: boolean;
+}
+const { demo, feature = false, linked = true } = Astro.props;
+const { own, other } = demo;
+const sizes = feature ? "(width >= 64rem) 56vw, 100vw" : "(width >= 64rem) 22vw, 50vw";
+---
+
+<article class:list={["race", feature ? "feature" : "tile"]} id={linked ? demo.id : undefined}>
+  <div class="frame"><img src={demo.picture.src} srcset={demo.picture.srcset} sizes={sizes} width={PICTURE.width} height={PICTURE.height} alt={demo.picture.alt} loading="lazy" decoding="async" /></div>
+  <h4>{linked ? <a href={"#" + demo.id}>{demo.name}</a> : demo.name}</h4>
+  {feature && <p class="sooner"><strong>{demo.lead}</strong> sooner</p>}
+  <ul>
+    <li class="lane" data-own="true"><span class="who">Super Motion</span><span class="figure"><strong>{own.value}</strong> s</span><Bar parts={[{ kind: "tool", width: own.width }]} own /></li>
+    <li class="lane">
+      <span class="who">FFrames</span><span class="figure"><strong>{other.value}</strong> s</span>
+      <Bar parts={[{ kind: "compile", width: other.compile.width }, { kind: "render", width: other.render.width }]} />
+      <span class="note"><span><i class="compile" aria-hidden="true"></i>{other.compile.value} s compile</span> <span><i class="render" aria-hidden="true"></i>{other.render.value} s render</span></span>
+    </li>
+  </ul>
+  <p class="about">{demo.about}</p>
+</article>

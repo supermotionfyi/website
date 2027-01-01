@@ -5,18 +5,20 @@ import Container from "#brand/blocks/site/container.astro";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import SiteFooter from "#brand/components/site-footer.astro";
 import Bench from "#src/components/bench.astro";
+import Chart from "#src/components/chart.astro";
 import Cpu from "#src/components/cpu.astro";
 import Fonts from "#src/components/fonts.astro";
 import Needs from "#src/components/needs.astro";
 import Ported from "#src/components/ported.astro";
 import Title from "#src/components/title.astro";
-import { published } from "#src/lib/bench.ts";
+import { published, summary } from "#src/lib/bench.ts";
 import { BENCHMARKS } from "#src/lib/facts.ts";
 import { ported } from "#src/lib/ported.ts";
 import { benchmarksPage } from "#src/lib/structured.ts";
 import { SHEET_PALETTE } from "#src/site.ts";
 
 const data = published();
+const opening = data && summary(data);
 const machines = ported();
 const sheet = { "data-look": "sheet" };
 ---
@@ -28,19 +30,13 @@ const sheet = { "data-look": "sheet" };
   <div class="results" {...sheet}>
     <Container size="wide">
       <header class="opening">
-        <Title as="h1" look="sheet" small text="Render times, measured." />
-        <p class="lead">Super Motion, timed against Remotion, HyperFrames and FFrames. The Super Motion project runs these tests.</p>
-        {data && <p>The rules, scripts and raw logs of the four-tool test are in the <a href={data.repository}>benchmarks repository</a>, and corrections are welcome.</p>}
-        <nav aria-label="On this page">
-          {data && <a href="#benchmarks">Same scenes</a>}
-          {machines && <a href="#ported-demos">FFrames' demos</a>}
-          <a href="#setup">Install and disk</a>
-          <a href="#cpu">CPU only</a>
-        </nav>
+        <Title as="h1" look="sheet" small text={opening?.title ?? "Render times, measured."} />
+        <p class="lead">{data ? "The same " + data.scenes.length + " scenes, built in " + data.tools.length + " tools and timed on the same machine by the Super Motion project." : "Timed by the Super Motion project."}</p>
+        {opening && <div class="trio">{opening.charts.map((chart) => <Chart chart={chart} as="h2" />)}</div>}
       </header>
-      {data && <Bench data={data} />}
       {machines && <Ported machines={machines} />}
-      <Needs data={data} look="sheet" full />
+      {data && <Bench data={data} />}
+      <Needs data={data} look="sheet" />
       <Cpu look="sheet" />
     </Container>
   </div>

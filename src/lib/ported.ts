@@ -1,5 +1,6 @@
 import data from "#src/data/ported-demos.json";
-import { OWN, share, type Race } from "#src/lib/row.ts";
+import { picture } from "#src/lib/pictures.ts";
+import { share, times } from "#src/lib/row.ts";
 
 type Demo = {
   id: string;
@@ -37,41 +38,30 @@ function verify(machine: Machine) {
     for (const key of NUMBERS) if (!(demo[key] > 0)) throw new Error(where + "/ " + demo.id + " needs " + key);
 }
 
-function race(machine: string, demo: Demo): Race {
+const ratio = (demo: Demo) => fframesSeconds(demo) / demo.supermotion_seconds;
+
+function card(machine: string, demo: Demo) {
   const compile = cents(demo.fframes_compile_seconds), render = cents(demo.fframes_render_seconds), own = cents(demo.supermotion_seconds);
-  const most = Math.max(own, compile + render);
+  const most = Math.max(own, compile + render), saved = compile + render - own;
   return {
     id: machine + "-" + demo.id,
     name: demo.name,
-    gap: text(compile + render - own),
-    facts: [
-      { kind: "size", value: demo.width + "×" + demo.height, label: demo.kind },
-      { kind: "fps", value: String(demo.fps), unit: "fps" },
-      { kind: "frames", value: demo.frames.toLocaleString("en-GB"), unit: "frames" },
-    ],
-    rows: [
-      { tool: OWN, name: "Super Motion", value: text(own), unit: "s", parts: [{ kind: "tool", width: share(own, most) }], facts: [] },
-      {
-        tool: "fframes",
-        name: "FFrames",
-        value: text(compile + render),
-        unit: "s",
-        parts: [{ kind: "compile", width: share(compile, most) }, { kind: "tool", width: share(render, most) }],
-        facts: [
-          { kind: "compile", value: text(compile), unit: "s", label: "recompile" },
-          { kind: "time", value: text(render), unit: "s", label: "render" },
-        ],
-      },
-    ],
+    picture: picture(demo.id),
+    lead: ratio(demo) >= 2 ? times(ratio(demo)) : Math.floor(saved / 100) + " s",
+    about: demo.width + "×" + demo.height + (demo.kind === "3D" ? " 3D, " : ", ") + demo.fps + " fps, " + demo.frames.toLocaleString("en-GB") + " frames",
+    own: { value: text(own), width: share(own, most) },
+    other: { value: text(compile + render), compile: { value: text(compile), width: share(compile, most) }, render: { value: text(render), width: share(render, most) } },
   };
 }
+
+export const mostSooner = (machines: PortedMachine[]) => times(Math.min(...machines.map((machine) => machine.best)));
 
 export function ported() {
   if (all.draft && import.meta.env.PROD) return undefined;
   const machines = all.draft ? all.machines.filter((machine) => machine.demos.length > 0) : all.machines;
   machines.forEach(verify);
   return machines.map((machine) => {
-    const shown = machine.demos.filter(sooner), key = shown.toSorted((a, b) => gap(b) - gap(a)).slice(0, KEY_DEMOS);
+    const shown = machine.demos.filter(sooner), key = shown.toSorted((a, b) => gap(b) - gap(a)).slice(0, KEY_DEMOS).toSorted((a, b) => ratio(b) - ratio(a));
     return {
       id: machine.id,
       label: machine.label,
@@ -80,10 +70,12 @@ export function ported() {
       tested: machine.tested,
       shown: shown.length,
       rendersSooner: shown.filter((demo) => demo.fframes_render_seconds < demo.supermotion_seconds).length,
-      key: key.map((demo) => race(machine.id, demo)),
-      rest: shown.filter((demo) => !key.includes(demo)).map((demo) => race(machine.id, demo)),
+      best: Math.max(...shown.map(ratio)),
+      key: key.map((demo) => card(machine.id, demo)),
+      rest: shown.filter((demo) => !key.includes(demo)).map((demo) => card(machine.id, demo)),
     };
   });
 }
 
 export type PortedMachine = NonNullable<ReturnType<typeof ported>>[number];
+export type DemoCard = PortedMachine["key"][number];

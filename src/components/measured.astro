@@ -1,10 +1,12 @@
 ---
+import ChevronDown from "@lucide/astro/icons/chevron-down";
+
 interface Props {
   title: string;
 }
 ---
 
-<section class="measured">
-  <h3>{Astro.props.title}</h3>
-  <dl><slot /></dl>
-</section>
+<details class="measured">
+  <summary><span>{Astro.props.title}</span><ChevronDown aria-hidden="true" /></summary>
+  <div><slot /></div>
+</details>

@@ -34,13 +34,10 @@
   --code-token-string: var(--text);
   --code-token-constant: var(--text);
   --code-token-punctuation: var(--text);
-  --fact-time: light-dark(#1a56c4, #8fbcff);
-  --fact-compile: light-dark(#a83f00, #ffa552);
-  --fact-memory: light-dark(#0b6638, #6be3a6);
-  --fact-disk: light-dark(#a3195f, #ff9fd0);
-  --fact-machine: light-dark(#075a69, #63dede);
-  --fact-video: var(--soft);
-  --other: color-mix(in oklab, var(--text) 58%, var(--world));
+  --own: light-dark(#4a1fb8, var(--text));
+  --grey: light-dark(color-mix(in oklab, var(--text) 42%, var(--world)), color-mix(in oklab, var(--text) 56%, var(--world)));
+  --grey-dark: light-dark(color-mix(in oklab, var(--text) 74%, var(--world)), color-mix(in oklab, var(--text) 30%, var(--world)));
+  --grey-edge: color-mix(in oklab, var(--text) 62%, var(--world));
   --runner-deep: #5b2bd0;
   --runner-hot: #d9c9ff;
 }
@@ -53,10 +50,11 @@
   --edge: light-dark(#d9d2ec, #4a4658);
   --ink: var(--text);
   --side: var(--edge);
-  --fact-compile: light-dark(#cf5200, #ffa552);
+  --own: light-dark(#5b2bd0, #b9a0ff);
 }
 
 [data-look="pencil"] {
+  --own: #b9a0ff;
   color-scheme: dark;
   --world: #16161a;
   --text: #f4f1ff;
@@ -67,6 +65,7 @@
 }
 
 [data-look="line"] {
+  --own: #b9a0ff;
   color-scheme: dark;
   --world: #101014;
   --text: #f4f1ff;
@@ -97,6 +96,7 @@
 }
 
 [data-look="cel"] {
+  --own: #b9a0ff;
   color-scheme: dark;
   --world: #080a1c;
   --text: #fff3dc;

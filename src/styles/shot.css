@@ -785,3 +785,48 @@ html[data-flat] #finale::before {
   }
 
 }
+
+.results .opening .title.small {
+  font-size: clamp(2.75rem, 5.2vw, 4.85rem);
+}
+
+.results .line.final {
+  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+}
+
+.results .chart [data-own="true"] .figure strong {
+  font-size: clamp(4.25rem, 21vw, 5.5rem);
+}
+
+@media (width >= 64rem) and (width < 80rem) {
+  .results .trio [data-own="true"] .figure strong {
+    font-size: 4rem;
+  }
+}
+
+.results .sooner strong {
+  font-size: 6rem;
+}
+
+.results .without strong {
+  font-size: clamp(3rem, 4.9vw, 5rem);
+}
+
+.results .without s::after {
+  box-shadow: 0 0 0.3em color-mix(in oklab, var(--runner) 60%, transparent);
+}
+
+.results .giant-figure strong {
+  font-size: clamp(8.5rem, 31vw, 27rem);
+}
+
+.results [data-own="true"] .tool {
+  border-radius: 0 0.25rem 0.25rem 0;
+  box-shadow: 0 0 1.75rem -0.25rem color-mix(in oklab, var(--runner) 75%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .results .race:is(:hover, :focus-within) .frame img {
+    transform: scale(1.035);
+  }
+}

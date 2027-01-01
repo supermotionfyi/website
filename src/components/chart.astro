@@ -1,0 +1,24 @@
+---
+import Bar from "#src/components/bar.astro";
+import { OWN, type Chart } from "#src/lib/row.ts";
+
+interface Props {
+  chart: Chart;
+  as?: "h2" | "h3";
+}
+const { chart, as: Heading = "h3" } = Astro.props;
+---
+
+<article class="chart" id={chart.id}>
+  <Heading class="claim">{chart.claim}</Heading>
+  <p class="about">{chart.about}</p>
+  <ul>
+    {chart.rows.map((row) => (
+      <li class="lane" data-own={row.tool === OWN}>
+        <span class="who">{row.name}{row.note && <> <span class="note">{row.note}</span></>}</span>
+        <span class="figure"><strong>{row.value}</strong>{row.unit && " " + row.unit}</span>
+        <Bar parts={row.parts} broken={row.broken} own={row.tool === OWN} />
+      </li>
+    ))}
+  </ul>
+</article>

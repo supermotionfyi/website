@@ -11,6 +11,7 @@ export default defineConfig({
       exempt: {
         colors: ["src/styles/looks.css"],
         scale: ["src/styles/shot.css"],
+        motion: ["src/styles/shot.css"],
       },
     },
     { name: "repo", paths: ["."], rules: ["suppressions"], enable: ["comments"] },

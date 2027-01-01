@@ -1,45 +1,24 @@
 ---
-import Film from "@lucide/astro/icons/film";
-import Terminal from "@lucide/astro/icons/terminal";
-import X from "@lucide/astro/icons/x";
-import Fact from "#src/components/fact.astro";
-import Lane from "#src/components/lane.astro";
-import Legend from "#src/components/legend.astro";
-import Race from "#src/components/race.astro";
+import Chart from "#src/components/chart.astro";
 import Title from "#src/components/title.astro";
-import { disk, waits, type Benchmarks } from "#src/lib/bench.ts";
+import { installChart, ownInstall, recompiling, type Benchmarks } from "#src/lib/bench.ts";
 
 interface Props {
   data: Benchmarks | undefined;
   look?: "pencil" | "sheet";
-  full?: boolean;
 }
-const { data, look = "pencil", full = false } = Astro.props;
+const { data, look = "pencil" } = Astro.props;
+const WITHOUT = [
+  { what: "Browser", why: "Remotion and HyperFrames render with headless Chrome." },
+  { what: "Rust", why: "An FFrames video is a Rust program, so it needs the toolchain." },
+  { what: "Compile step", why: "Edit the TSX and render again." },
+];
 ---
 
 <section id="setup" class="part">
-  <Title look={look} text="Two programs to install." />
-  <p class="lead">You need two command line programs: Super Motion and FFmpeg.</p>
-  <ul class="need">
-    <li><Terminal aria-hidden="true" /><strong>Super Motion</strong><span>Turns your TSX into frames. One program, already built.</span></li>
-    <li><Film aria-hidden="true" /><strong>FFmpeg</strong><span>Its <code>ffmpeg</code> and <code>ffprobe</code> write most codecs and read video files. Without them, your system's own encoder can still write some codecs.</span></li>
-  </ul>
-  <div class="stack">
-    <h3>What you do not need</h3>
-    <ul class="need without">
-      <li><X aria-hidden="true" /><strong>No browser download</strong><span>Remotion and HyperFrames render with headless Chrome.</span></li>
-      <li><X aria-hidden="true" /><strong>No Rust toolchain</strong><span>An FFrames video is a Rust program, so it needs one.</span></li>
-      <li><X aria-hidden="true" /><strong>No compile step</strong><span>Edit the TSX and render again. There are no build artefacts to keep.</span></li>
-    </ul>
-  </div>
-  {data && (
-    <div class="stack">
-      <h3>What gets installed</h3>
-      <p>Disk space after the install. The large figure is the tool, and FFmpeg is counted apart for every tool.</p>
-      <Legend parts={["own", "other", "ffmpeg"]} />
-      <ol class="key">{disk(data).map((row) => <Lane {...row} />)}</ol>
-      {full && <div class="races">{waits(data).map((race) => <Race race={race} />)}</div>}
-      <p><Fact kind="machine" label={"Measured on " + data.machine} /></p>
-    </div>
-  )}
+  <Title look={look} text={data ? "Two programs, ready in " + ownInstall(data) + " seconds." : "Two programs to install."} />
+  <p class="lead">Super Motion and FFmpeg. That is the whole list.</p>
+  <ul class="without">{WITHOUT.map(({ what, why }) => <li><strong><span class="sr-only">No </span><s>{what}</s></strong><span>{why}</span></li>)}</ul>
+  {data && <div class="install"><Chart chart={installChart(data)} /></div>}
+  <p class="aside">{data && recompiling(data)} FFmpeg writes most codecs and reads video files. Without it, your system's own encoder can still write some.</p>
 </section>

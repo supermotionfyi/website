@@ -1,5 +1,5 @@
 const HURRY = 3.5;
-const lanes = [...document.querySelectorAll<HTMLElement>('.lane[data-own="true"]')];
+const lanes = [...document.querySelectorAll<HTMLElement>(':is(.lane, strong)[data-own="true"]')];
 const visible = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) target.toggleAttribute("data-on", isIntersecting);
 });

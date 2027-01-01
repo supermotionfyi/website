@@ -1,32 +1,29 @@
 ---
 import Button from "#brand/starwind/button/Button.astro";
-import Lane from "#src/components/lane.astro";
-import Legend from "#src/components/legend.astro";
-import Race from "#src/components/race.astro";
+import Chart from "#src/components/chart.astro";
+import Demo from "#src/components/demo.astro";
 import Title from "#src/components/title.astro";
-import { totals, type Benchmarks } from "#src/lib/bench.ts";
-import type { PortedMachine } from "#src/lib/ported.ts";
+import { summary, type Benchmarks } from "#src/lib/bench.ts";
+import { mostSooner, type PortedMachine } from "#src/lib/ported.ts";
 
 interface Props {
   data: Benchmarks;
   machine: PortedMachine | undefined;
 }
 const { data, machine } = Astro.props;
-const [track] = data.tracks;
-const best = machine?.key.slice(0, 2) ?? [];
+const { title, charts } = summary(data);
 ---
 
 <section id="benchmarks" class="part">
-  <Title text="How long a render takes." />
-  <p class="lead">{data.scenes.length} scenes in {data.tools.length} tools, from starting the command to a finished file, added together. Shorter is faster.</p>
-  <Legend parts={["own", "other", "compile"]} />
-  {track && <ol class="key">{totals(data, track.id).map((row) => <Lane {...row} />)}</ol>}
-  <p>{track?.about} Measured on {data.machine}.</p>
+  <Title text={title} />
+  <p class="lead">The same {data.scenes.length} scenes, built in {data.tools.length} tools and timed on the same machine.</p>
+  <div class="trio">{charts.map((chart) => <Chart chart={chart} />)}</div>
+  <p class="aside">Each tool's default settings. Measured on {data.machine}.</p>
   {machine && (
     <div id="ported-demos" class="stack">
-      <h3>FFrames' own demos, ported</h3>
-      <p>We show only the demos where Super Motion finished sooner with FFrames' compile counted: {machine.tested} tested on {machine.label}, {machine.shown} shown. These {best.length} have the biggest gap. Once compiled, FFrames often renders faster.</p>
-      <div class="races">{best.map((race) => <Race race={race} linked={false} big />)}</div>
+      <h3>FFrames' own demos, up to {mostSooner([machine])} sooner</h3>
+      <p>Only demos where Super Motion finished sooner with FFrames' compile counted: {machine.tested} tested on {machine.label}, {machine.shown} shown, one run each. Once compiled, FFrames often renders faster.</p>
+      <div class="features">{machine.key.slice(0, 2).map((demo) => <Demo demo={demo} feature linked={false} />)}</div>
     </div>
   )}
   <Button href="/benchmarks/" size="lg" class="self-start">See every benchmark</Button>

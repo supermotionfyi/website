@@ -1,8 +1,0 @@
----
-interface Props {
-  parts: readonly ("own" | "other" | "render" | "compile" | "ffmpeg")[];
-}
-const NAMES = { own: "Super Motion", other: "Other tools", render: "FFrames render", compile: "FFrames compile", ffmpeg: "FFmpeg copy" };
----
-
-<ul class="legend" aria-label="What the bars show">{Astro.props.parts.map((part) => <li><i class={part} aria-hidden="true"></i>{NAMES[part]}</li>)}</ul>
