@@ -6,8 +6,11 @@ const ARROW = '<svg class="away" viewBox="0 0 24 24" fill="none" stroke="current
 
 export function markExternal(html: string, home: string) {
   return html.replace(LINK, (link: string, attributes: string, body: string) => {
-    const href = attributes.match(/\shref="((?:https?:\/\/|\/)[^"]*)"/)?.[1];
-    if (!href || !leaves(href, home) || /\s(?:target|download)[\s=]/.test(attributes + " ")) return link;
-    return "<a" + attributes + ' target="_blank" rel="noopener noreferrer">' + body + ARROW + '<span class="sr-only"> (' + newTab() + ")</span></a>";
+    const href = attributes.match(/\shref="((?:https?:\/\/|\/|#)[^"]*)"/)?.[1];
+    if (!href || /\sdownload[\s=]/.test(attributes + " ")) return link;
+    const plain = attributes.replace(/\s(?:target|rel)="[^"]*"/g, "");
+    if (!leaves(href, home)) return "<a" + plain + ">" + body + "</a>";
+    const note = body.includes(newTab()) ? "" : '<span class="sr-only"> (' + newTab() + ")</span>";
+    return "<a" + plain + ' target="_blank" rel="noopener noreferrer">' + body + ARROW + note + "</a>";
   });
 }
