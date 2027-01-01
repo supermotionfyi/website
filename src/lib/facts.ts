@@ -25,6 +25,12 @@ export const VERSIONS = {
   title: "Super Motion speed, version by version",
   description: "How long the same demos take in each version of Super Motion, on the same machine with the same settings, and every earlier benchmark result.",
 };
+export const PRIVACY = {
+  path: "/privacy/",
+  title: "Privacy policy, Super Motion",
+  description: "What supermotion.fyi collects, what it does not collect, and how analytics data is used.",
+  image: { src: "/og-privacy.png", width: 1200, height: 630, alt: "Privacy, in plain words. The Super Motion privacy policy." },
+};
 export const PHYSICS = {
   path: "/physics/",
   title: "Physics tests: Super Motion on Apple M1 and NVIDIA L4",

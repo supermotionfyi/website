@@ -29,6 +29,7 @@ mount(() => (
   <>
     <Composition id="home" {...still} component={Card} defaultProps={{ frame: 66, from: "pencil", to: "comic", title: "Write video in TSX.", line: [['<Runner look="', false], ["comic", true], ['" />', false]] } as Card} />
     <Composition id="benchmarks" {...still} component={Card} defaultProps={{ frame: 84, from: "pencil", to: "blueprint", title: "Render times, measured.", line: [['settings="', false], ["tuned", true], ['"', false]] } as Card} />
+    <Composition id="privacy" {...still} component={Card} defaultProps={{ frame: 66, from: "pencil", to: "paper", title: "Privacy, in plain words.", line: [['analytics="', false], ["on", true], ['"', false]] } as Card} />
     <Composition id="missing" {...still} component={Card} defaultProps={{ frame: 48, from: "line", to: "3d", title: "No frame here.", line: [["<Runner frame={", false], ["404", true], ["} />", false]] } as Card} />
   </>
 ));

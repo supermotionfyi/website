@@ -57,7 +57,7 @@ function read(file: string): Page {
     away: tags(markup, "a").filter((a) => /^(?:https?:|\/)/.test(a.get("href") ?? "") && !a.has("download") && leaves(a.get("href") ?? "", site.url)),
     own: tags(markup, "a").filter((a) => /^(?:https?:|\/|#)/.test(a.get("href") ?? "") && !leaves(a.get("href") ?? "", site.url)),
     ids: new Set(all.map((a) => a.get("id") ?? "").filter(Boolean)),
-    inline: scripts.filter((s) => !s.on.has("src") && s.on.get("type") !== "application/ld+json").map((s) => s.body),
+    inline: scripts.filter((s) => !s.on.has("src") && !["application/json", "application/ld+json"].includes(s.on.get("type") ?? "")).map((s) => s.body),
     data: scripts.filter((s) => s.on.get("type") === "application/ld+json").map((s) => s.body),
     headings: tags(markup, "h1").length,
     noAlt: tags(markup, "img").filter((i) => !i.has("alt")).length,

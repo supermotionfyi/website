@@ -1,0 +1,35 @@
+---
+import "#src/styles/app.css";
+import RichBlocks from "#brand/blocks/content/rich-blocks.astro";
+import LegalSection from "#brand/blocks/content/legal-section.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import Section from "#brand/blocks/site/section.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import { isoDate } from "@hmziqrs/brand-core/format";
+import { brandkit_kit_legal_updated } from "$paraglide/messages/brandkit_kit_legal_updated.js";
+import { site } from "#brand/site.ts";
+import { PRIVACY } from "#src/lib/facts.ts";
+import { privacy } from "#src/lib/privacy.ts";
+import { HEAD_PALETTE } from "#src/site.ts";
+
+const doc = privacy();
+---
+
+<SiteLayout head={{ title: PRIVACY.title, description: PRIVACY.description, image: PRIVACY.image, palette: HEAD_PALETTE }} rhythm="flush" nav={{ toggle: false }}>
+  <Section class="pt-12 pb-16 md:pt-24 md:pb-24">
+    <PageIntro title={doc.title} accent={doc.accent} lede={doc.lede} />
+    <div class="flex max-w-[46rem] flex-col gap-12">
+      <p class="text-sm text-muted-foreground">{brandkit_kit_legal_updated()} <time datetime={isoDate(doc.updated)}>{site.date(doc.updated, "en")}</time></p>
+      {
+        doc.sections.map((section, i) => (
+          <LegalSection n={i + 1} title={section.title}>
+            <Prose size="page">
+              <RichBlocks blocks={section.blocks} />
+            </Prose>
+          </LegalSection>
+        ))
+      }
+    </div>
+  </Section>
+</SiteLayout>

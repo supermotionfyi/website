@@ -91,6 +91,10 @@ curl -sSI https://supermotion.fyi/install.sh
 curl -sSI https://supermotion.fyi/install.ps1
 ```
 
+## Analytics
+
+Firebase Analytics comes from the brand kit: `SiteLayout` loads it when `firebase` in `src/site.ts` is filled in. It runs in production builds only, which includes `bun run preview`. Set `PUBLIC_ANALYTICS=false` to build without it. It does not ask for consent. `/privacy/` says what is collected, and `public/_headers` lists the hosts it needs.
+
 ## The film
 
 `src/film/url.ts` says where the film is, and that line is the only thing to change when it moves. `FILM` in `src/lib/facts.ts` holds its poster and text. It never plays by itself: the button starts it, with sound unless the visitor turns it off first, and until then only the poster is downloaded. The Runner behind the page rests while the film plays.
