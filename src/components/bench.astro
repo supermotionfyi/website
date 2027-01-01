@@ -2,13 +2,16 @@
 import "#src/styles/bench.css";
 import Container from "#brand/blocks/site/container.astro";
 import Lane from "#src/components/lane.astro";
+import Ported from "#src/components/ported.astro";
 import Title from "#src/components/title.astro";
 import { costs, lanes, totals, versions, winners, type Benchmarks, type Result } from "#src/lib/bench.ts";
+import { ported } from "#src/lib/ported.ts";
 
 interface Props {
   data: Benchmarks;
 }
 const { data } = Astro.props;
+const demos = ported();
 const WORDS = { failed: "Failed", unsupported: "Not supported", invalid: "Invalid" };
 const link = "underline decoration-2 underline-offset-4";
 const s = (value: number) => value.toFixed(2) + " s";
@@ -84,6 +87,7 @@ const about = (row: Result) =>
         ))}
       </div>
       <p class="max-w-3xl text-muted-foreground">Measured on {data.machine}. Versions: {versions(data)}.</p>
+      {demos && <Ported machines={demos} />}
     </Container>
   </div>
 </section>

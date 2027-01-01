@@ -94,3 +94,18 @@ Each `setup` entry has the `tool` and these fields:
 - `disk_gb`: disk space after the install, in GB
 
 The measuring rules are in [supermotionfyi/benchmarks](https://github.com/supermotionfyi/benchmarks).
+
+### Ported demos
+
+The FFrames demos under the benchmarks read `src/data/ported-demos.json`. While `draft` is `true` they show in `bun run dev` and are left out of the build. Set it to `false` once every machine has its results.
+
+Each entry in `machines` has these fields:
+
+- `id`: the short name in the machine picker. The picker's styles cover two machines
+- `label`: the machine's full name
+- `date`: the day of the run, like `2026-12-31`
+- `supermotion_version`: the version as text
+- `tested`: how many demos were tried on that machine, with the ones not listed and the failed ones included
+- `demos`: one entry per demo shown, with `id`, `name`, `kind` (`2D` or `3D`), `frames`, `width`, `height`, `fps`, `supermotion_seconds`, `fframes_compile_seconds` and `fframes_render_seconds`
+
+List only the demos where `supermotion_seconds` is below compile and render added together. The rest are counted in `tested`. The page leaves out any other demo in the list, and says how many were tested and how many are shown. The build stops if a published machine has a missing value or nothing to show.

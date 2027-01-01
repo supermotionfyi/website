@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import ported from "../src/data/ported-demos.json" with { type: "json" };
 import site from "../src/site.ts";
 
 type Page = {
@@ -156,6 +157,7 @@ for (const m of readFileSync(join(dist, "sitemap-0.xml"), "utf8").matchAll(/<loc
 const manifest = JSON.parse(readFileSync(join(dist, "site.webmanifest"), "utf8")) as { icons: { src: string }[] };
 for (const icon of manifest.icons) checkRef("index.html", icon.src, pages);
 if (!readFileSync(join(dist, "robots.txt"), "utf8").includes("Sitemap: " + site.url + "/sitemap-index.xml")) fail("robots.txt", "does not name the sitemap");
+if (ported.draft && pages.some((p) => p.ids.has("ported-demos"))) fail("index.html", "shows the ported demos while ported-demos.json is a draft");
 if (!film) fail("index.html", "the film has no src");
 else if (film.startsWith("/")) checkOwnFilm(film);
 else await checkHostedFilm(film, csp);

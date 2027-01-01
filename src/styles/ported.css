@@ -1,0 +1,104 @@
+.ported {
+  --solid: color-mix(in oklab, var(--foreground) 72%, var(--background));
+  --pale: color-mix(in oklab, var(--foreground) 14%, var(--background));
+}
+
+.ported .machine {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.ported:has(.track:nth-of-type(1) :checked) .machine:not(:nth-of-type(1)),
+.ported:has(.track:nth-of-type(2) :checked) .machine:not(:nth-of-type(2)) {
+  display: none;
+}
+
+.ported .heat {
+  gap: 0.5rem 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.ported i {
+  box-sizing: border-box;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.ported .supermotion {
+  background: var(--runner);
+  border: 1px solid var(--foreground);
+}
+
+.ported .compile {
+  background: var(--pale);
+  border: 2px solid var(--solid);
+}
+
+.ported .render {
+  background: var(--solid);
+}
+
+.ported .key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ported .key i {
+  flex: none;
+  width: 1.25rem;
+  height: 0.875rem;
+}
+
+.race {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  padding-block: 0.375rem;
+}
+
+.race .stack {
+  display: flex;
+  grid-area: 2 / 1 / auto / -1;
+  height: 1rem;
+}
+
+.race .stack i {
+  min-width: 2px;
+}
+
+.race .sum,
+.race .parts {
+  font-family: var(--font-mono);
+}
+
+.race .sum {
+  text-align: end;
+}
+
+.race .parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+}
+
+@media (width >= 64rem) {
+  .race {
+    grid-template-columns: 8rem 1fr 5.5rem 21.25rem;
+  }
+
+  .race .parts {
+    display: grid;
+    grid-template-columns: 10rem 10rem;
+  }
+
+  .race .stack,
+  .race .parts {
+    grid-area: auto;
+  }
+}

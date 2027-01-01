@@ -1,0 +1,66 @@
+---
+import "#src/styles/ported.css";
+import Title from "#src/components/title.astro";
+import type { ported } from "#src/lib/ported.ts";
+
+interface Props {
+  machines: NonNullable<ReturnType<typeof ported>>;
+}
+const { machines } = Astro.props;
+---
+
+<div id="ported-demos" class="ported grid gap-12 pt-12">
+  <div class="grid items-end gap-x-16 gap-y-6 lg:grid-cols-2">
+    <Title text="FFrames' own demos, ported." />
+    <div class="flex max-w-xl flex-col gap-4">
+      <p class="text-lg">These are example scenes from the FFrames project, ported to Super Motion. The list has only the demos where Super Motion finished sooner when FFrames' compile is counted, not every demo tested.</p>
+      <p>FFrames compiles once per edit. Later renders of the same build take only the render part, and there FFrames is often faster. Super Motion has no compile step.</p>
+      <p>One run each. Both encode with x264 at CRF 18, preset <code class="font-mono">veryfast</code>, in yuv420p. The compile time is for one edit, with the dependencies already built.</p>
+      <p>The ports are not line-for-line copies. Several read audio spectra or layouts worked out beforehand, where FFrames computes them during the render, which favours Super Motion.</p>
+    </div>
+  </div>
+  {machines.length > 1 && (
+    <fieldset class="line final" dir="ltr">
+      <legend class="sr-only">Machine</legend>
+      <span aria-hidden="true">machine="</span>{machines.map((machine, i) => <label class="track"><input type="radio" name="machine" value={machine.id} checked={i === 0} aria-label={machine.label} /><span>{machine.id}</span></label>)}<span aria-hidden="true">"</span>
+    </fieldset>
+  )}
+  <div class="flex flex-col gap-3">
+    <ul class="flex flex-wrap gap-x-8 gap-y-2" aria-label="Legend">
+      <li class="key"><i class="supermotion" aria-hidden="true"></i>Super Motion, violet</li>
+      <li class="key"><i class="compile" aria-hidden="true"></i>FFrames compile, outlined</li>
+      <li class="key"><i class="render" aria-hidden="true"></i>FFrames render, solid</li>
+    </ul>
+    <p class="text-muted-foreground">Shorter is faster. Each demo has its own scale, so compare bars only within a demo.</p>
+  </div>
+  {machines.map((machine) => (
+    <section class="machine">
+      <header class="flex flex-col gap-1">
+        <h3 class="text-xl font-semibold">{machine.label}</h3>
+        <p>{machine.tested} demos tested, {machine.demos.length} shown.</p>
+        <p class="text-muted-foreground">Super Motion {machine.version}, measured on {machine.measured}.</p>
+      </header>
+      {machine.demos.map((demo) => (
+        <article class="heat">
+          <header>
+            <h4 class="font-semibold">{demo.name}</h4>
+            <p class="text-sm text-muted-foreground">{demo.about}</p>
+          </header>
+          <ul>
+            <li class="race">
+              <p>Super Motion</p>
+              <div class="stack" aria-hidden="true"><i class="supermotion" style={{ width: demo.supermotion.width }}></i></div>
+              <p class="sum"><strong>{demo.supermotion.text}</strong></p>
+            </li>
+            <li class="race">
+              <p>FFrames</p>
+              <div class="stack" aria-hidden="true"><i class="compile" style={{ width: demo.fframes.compile.width }}></i><i class="render" style={{ width: demo.fframes.render.width }}></i></div>
+              <p class="sum"><strong>{demo.fframes.text}</strong></p>
+              <p class="parts"><span class="key"><i class="compile" aria-hidden="true"></i>{demo.fframes.compile.text} compile</span> <span class="key"><i class="render" aria-hidden="true"></i>{demo.fframes.render.text} render</span></p>
+            </li>
+          </ul>
+        </article>
+      ))}
+    </section>
+  ))}
+</div>
