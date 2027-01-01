@@ -1,0 +1,38 @@
+const HURRY = 3.5;
+const lanes = [...document.querySelectorAll<HTMLElement>('.lane[data-own="true"]')];
+const visible = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) target.toggleAttribute("data-on", isIntersecting);
+});
+
+const pace = (from: HTMLElement, rate: number) => {
+  for (const animation of from.getAnimations({ subtree: true })) if (animation instanceof CSSAnimation) animation.updatePlaybackRate(rate);
+};
+
+for (const lane of lanes) {
+  visible.observe(lane);
+  const area = lane.closest<HTMLElement>(".race") ?? lane;
+  area.addEventListener("pointerenter", () => pace(lane, HURRY));
+  area.addEventListener("pointerleave", () => pace(lane, 1));
+  area.addEventListener("focusin", () => pace(lane, HURRY));
+  area.addEventListener("focusout", () => pace(lane, 1));
+}
+
+function reveal() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const option = target?.closest<HTMLElement>("[data-for]")?.dataset.for;
+  if (!target || !option) return;
+  const input = target.closest("[data-choose]")?.querySelector<HTMLInputElement>(`input[value="${CSS.escape(option)}"]`);
+  if (!input || input.checked) return;
+  input.checked = true;
+  target.scrollIntoView();
+}
+const light = matchMedia("(prefers-color-scheme: light)");
+function tint() {
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"][data-light]')) meta.content = (light.matches ? meta.dataset.light : meta.dataset.dark) ?? meta.content;
+}
+if (document.querySelector('[data-slot="nav-bar"][data-look="sheet"]')) {
+  light.addEventListener("change", tint);
+  tint();
+}
+addEventListener("hashchange", reveal);
+reveal();

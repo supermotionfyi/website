@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { INSTALL, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
+import { BENCHMARKS, CPU_ONLY, INSTALL, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
 import site, { REFERENCE, REPO } from "#src/site.ts";
 
 const text = `# ${site.name}
@@ -13,6 +13,12 @@ Super Motion is a command line tool in development, under the MIT licence. It is
 - macOS and Linux: \`${INSTALL}\`
 - Windows: \`${INSTALL_WINDOWS}\`
 
+You need two command line programs: Super Motion and FFmpeg (\`ffmpeg\` and \`ffprobe\`). Without FFmpeg, the system's own encoder can write some codecs. You do not need a browser download, a Rust toolchain or a compile step.
+
+Super Motion can render on the CPU alone with \`--renderer cpu\`: ${CPU_ONLY.cpu} fps. ${CPU_ONLY.what} Heavy or ray-traced 3D is slow without a graphics card.
+
+The Studio (\`supermotion preview\`), a native video editor, is in Alpha.
+
 ## First video
 
 \`\`\`sh
@@ -22,6 +28,7 @@ ${START.join("\n")}
 ## Links
 
 - [Website](${site.url}/)
+- [Benchmarks](${site.url}${BENCHMARKS.path})
 - [README](${REPO}#readme)
 - [Reference](${REFERENCE})
 - [Changelog](${REPO}/blob/master/CHANGELOG.md)

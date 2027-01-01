@@ -4,6 +4,7 @@ export const REPO = "https://github.com/SuperNSH/supermotion";
 export const REFERENCE = `${REPO}/tree/master/skills/supermotion/reference`;
 
 export const HEAD_PALETTE = ":root{--background:#16161a}";
+export const SHEET_PALETTE = ":root{--background:#faf8ff} .dark{--background:#16161a}";
 
 export default defineSite({
   id: "supermotion-fyi",
@@ -13,10 +14,10 @@ export default defineSite({
   wordmark: "supermotion",
   maker: false,
   tagline: "Write video in TSX. Render it from one command.",
-  description: "Super Motion renders TSX to finished video from the command line, without a browser or Chromium. The same input gives the same frames.",
+  description: "Super Motion renders TSX to finished video from the command line, with no browser download, Rust toolchain or compile step. Same input, same frames.",
   nav: [
     { label: "The film", href: "/#film", current: false },
-    { label: "Benchmarks", href: "/#benchmarks", current: false },
+    { label: "Benchmarks", href: "/benchmarks/" },
     { label: "Install", href: "/#take", current: false },
     { label: "Reference", href: REFERENCE },
   ],
@@ -28,6 +29,7 @@ export default defineSite({
         title: "Use it",
         links: [
           { label: "Install", href: "/#take" },
+          { label: "Benchmarks", href: "/benchmarks/" },
           { label: "README", href: `${REPO}#readme` },
           { label: "Reference", href: REFERENCE },
           { label: "Changelog", href: `${REPO}/blob/master/CHANGELOG.md` },

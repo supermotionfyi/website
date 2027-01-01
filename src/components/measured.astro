@@ -1,0 +1,10 @@
+---
+interface Props {
+  title: string;
+}
+---
+
+<section class="measured">
+  <h3>{Astro.props.title}</h3>
+  <dl><slot /></dl>
+</section>

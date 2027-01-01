@@ -1,0 +1,19 @@
+---
+import Cpu from "@lucide/astro/icons/cpu";
+import Film from "@lucide/astro/icons/film";
+import Gauge from "@lucide/astro/icons/gauge";
+import Gpu from "@lucide/astro/icons/gpu";
+import Hammer from "@lucide/astro/icons/hammer";
+import HardDrive from "@lucide/astro/icons/hard-drive";
+import MemoryStick from "@lucide/astro/icons/memory-stick";
+import Proportions from "@lucide/astro/icons/proportions";
+import Timer from "@lucide/astro/icons/timer";
+import type { Fact } from "#src/lib/row.ts";
+
+type Props = Fact;
+const ICONS = { time: Timer, compile: Hammer, memory: MemoryStick, disk: HardDrive, frames: Film, fps: Gauge, size: Proportions, machine: Cpu, gpu: Gpu, note: undefined };
+const { kind, value, unit, label } = Astro.props;
+const Icon = ICONS[kind];
+---
+
+<span class="fact" data-fact={kind}>{Icon && <Icon aria-hidden="true" />}<span>{value && <b>{value}</b>}{unit && " " + unit}{label && " " + label}</span></span>

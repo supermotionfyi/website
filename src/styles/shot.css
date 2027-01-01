@@ -28,7 +28,6 @@ html:has([data-look-input]:hover) #cursor {
   background: var(--background) center / cover no-repeat;
 }
 
-
 #stage:not([data-ready])[data-look="pencil"] {
   background-image: url("/stills/pencil.webp");
 }
@@ -247,6 +246,12 @@ html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
   background: url("/logo-dark.svg") center / contain no-repeat;
 }
 
+@media (prefers-color-scheme: light) {
+  [data-look="sheet"] [data-nav-aura="brand"]::before {
+    background-image: url("/logo.svg");
+  }
+}
+
 [data-look]:is([data-look="riso"], [data-look="paper"], [data-look="comic"], [data-look="3d"]) [data-nav-aura="brand"]::before {
   background-image: url("/logo.svg");
 }
@@ -255,7 +260,7 @@ html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
   display: none;
 }
 
-.title [data-look="pencil"] {
+.title :is([data-look="pencil"], [data-look="sheet"]) {
   text-shadow: 0.035em 0.03em 0 color-mix(in oklab, var(--edge) 80%, transparent);
 }
 
@@ -779,8 +784,4 @@ html[data-flat] #finale::before {
     text-shadow: none;
   }
 
-  .lane .run {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
 }

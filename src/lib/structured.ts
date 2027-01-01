@@ -1,4 +1,5 @@
-import { softwareApplication, webSite } from "@hmziqrs/brand-core/structured-data";
+import { breadcrumbList, softwareApplication, webSite } from "@hmziqrs/brand-core/structured-data";
+import { BENCHMARKS } from "#src/lib/facts.ts";
 import site, { REPO } from "#src/site.ts";
 
 const url = site.url + "/";
@@ -17,4 +18,21 @@ export const HOME = [
     license: REPO + "/blob/master/LICENSE",
     sameAs: [REPO],
   },
+];
+
+export const benchmarksPage = () => [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: BENCHMARKS.title,
+    description: BENCHMARKS.description,
+    url: site.url + BENCHMARKS.path,
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", name: site.name, url },
+    about: { "@type": "SoftwareApplication", name: site.name, url },
+  },
+  breadcrumbList([
+    { name: site.name, url },
+    { name: "Benchmarks", url: site.url + BENCHMARKS.path },
+  ]),
 ];

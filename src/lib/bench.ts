@@ -1,4 +1,5 @@
 import data from "#src/data/benchmarks.json";
+import { share, type Fact, type Race, type Row } from "#src/lib/row.ts";
 
 type Named = { id: string; name: string };
 type Spread = { median: number; min: number; max: number };
@@ -55,46 +56,113 @@ export function published(): Benchmarks | undefined {
 const time = (result: Result) => (result.status === "ok" ? result.seconds.median : Infinity);
 const byTime = (a: number, b: number) => (a === b ? 0 : a - b);
 const named = (from: Benchmarks, id: string) => from.tools.find((tool) => tool.id === id)?.name ?? id;
-const share = (value: number, most: number) => (value / most) * 100 + "%";
 
-export function lanes(from: Benchmarks, scene: string, track: string) {
-  const rows = from.results.filter((r) => r.scene === scene && r.track === track).toSorted((a, b) => byTime(time(a), time(b)));
-  const longest = Math.max(...rows.map((r) => (r.status === "ok" ? r.seconds.max : 0)));
-  return rows.map((row) => ({ row, name: named(from, row.tool), at: (seconds: number) => share(seconds, longest) }));
+const list = new Intl.ListFormat("en-GB");
+const WORDS = { failed: "Failed", unsupported: "Not supported", invalid: "Invalid" };
+const gb = (megabytes: number) => (megabytes / 1000).toFixed(1);
+
+function ordered(from: Benchmarks, scene: string, track: string) {
+  return from.results.filter((r) => r.scene === scene && r.track === track).toSorted((a, b) => byTime(time(a), time(b)));
 }
 
-export function totals(from: Benchmarks, track: string) {
-  const rows = from.tools.map(({ id, name }) => {
-    const own = from.results.filter((r) => r.tool === id && r.track === track);
-    return { tool: id, name, seconds: own.reduce((sum, r) => sum + time(r), 0), compile: own.reduce((sum, r) => sum + (r.status === "ok" ? (r.compile ?? 0) : 0), 0) };
+function timeline(seconds: number, compile: number, longest: number): Row["parts"] {
+  const tool = { kind: "tool" as const, width: share(seconds - compile, longest) };
+  return compile > 0 ? [{ kind: "compile", width: share(compile, longest) }, tool] : [tool];
+}
+
+function details(row: Result): Fact[] {
+  if (row.status !== "ok") return [{ kind: "note", label: row.note }];
+  const facts: Fact[] = [{ kind: "time", value: row.seconds.min.toFixed(2) + " to " + row.seconds.max.toFixed(2), unit: "s" }];
+  if (row.cold !== undefined) facts.push({ kind: "time", value: row.cold.toFixed(2), unit: "s", label: "first run" });
+  if (row.memory !== undefined) facts.push({ kind: "memory", value: gb(row.memory), unit: "GB", label: "memory" });
+  if (row.compile !== undefined) facts.push({ kind: "compile", value: row.compile.toFixed(2), unit: "s", label: "compile check" });
+  if (row.encoder?.endsWith("faster")) facts.push({ kind: "note", label: "x264 preset faster" });
+  if (row.note) facts.push({ kind: "note", label: row.note });
+  return facts;
+}
+
+export function sceneRaces(from: Benchmarks, track: string): Race[] {
+  return from.scenes.map((scene) => {
+    const rows = ordered(from, scene.id, track);
+    const longest = Math.max(...rows.map((r) => (r.status === "ok" ? r.seconds.max : 0)));
+    return {
+      id: track + "-" + scene.id,
+      name: scene.name,
+      about: scene.about,
+      rows: rows.map((row) => ({
+        tool: row.tool,
+        name: named(from, row.tool),
+        facts: details(row),
+        ...(row.status === "ok"
+          ? { value: row.seconds.median.toFixed(2), unit: "s", parts: timeline(row.seconds.median, row.compile ?? 0, longest), spread: { left: share(row.seconds.min, longest), width: share(row.seconds.max - row.seconds.min, longest) } }
+          : { value: WORDS[row.status], parts: [], broken: true }),
+      })),
+    };
+  });
+}
+
+export function totals(from: Benchmarks, track: string): Row[] {
+  const sums = from.tools.map(({ id, name }) => {
+    const own = from.results.filter((r) => r.tool === id && r.track === track), done = own.filter((r) => r.status === "ok");
+    return {
+      id,
+      name,
+      seconds: own.reduce((sum, r) => sum + time(r), 0),
+      compile: done.reduce((sum, r) => sum + (r.compile ?? 0), 0),
+      memory: Math.max(0, ...done.map((r) => r.memory ?? 0)),
+    };
   }).toSorted((a, b) => byTime(a.seconds, b.seconds));
-  const longest = Math.max(...rows.map((r) => r.seconds).filter(Number.isFinite));
-  return rows.map((row) => ({ ...row, width: Number.isFinite(row.seconds) ? share(row.seconds, longest) : undefined }));
+  const longest = Math.max(...sums.map((r) => r.seconds).filter(Number.isFinite));
+  return sums.map(({ id, name, seconds, compile, memory }) => {
+    const facts: Fact[] = [];
+    if (memory > 0) facts.push({ kind: "memory", value: gb(memory), unit: "GB", label: "memory at its peak" });
+    if (compile > 0) facts.push({ kind: "compile", value: compile.toFixed(1), unit: "s", label: "of it is the compile check" });
+    return Number.isFinite(seconds)
+      ? { tool: id, name, value: seconds.toFixed(1), unit: "s", parts: timeline(seconds, compile, longest), facts }
+      : { tool: id, name, value: "No total", parts: [], broken: true, facts };
+  });
 }
 
 export function winners(from: Benchmarks, track: string) {
-  const list = new Intl.ListFormat("en-GB");
   const won = from.tools.map(({ id, name }) => ({ name, scenes: from.scenes.filter((scene) => {
-    const [first] = lanes(from, scene.id, track);
-    return first?.row.tool === id && first.row.status === "ok";
+    const [first] = ordered(from, scene.id, track);
+    return first?.tool === id && first.status === "ok";
   }).map((scene) => scene.name) }));
   return won.filter((w) => w.scenes.length > 0).map((w) => w.name + " is fastest in " + list.format(w.scenes) + ".").join(" ");
 }
 
-const COSTS = [
-  { key: "install", name: "Install", about: "From an empty folder to ready to render, with the first compile included.", unit: "s", none: "" },
-  { key: "recompile", name: "Compile again", about: "Extra time to compile after changing one line.", unit: "s", none: "no compile step" },
-  { key: "disk_gb", name: "Disk space", about: "Used after the install, without ffmpeg.", unit: "GB", none: "" },
-  { key: "ffmpeg_gb", name: "Its ffmpeg", about: "Every tool uses ffmpeg in this benchmark. Super Motion can also use your system's own encoder. This is the copy each one installs.", unit: "GB", none: "uses the system's" },
-] as const;
-export const costs = (from: Benchmarks) =>
-  COSTS.map(({ key, name, about, unit, none }) => {
-    const rows = from.setup.toSorted((a, b) => (a[key] ?? 0) - (b[key] ?? 0)), most = Math.max(...rows.map((r) => r[key] ?? 0));
-    return { name, about, rows: rows.map((r) => {
-      const value = r[key];
-      return { tool: r.tool, name: named(from, r.tool), text: value === null ? none : value + " " + unit, width: value === null ? undefined : share(value, most) };
-    }) };
-  });
+export function disk(from: Benchmarks): Row[] {
+  const most = Math.max(...from.setup.map((s) => s.disk_gb + (s.ffmpeg_gb ?? 0)));
+  return from.setup.toSorted((a, b) => a.disk_gb - b.disk_gb).map((s) => ({
+    tool: s.tool,
+    name: named(from, s.tool),
+    value: s.disk_gb.toFixed(2),
+    unit: "GB",
+    parts: [{ kind: "tool", width: share(s.disk_gb, most) }, ...(s.ffmpeg_gb === null ? [] : [{ kind: "ffmpeg" as const, width: share(s.ffmpeg_gb, most) }])],
+    facts: [s.ffmpeg_gb === null ? { kind: "disk", label: "plus the system's FFmpeg, not measured" } : { kind: "disk", value: "+ " + s.ffmpeg_gb.toFixed(2), unit: "GB", label: "for its copy of FFmpeg" }],
+  }));
+}
+
+export function waits(from: Benchmarks): Race[] {
+  const race = (key: "install" | "recompile", name: string, about: string): Race => {
+    const most = Math.max(...from.setup.map((s) => s[key] ?? 0));
+    return {
+      id: key,
+      name,
+      about,
+      rows: from.setup.toSorted((a, b) => (a[key] ?? 0) - (b[key] ?? 0)).map((s) => {
+        const value = s[key], row = { tool: s.tool, name: named(from, s.tool), facts: [] };
+        return value === null
+          ? { ...row, value: "No compile step", parts: [] }
+          : { ...row, value: String(value), unit: "s", parts: [{ kind: key === "recompile" ? "compile" : "tool", width: share(value, most) }] };
+      }),
+    };
+  };
+  return [
+    race("install", "Time to install", "From an empty folder to ready to render, with the first compile included."),
+    race("recompile", "Recompile after an edit", "Extra time to compile after changing one line of a benchmark scene."),
+  ];
+}
 
 export const versions = (from: Benchmarks) =>
-  from.tools.map(({ id, name }) => name + " " + [...new Set(from.results.filter((r) => r.tool === id).map((r) => r.version))].join(" and ")).join(", ");
+  list.format(from.tools.map(({ id, name }) => name + " " + list.format([...new Set(from.results.filter((r) => r.tool === id).map((r) => r.version))])));

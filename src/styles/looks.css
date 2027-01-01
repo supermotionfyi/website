@@ -34,6 +34,26 @@
   --code-token-string: var(--text);
   --code-token-constant: var(--text);
   --code-token-punctuation: var(--text);
+  --fact-time: light-dark(#1a56c4, #8fbcff);
+  --fact-compile: light-dark(#a83f00, #ffa552);
+  --fact-memory: light-dark(#0b6638, #6be3a6);
+  --fact-disk: light-dark(#a3195f, #ff9fd0);
+  --fact-machine: light-dark(#075a69, #63dede);
+  --fact-video: var(--soft);
+  --other: color-mix(in oklab, var(--text) 58%, var(--world));
+  --runner-deep: #5b2bd0;
+  --runner-hot: #d9c9ff;
+}
+
+[data-look="sheet"] {
+  color-scheme: light dark;
+  --world: light-dark(#faf8ff, #16161a);
+  --text: light-dark(#1b1626, #f4f1ff);
+  --soft: light-dark(#554e68, #d3cfe4);
+  --edge: light-dark(#d9d2ec, #4a4658);
+  --ink: var(--text);
+  --side: var(--edge);
+  --fact-compile: light-dark(#cf5200, #ffa552);
 }
 
 [data-look="pencil"] {

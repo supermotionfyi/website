@@ -1,0 +1,527 @@
+.results[data-look="sheet"] {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.results .part {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-block: 5rem;
+  scroll-margin-top: var(--nav-h, 3.5rem);
+}
+
+.results .part > * {
+  max-width: 100%;
+}
+
+.results .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.results .opening {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-block: 4rem 1rem;
+}
+
+.results .opening nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.results .opening nav a {
+  padding-block: 0.75rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.results a:not([data-slot]) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.results a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.results :is(p, dd, .need span) {
+  max-width: 42rem;
+  text-wrap: pretty;
+}
+
+.results .lead {
+  font-size: var(--text-xl);
+  line-height: 1.45;
+}
+
+.results code {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+}
+
+.results h3 {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.results .choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.results .choice span {
+  padding: 0 0.2em;
+  border-radius: 0.12em;
+  cursor: pointer;
+}
+
+.results .choice input:checked + span {
+  background: var(--cursor);
+  color: var(--cursor-ink);
+}
+
+.results .choice input:focus-visible + span {
+  outline: 0.09em solid var(--foreground);
+  outline-offset: 0.06em;
+}
+
+.results .fact {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: flex-start;
+}
+
+.results .fact svg {
+  flex: none;
+  width: 1.15em;
+  height: 1.5em;
+  stroke-width: 2.25;
+  color: var(--hue, var(--fact-video));
+}
+
+.results .fact b {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.results [data-fact="time"] {
+  --hue: var(--fact-time);
+}
+
+.results [data-fact="compile"] {
+  --hue: var(--fact-compile);
+}
+
+.results [data-fact="memory"] {
+  --hue: var(--fact-memory);
+}
+
+.results [data-fact="disk"] {
+  --hue: var(--fact-disk);
+}
+
+.results :is([data-fact="machine"], [data-fact="gpu"]) {
+  --hue: var(--fact-machine);
+}
+
+.results .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.25rem;
+  max-width: none;
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.results .lane {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+}
+
+.results .lane .who {
+  font-weight: var(--font-weight-medium);
+}
+
+.results .lane .figure {
+  color: var(--muted-foreground);
+  text-align: end;
+}
+
+.results .lane .figure strong {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.results .lane :is(.run, .facts) {
+  grid-column: 1 / -1;
+}
+
+.results .run {
+  position: relative;
+  display: flex;
+  height: 0.875rem;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+.results :is(.run, .legend) i {
+  position: relative;
+  box-sizing: border-box;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.results .run i + i:not(.spread) {
+  border-inline-start: 2px solid var(--background);
+}
+
+.results :is(.tool, .other, .render) {
+  background: var(--other);
+}
+
+.results .compile {
+  background: var(--fact-compile);
+}
+
+.results .ffmpeg {
+  background: repeating-linear-gradient(-55deg, var(--other) 0 2px, transparent 2px 6px);
+  border: 1px solid var(--other);
+}
+
+.results .run .spread {
+  position: absolute;
+  inset-block: -0.1875rem;
+  min-width: 2px;
+  border: solid var(--foreground);
+  border-width: 0 2px;
+}
+
+.results .run .spread::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 1px);
+  border-top: 2px solid var(--foreground);
+}
+
+.results .run.broken {
+  background: repeating-linear-gradient(-55deg, var(--border) 0 2px, transparent 2px 10px);
+}
+
+.results .key {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.results .key .lane .who {
+  font-size: var(--text-lg);
+}
+
+.results .key .lane .figure {
+  font-size: var(--text-lg);
+}
+
+.results .key .lane .figure strong {
+  font-size: var(--text-4xl);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.results .key .run {
+  height: 2.5rem;
+}
+
+.results :is(.lane[data-own="true"] .tool, .legend .own) {
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--runner-deep), var(--runner) 60%, color-mix(in oklab, var(--runner) 55%, var(--runner-hot)) 92%, var(--runner-hot));
+}
+
+.results .lane[data-own="true"] .tool::before {
+  --tile: 15rem;
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--tile) * -1) 0;
+  background-image:
+    linear-gradient(90deg, transparent 8%, var(--runner-hot) 46%, transparent 46%),
+    linear-gradient(90deg, transparent 44%, var(--runner-hot) 72%, transparent 72%),
+    linear-gradient(90deg, transparent 2%, var(--runner-hot) 24%, transparent 24%),
+    linear-gradient(90deg, transparent 50%, var(--runner-hot) 96%, transparent 96%);
+  background-position: 0 14%, 0 38%, 0 64%, 0 88%;
+  background-repeat: repeat-x;
+  background-size: var(--tile) 9%, var(--tile) 5%, var(--tile) 7%, var(--tile) 5%;
+  opacity: 0.55;
+  animation: streak 1.5s linear infinite;
+  animation-play-state: var(--pace, paused);
+}
+
+.results .lane[data-own="true"] .tool::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 55%, color-mix(in oklab, var(--runner-hot) 75%, transparent) 96%, transparent);
+  transform: translateX(-100%);
+  animation: comet 2.6s cubic-bezier(0.5, 0, 0.7, 1) infinite;
+  animation-play-state: var(--pace, paused);
+}
+
+.results .lane[data-own="true"] .tool {
+  box-shadow: 0 0 0 1px var(--foreground);
+}
+
+.results :is(.key, [data-big="true"]) .lane[data-own="true"][data-on],
+.results .race:is(:hover, :focus-within) .lane[data-own="true"][data-on] {
+  --pace: running;
+}
+
+.results :is(.key .lane, .race):is(:hover, :focus-within) .tool::before {
+  opacity: 0.85;
+}
+
+@keyframes streak {
+  to {
+    transform: translateX(15rem);
+  }
+}
+
+@keyframes comet {
+  60%,
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.results .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: var(--text-sm);
+}
+
+.results .legend li {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.results .legend i {
+  width: 1.5rem;
+  height: 0.875rem;
+}
+
+.results .races {
+  display: grid;
+  gap: 3rem;
+}
+
+.results .race {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: calc(var(--nav-h, 3.5rem) + 1rem);
+}
+
+.results .race h4 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.results .race h4 a {
+  text-decoration-color: transparent;
+}
+
+.results .race h4 a:is(:hover, :focus-visible) {
+  text-decoration-color: currentcolor;
+}
+
+.results .race ul {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.results .race .figure strong {
+  font-size: var(--text-lg);
+}
+
+.results [data-big="true"] {
+  border-top: 2px solid var(--foreground);
+}
+
+.results [data-big="true"] h4 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.02em;
+}
+
+.results [data-big="true"] .run {
+  height: 1.75rem;
+}
+
+.results [data-big="true"] .figure strong {
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.results .gap {
+  margin-top: 0.5rem;
+}
+
+.results .key .facts {
+  font-size: var(--text-base);
+}
+
+.results .need.without svg {
+  margin-inline-start: -0.375rem;
+}
+
+.results .machine {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.results .need {
+  display: grid;
+  gap: 2rem;
+}
+
+.results .need li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.results .need svg {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.results .need strong {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.results .need span {
+  color: var(--muted-foreground);
+}
+
+.results .measured {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--accent);
+}
+
+.results .measured h3 {
+  font-size: var(--text-xl);
+}
+
+.results .measured dl {
+  display: grid;
+  gap: 1.25rem 3rem;
+}
+
+.results .measured dt {
+  font-weight: var(--font-weight-semibold);
+}
+
+.results .headline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  align-items: baseline;
+  max-width: none;
+  font-size: var(--text-lg);
+}
+
+.results .headline b {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.results .headline .fact {
+  align-items: center;
+}
+
+.results .headline [data-fact="machine"] b {
+  font-size: var(--text-display);
+}
+
+.results .badged {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+
+.results .alpha {
+  padding: 0.25rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (width >= 48rem) {
+  .results .need,
+  .results .races.small,
+  .results .measured dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .results .races {
+    column-gap: 4rem;
+  }
+
+  .results .need.without {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 64rem) {
+  .results .races {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .results .races.small {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results .lane[data-own="true"] .tool::before {
+    animation: none;
+  }
+
+  .results .lane[data-own="true"] .tool::after {
+    display: none;
+  }
+}
+
+@media print {
+  .results .lane[data-own="true"] .tool::after {
+    display: none;
+  }
+}

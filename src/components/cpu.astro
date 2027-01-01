@@ -1,0 +1,16 @@
+---
+import Fact from "#src/components/fact.astro";
+import Title from "#src/components/title.astro";
+import { CPU_ONLY } from "#src/lib/facts.ts";
+
+interface Props {
+  look?: "pencil" | "sheet";
+}
+---
+
+<section id="cpu" class="part">
+  <Title look={Astro.props.look ?? "pencil"} text="Works without a graphics card." />
+  <p class="lead">Super Motion can render on the CPU alone. Add <code>--renderer cpu</code>.</p>
+  <p class="headline"><Fact kind="machine" value={CPU_ONLY.cpu} unit="fps" label="on the CPU alone" /><Fact kind="gpu" value={CPU_ONLY.gpu} unit="fps" label="on the GPU" /></p>
+  <p class="prose">{CPU_ONLY.what} Heavy or ray-traced 3D is slow without a graphics card.</p>
+</section>

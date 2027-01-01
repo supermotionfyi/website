@@ -1,25 +1,31 @@
 ---
 import "#src/styles/app.css";
+import "#src/styles/results.css";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import SiteFooter from "#brand/components/site-footer.astro";
 import Container from "#brand/blocks/site/container.astro";
 import Button from "#brand/starwind/button/Button.astro";
-import Bench from "#src/components/bench.astro";
+import Brief from "#src/components/brief.astro";
 import Command from "#src/components/command.astro";
+import Cpu from "#src/components/cpu.astro";
 import Cursor from "#src/components/cursor.astro";
 import Finale from "#src/components/finale.astro";
 import Fonts from "#src/components/fonts.astro";
 import Line from "#src/components/line.astro";
+import Needs from "#src/components/needs.astro";
+import Studio from "#src/components/studio.astro";
 import Title from "#src/components/title.astro";
 import Play from "@lucide/astro/icons/play";
 import { published } from "#src/lib/bench.ts";
 import { FILM, HASHES, INSTALL, INSTALL_SHORT, INSTALL_SOURCE, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
+import { ported } from "#src/lib/ported.ts";
 import { HOME } from "#src/lib/structured.ts";
 import site, { HEAD_PALETTE, REFERENCE, REPO } from "#src/site.ts";
 import { SIZES } from "#runner/lib/camera.ts";
 import { LOOKS } from "#runner/lib/looks.ts";
 
 const bench = published();
+const demos = ported();
 const wear = { "data-wear": "", "data-look": "pencil" };
 const link = "underline underline-offset-4 decoration-2";
 const copy = "max-w-md text-lg md:text-xl";
@@ -36,7 +42,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
   <section data-scene="look" class="flex min-h-[130svh] flex-col hero">
     <Container size="wide" class="flex flex-col items-start gap-6">
       <Title as="h1" text="Write video in TSX." />
-      <p class={`${copy} strip`} {...wear}><span>Super Motion is a command line tool that renders TSX to finished video. A render needs no browser and no Chromium.</span></p>
+      <p class={`${copy} strip`} {...wear}><span>Super Motion is a command line tool that renders TSX to finished video. No browser download, no Rust toolchain, no compile step.</span></p>
       <div class="max-w-md" {...wear}>
         <Command value={INSTALL} short={INSTALL_SHORT} copy="Copy the install command" />
       </div>
@@ -98,7 +104,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
           <video class="absolute inset-0 size-full object-cover" width={FILM.width} height={FILM.height} controls playsinline preload="none" poster={FILM.poster} src={FILM.video} aria-label={FILM.label}></video>
           <button type="button" class="play" hidden><Play class="size-6" aria-hidden="true" /><span>{FILM.play}</span></button>
         </div>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 bg-background px-6 py-4 text-foreground">
+        <div class="flex flex-col items-start gap-3 bg-background px-6 py-4 text-foreground">
           <h2 class="text-xl font-semibold">The launch film</h2>
           <p class="text-muted-foreground">{FILM.note}</p>
           <Button variant="outline" size="sm" data-sound data-live>Sound: <span data-sound-state>on</span></Button>
@@ -107,12 +113,21 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
     </Container>
   </section>
 
-  {bench && <Bench data={bench} />}
+  <section data-scene="ledge" class="pt-[45svh]">
+    <div class="solid bench results bg-background text-foreground" data-ledge data-small {...wear}>
+      <Container size="wide">
+        <Needs data={bench} />
+        {bench && <Brief data={bench} machine={demos?.[0]} />}
+        <Cpu />
+        <Studio />
+      </Container>
+    </div>
+  </section>
 
   <section id="take" data-scene="ledge" class="pt-[45svh]">
     <div class="solid bg-background py-24 text-foreground" data-ledge {...wear}>
-      <Container size="wide" class="grid gap-16 lg:grid-cols-2">
-        <div class="flex min-w-0 flex-col items-start gap-6">
+      <Container size="wide" class="flex flex-col gap-24">
+        <div class="flex min-w-0 max-w-3xl flex-col items-start gap-6">
           <Title text="Take this Runner with you." />
           <p class={copy}>This is the one on your screen. <span data-live>Click its values to change it. </span>With Super Motion installed, the commands below render it to video from the same source this page draws with.</p>
           <div class="line final" dir="ltr">&lt;Runner<br />&nbsp;&nbsp;look="<button type="button" class="value" data-turn="look" aria-label="pencil, change look"><span data-out="look">pencil</span></button>"<br />&nbsp;&nbsp;gravity=&lbrace;<button type="button" class="value" data-turn="gravity" aria-label="9.8, change gravity"><span data-out="gravity">9.8</span></button>&rbrace;<br />&nbsp;&nbsp;size="<button type="button" class="value" data-turn="size" aria-label="16:9, change size"><span data-out="size">16:9</span></button>"<br />/&gt;</div>
@@ -122,7 +137,7 @@ supermotion render video.tsx -o runner.mp4</code></pre>
           <Button data-copy-command data-live>Copy the commands</Button>
           <p class="sr-only" role="status" data-copied></p>
         </div>
-        <div class="flex min-w-0 flex-col items-start gap-6">
+        <div class="flex min-w-0 max-w-3xl flex-col items-start gap-6">
           <h3 class="text-section font-semibold">Install Super Motion</h3>
           <p>macOS and Linux</p>
           <Command value={INSTALL} copy="Copy the install command" />
@@ -140,5 +155,6 @@ supermotion render video.tsx -o runner.mp4</code></pre>
   <Cursor />
   <script>
     import "#src/stage/main.ts";
+    import "#src/stage/pace.ts";
   </script>
 </SiteLayout>

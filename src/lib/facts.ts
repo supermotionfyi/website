@@ -15,3 +15,15 @@ export const FILM = {
   label: "The Super Motion launch film",
   note: "65 seconds. One Runner, one line of code, and a Cursor that keeps changing it.",
 };
+export const FIRST_BUILD = "The first build takes minutes longer: about 1 min 50 s for Anamorphic video on Colab, from untimed setup logs, with some libraries already built.";
+export const CPU_ONLY = {
+  cpu: "44.8",
+  gpu: "208",
+  what: "Measured on an M3 Max on 12 December 2026 with one 1920×1080 3D scene, with shadows and 4x MSAA.",
+};
+export const BENCHMARKS = {
+  path: "/benchmarks/",
+  title: "Benchmarks: Super Motion render times",
+  description: "Render times, memory, install time and disk space for Super Motion, Remotion, HyperFrames and FFrames, with how each was measured.",
+  image: { src: "/og-benchmarks.png", width: 1200, height: 630, alt: "Render times, measured. The Super Motion benchmarks." },
+};

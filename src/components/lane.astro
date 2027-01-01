@@ -1,23 +1,17 @@
 ---
-interface Props {
-  tool: string;
-  name: string;
-  text: string;
-  range?: string | undefined;
-  more?: string | undefined;
-  width?: string | undefined;
-  spread?: { left: string; width: string } | undefined;
-  broken?: boolean;
-}
-const { tool, name, text, range, more, width, spread, broken = false } = Astro.props;
+import Fact from "#src/components/fact.astro";
+import { OWN, type Row } from "#src/lib/row.ts";
+
+type Props = Row;
+const { tool, name, value, unit, parts, spread, facts, broken = false } = Astro.props;
 ---
 
-<li class="lane" data-tool={tool}>
-  <p class="who"><strong>{name}</strong></p>
+<li class="lane" data-own={tool === OWN}>
+  <p class="who">{name}</p>
+  <p class="figure"><strong>{value}</strong>{unit && " " + unit}</p>
   <div class:list={["run", { broken }]} aria-hidden="true">
-    {width && <i class="bar" style={{ width }}></i>}
+    {parts.map((part) => <i class={part.kind} style={{ width: part.width }}></i>)}
     {spread && <i class="spread" style={spread}></i>}
   </div>
-  <p class="time"><strong>{text}</strong>{range && <span>{range}</span>}</p>
-  {more && <p class="more">{more}</p>}
+  {facts.length > 0 && <p class="facts">{facts.map((fact) => <Fact {...fact} />)}</p>}
 </li>

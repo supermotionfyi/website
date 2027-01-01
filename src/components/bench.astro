@@ -1,93 +1,39 @@
 ---
-import "#src/styles/bench.css";
-import Container from "#brand/blocks/site/container.astro";
+import Choice from "#src/components/choice.astro";
+import Fact from "#src/components/fact.astro";
 import Lane from "#src/components/lane.astro";
-import Ported from "#src/components/ported.astro";
+import Legend from "#src/components/legend.astro";
+import Measured from "#src/components/measured.astro";
+import Race from "#src/components/race.astro";
 import Title from "#src/components/title.astro";
-import { costs, lanes, totals, versions, winners, type Benchmarks, type Result } from "#src/lib/bench.ts";
-import { ported } from "#src/lib/ported.ts";
+import { sceneRaces, totals, versions, winners, type Benchmarks } from "#src/lib/bench.ts";
 
 interface Props {
   data: Benchmarks;
 }
 const { data } = Astro.props;
-const demos = ported();
-const WORDS = { failed: "Failed", unsupported: "Not supported", invalid: "Invalid" };
-const link = "underline decoration-2 underline-offset-4";
-const s = (value: number) => value.toFixed(2) + " s";
-const about = (row: Result) =>
-  (row.status !== "ok" ? [row.note] : [
-    row.cold !== undefined && "first run " + s(row.cold),
-    row.memory !== undefined && "peak memory " + (row.memory / 1000).toFixed(1) + " GB",
-    row.compile !== undefined && s(row.compile) + " of the time is its compile check",
-    row.encoder?.endsWith("faster") && "x264 preset faster",
-    row.note,
-  ]).filter(Boolean).join(", ");
 ---
 
-<section id="benchmarks" data-scene="ledge" class="pt-[45svh]">
-  <div class="solid bench bg-background py-24 text-foreground" data-ledge data-wear data-look="pencil" data-small>
-    <Container size="wide" class="flex flex-col gap-12">
-      <div class="grid items-end gap-x-16 gap-y-6 lg:grid-cols-2">
-        <Title text="How long a render takes." />
-        <div class="flex max-w-xl flex-col gap-4">
-          <p class="text-lg">The Super Motion project runs this benchmark. The rules, scripts and raw logs are in the <a class={link} href={data.repository}>benchmarks repository</a>, and corrections are welcome.</p>
-          <p>Each bar is the median time from starting the command to a finished file, so shorter is faster. The bracket runs from the fastest run to the slowest. <a class={link} href="#setup">Setup time and disk space</a> are measured separately.</p>
-          <p>HyperFrames encodes with the x264 preset <code class="font-mono">faster</code>, because it has no setting for it. The others use <code class="font-mono">medium</code>, which is more work.</p>
-        </div>
+<section id="benchmarks" class="part" data-choose="settings">
+  <Title look="sheet" text="The same scenes in every tool." />
+  <p class="lead">All the scenes, added together. Shorter is faster.</p>
+  <Choice name="settings" legend="Settings" options={data.tracks} />
+  <Legend parts={["own", "other", "compile"]} />
+  {data.tracks.map((track) => (
+    <div class="stack" data-for={track.id}>
+      <ol class="key">{totals(data, track.id).map((row) => <Lane {...row} />)}</ol>
+      <div class="stack">
+        <h3>Scene by scene</h3>
+        <p class="lead">{winners(data, track.id)}</p>
+        <p>{track.about} The bracket on each bar runs from the fastest run to the slowest, and each scene has its own scale.</p>
+        <div class="races">{sceneRaces(data, track.id).map((race) => <Race race={race} />)}</div>
       </div>
-      <fieldset class="line final" dir="ltr">
-        <legend class="sr-only">Settings</legend>
-        <span aria-hidden="true">settings="</span>{data.tracks.map((track, i) => <label class="track"><input type="radio" name="track" value={track.id} checked={i === 0} data-track={i} /><span>{track.name}</span></label>)}<span aria-hidden="true">"</span>
-      </fieldset>
-      {data.tracks.map((track, i) => (
-        <div class="heats" data-heats={i}>
-          <p class="max-w-xl text-lg">{track.about} {winners(data, track.id)}</p>
-          <article class="heat">
-            <header>
-              <h3 class="text-xl font-semibold">All scenes</h3>
-              <p class="text-muted-foreground">The medians below, added together.</p>
-            </header>
-            <ol>
-              {totals(data, track.id).map((row) => (
-                <Lane tool={row.tool} name={row.name} width={row.width} broken={!row.width} text={row.width ? row.seconds.toFixed(1) + " s" : "No total"} more={row.width && row.compile > 0 ? (row.seconds - row.compile).toFixed(1) + " s without its compile check" : undefined} />
-              ))}
-            </ol>
-          </article>
-          {data.scenes.map((scene) => (
-            <article class="heat">
-              <header>
-                <h3 class="text-xl font-semibold">{scene.name}</h3>
-                <p class="text-muted-foreground">{scene.about}</p>
-              </header>
-              <ol>
-                {lanes(data, scene.id, track.id).map(({ row, name, at }) => row.status === "ok" ? (
-                  <Lane tool={row.tool} name={name} width={at(row.seconds.median)} spread={{ left: at(row.seconds.min), width: at(row.seconds.max - row.seconds.min) }} text={s(row.seconds.median)} range={row.seconds.min.toFixed(2) + " to " + row.seconds.max.toFixed(2)} more={about(row)} />
-                ) : (
-                  <Lane tool={row.tool} name={name} broken text={WORDS[row.status]} more={about(row)} />
-                ))}
-              </ol>
-            </article>
-          ))}
-        </div>
-      ))}
-      <div id="setup" class="grid gap-12 pt-12">
-        <div class="flex flex-col gap-6">
-          <Title text="Before the first render." />
-          <p class="max-w-xl text-lg">An FFrames video is a Rust program, so it has to be compiled before it can render. The other three have no compile step.</p>
-        </div>
-        {costs(data).map((cost) => (
-          <article class="heat">
-            <header>
-              <h3 class="text-xl font-semibold">{cost.name}</h3>
-              <p class="text-muted-foreground">{cost.about}</p>
-            </header>
-            <ol>{cost.rows.map((row) => <Lane {...row} />)}</ol>
-          </article>
-        ))}
-      </div>
-      <p class="max-w-3xl text-muted-foreground">Measured on {data.machine}. Versions: {versions(data)}.</p>
-      {demos && <Ported machines={demos} />}
-    </Container>
-  </div>
+    </div>
+  ))}
+  <Measured title="How we measured">
+    <div><dt>Time</dt><dd>The median time from starting the command to a finished file.</dd></div>
+    <div><dt>Encoder</dt><dd>HyperFrames encodes with the x264 preset <code>faster</code>, because it has no setting for it. The others use <code>medium</code>, which is more work.</dd></div>
+    <div><dt>Machine</dt><dd><Fact kind="machine" label={data.machine} /></dd></div>
+    <div><dt>Versions</dt><dd>{versions(data)}.</dd></div>
+  </Measured>
 </section>
