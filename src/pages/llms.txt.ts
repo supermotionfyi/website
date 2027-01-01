@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
-import { BENCHMARKS, CPU_ONLY, INSTALL, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
+import { BENCHMARKS, CPU_ONLY, INSTALL, INSTALL_WINDOWS, START, VERSIONS } from "#src/lib/facts.ts";
+import { versions } from "#src/lib/versions.ts";
 import site, { REFERENCE, REPO } from "#src/site.ts";
 
 const text = `# ${site.name}
@@ -28,7 +29,7 @@ ${START.join("\n")}
 ## Links
 
 - [Website](${site.url}/)
-- [Benchmarks](${site.url}${BENCHMARKS.path})
+- [Benchmarks](${site.url}${BENCHMARKS.path})${versions() ? `\n- [Speed, version by version](${site.url}${VERSIONS.path})` : ""}
 - [README](${REPO}#readme)
 - [Reference](${REFERENCE})
 - [Changelog](${REPO}/blob/master/CHANGELOG.md)

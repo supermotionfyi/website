@@ -13,9 +13,10 @@ import Needs from "#src/components/needs.astro";
 import Ported from "#src/components/ported.astro";
 import Title from "#src/components/title.astro";
 import { published, summary } from "#src/lib/bench.ts";
-import { BENCHMARKS } from "#src/lib/facts.ts";
+import { BENCHMARKS, VERSIONS } from "#src/lib/facts.ts";
 import { ported } from "#src/lib/ported.ts";
 import { benchmarksPage } from "#src/lib/structured.ts";
+import { versions } from "#src/lib/versions.ts";
 import { SHEET_PALETTE } from "#src/site.ts";
 
 const data = published();
@@ -33,6 +34,7 @@ const sheet = { "data-look": "sheet" };
       <header class="opening">
         <Title as="h1" look="sheet" small text={opening?.title ?? "Render times, measured."} />
         <p class="lead">{data ? "The same " + data.scenes.length + " scenes, built in " + data.tools.length + " tools and timed on the same machine by the Super Motion project." : "Timed by the Super Motion project."}</p>
+        {versions() && <p><a href={VERSIONS.path}>How it got faster, version by version</a></p>}
         {opening && <div class="trio">{opening.charts.map((chart) => <Chart chart={chart} as="h2" />)}</div>}
       </header>
       {machines && <Ported machines={machines} />}

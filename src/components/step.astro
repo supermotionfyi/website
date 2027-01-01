@@ -1,0 +1,27 @@
+---
+import Bar from "#src/components/bar.astro";
+import type { Step } from "#src/lib/versions.ts";
+
+interface Props {
+  step: Step;
+  as?: "h2" | "h4";
+}
+const { step, as: Heading = "h4" } = Astro.props;
+const { lead, rest, kind } = step.change;
+---
+
+<article class:list={["step", { large: Heading === "h2" }]}>
+  <Heading>{step.name}</Heading>
+  {kind !== "same" && <p class="change" data-better={kind === "less" || kind === "fixed"}><strong>{lead}</strong>{rest && " " + rest}</p>}
+  <ul>
+    {step.lanes.map((lane) => (
+      <li class="lane" data-own={lane.latest}>
+        <span class="who">{lane.version.replace(/^n/, "N")}</span>
+        <span class="figure"><strong>{lane.value ?? "Failed"}</strong>{lane.value && " s"}</span>
+        <Bar parts={lane.value ? [{ kind: "tool", width: lane.width }] : []} broken={!lane.value} own={lane.latest} />
+        {lane.why && <span class="note">{lane.why}</span>}
+      </li>
+    ))}
+  </ul>
+  {step.about && <p class="about">{step.about}</p>}
+</article>
