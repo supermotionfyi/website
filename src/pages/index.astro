@@ -17,10 +17,10 @@ import Studio from "#src/components/studio.astro";
 import Title from "#src/components/title.astro";
 import Play from "@lucide/astro/icons/play";
 import { published } from "#src/lib/bench.ts";
-import { FILM, HASHES, INSTALL, INSTALL_SHORT, INSTALL_SOURCE, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
+import { FILM, HASHES, INSTALL, INSTALL_SOURCE, INSTALL_WINDOWS, START } from "#src/lib/facts.ts";
 import { ported } from "#src/lib/ported.ts";
 import { HOME } from "#src/lib/structured.ts";
-import site, { HEAD_PALETTE, REFERENCE, REPO } from "#src/site.ts";
+import site, { HEAD_PALETTE, INSTALL_PS1, INSTALL_SH, REFERENCE, REPO } from "#src/site.ts";
 import { SIZES } from "#runner/lib/camera.ts";
 import { LOOKS } from "#runner/lib/looks.ts";
 
@@ -43,8 +43,9 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
     <Container size="wide" class="flex flex-col items-start gap-6">
       <Title as="h1" text="Write video in TSX." />
       <p class={`${copy} strip`} {...wear}><span>Super Motion is a command line tool that renders TSX to finished video. No browser download, no Rust toolchain, no compile step.</span></p>
-      <div class="max-w-md" {...wear}>
-        <Command value={INSTALL} short={INSTALL_SHORT} copy="Copy the install command" />
+      <div class="flex max-w-xl flex-col items-start gap-2" {...wear}>
+        <Command value={INSTALL} copy="Copy the install command" />
+        <a class={`${link} bg-background px-2 text-sm text-foreground`} href={INSTALL_SH}>Read the script</a>
       </div>
       <fieldset data-tray="look" class="pad flex gap-1 p-1" data-live {...wear}>
         <legend>Pick a look</legend>
@@ -141,8 +142,10 @@ supermotion render video.tsx -o runner.mp4</code></pre>
           <h3 class="text-section font-semibold">Install Super Motion</h3>
           <p>macOS and Linux</p>
           <Command value={INSTALL} copy="Copy the install command" />
+          <a class={`${link} text-sm`} href={INSTALL_SH}>Read the script</a>
           <p>Windows</p>
           <Command value={INSTALL_WINDOWS} copy="Copy the Windows install command" />
+          <a class={`${link} text-sm`} href={INSTALL_PS1}>Read the Windows script</a>
           <p>From source, with Rust 1.97 or newer</p>
           <Command value={INSTALL_SOURCE} copy="Copy the build from source command" />
           <p>Then make a project of your own</p>
