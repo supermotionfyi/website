@@ -33,6 +33,14 @@ Heading, then text, then content, from top to bottom. A heading never sits besid
 - **Pictures.** All are 16:10 crops chosen by hand, or letterboxed in the picture's own background colour. None shows a recognisable person or a wall of company logos. The Teej podcast is an illustration in the demo's colours, because every frame of it shows people.
 - **Caveats.** The one line that says what was tested and shown stays above the gallery. Everything longer is in the details under each part.
 
+## Progress by version
+
+`/benchmarks/versions/` uses the same look and the same bars. Older versions are grey and the newest is violet, oldest on top.
+
+- **Order.** The biggest improvement is one large pair of bars. The rest are in groups: less time, about the same (under 1% apart) and more time. Slower and failed demos are always shown.
+- **Scale.** Each demo has its own scale, so the gap between its bars is the change.
+- **Claims.** The heading and the counts come from the data. Gains round down.
+
 ## From the brand kit
 
 Header with its frosted blur, footer and credit, buttons, copy rows, Onest and JetBrains Mono, spacing steps, focus rings and the head tags.

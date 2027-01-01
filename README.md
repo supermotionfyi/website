@@ -17,6 +17,7 @@ bun run dev
 |---|---|
 | `bun run build` | Builds the static site to `dist/` and checks the built pages |
 | `bun run preview` | Serves `dist/` |
+| `bun run drafts` | Builds the site with the unreleased version's results to `dist-drafts/` and serves it |
 | `bun run typecheck` | Type checks the site |
 | `bun run brand` | Runs the brand kit's checks |
 | `bun run verify` | Builds, type checks, runs the brand checks, checks everything in `dist/`, then does a dry run of the deploy. Needs no Cloudflare login |
@@ -50,6 +51,7 @@ The Runner is one example. A composition can be about anything.
 - `src/stage`: the live stage, the Cursor and the controls
 - `src/pages/index.astro`: the home page
 - `src/pages/benchmarks.astro`: the benchmarks page
+- `src/pages/benchmarks/[versions].astro`: progress by version
 - `scripts/split-heading.ts`: the check that stops a heading from sitting beside its text
 - `src/assets/demos`: the pictures in the demo gallery, and `src/lib/pictures.ts`: their descriptions
 - `src/lib/facts.ts`: every command shown on the page, the film's details, the CPU figure and the first build time
@@ -148,6 +150,29 @@ Each entry in `machines` has these fields:
 - `demos`: one entry per demo shown, with `id`, `name`, `kind` (`2D` or `3D`), `frames`, `width`, `height`, `fps`, `supermotion_seconds`, `fframes_compile_seconds` and `fframes_render_seconds`
 
 List only the demos where `supermotion_seconds` is below compile and render added together. The rest are counted in `tested`. The page shows the four biggest gaps in seconds as large pictures. It leaves out any other demo in the list, and says how many were tested and how many are shown. The build stops if a published machine has a missing value or nothing to show.
+
+### Progress by version
+
+`/benchmarks/versions/` compares Super Motion with its earlier versions and keeps every result. It reads every file in `src/data/versions`, one per release. The newest version is violet and the ones before it are grey.
+
+To add a release:
+
+1. Measure the same demos on a machine that is already in the folder, with the same settings. Save the results as `src/data/versions/next.json`, with `"version": "next release"` and `"draft": true`. Copy the shape of the newest file there.
+2. Run `bun run drafts` and look at the page. Nothing else needs editing.
+3. On release day, set `version` to the number, remove `draft`, rename the file to match, like `0.2.5.json`, and run `bun run verify`.
+
+A draft never reaches the published site. Until there are two released versions to compare, the build leaves out the page, its sitemap entry and every link to it. To see a draft, use `bun run dev`, or `bun run drafts`, which builds into `dist-drafts/` and serves that. `bun run verify` and `bun run deploy` never use that folder.
+
+Each file has `version` and `runs`. Each run has:
+
+- `test` and `machine.id`: runs with the same two are compared
+- `name`, `machine.label`, `settings` and `method`: these must match the earlier run word for word
+- `date`, and `notes`, which can be empty
+- `first`: `true` only for the first run of a test on a machine, which has nothing to compare with yet
+- `tools`: what was measured, `supermotion` included
+- `results`: one entry per demo, with `seconds` for each tool, or `failed` and the reason. `min`, `max`, `cold`, `compile` (in seconds) and `memory` (in MB) are optional
+
+The build stops if a time is missing, if a run has no earlier run and is not marked `first`, if the settings or the size of a demo changed, or if a demo from the earlier version is left out. List slower and failed demos too. If a demo's picture changed, set `redrawn` to `true` on it: its comparison then starts again from that version.
 
 ### Demo pictures
 
