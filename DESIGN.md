@@ -22,12 +22,16 @@ Heading, then text, then content, from top to bottom. A heading never sits besid
 
 ## The benchmarks page
 
-`/benchmarks/` has no stage. It follows the system's light or dark setting with its own look, `sheet`.
+`/benchmarks/` has no stage. It follows the system's light or dark setting with its own look, `sheet`. It makes the strongest true case for Super Motion, widest win first.
 
-- Super Motion's bar is violet, with streaks and a light running along it. It is CSS only, it runs only while the bar is on screen, and it speeds up on hover and focus. In the compact lists it moves only then.
-- Every other tool's bar is grey, with the same height and scale. Orange is always compiling. Hatching is always FFmpeg.
-- A bar's length is its value from the first paint. It never grows into place.
-- Each kind of fact has one icon and one colour: time blue, compiling orange, memory green, disk pink, the machine teal, and the video's size, rate and frames in soft ink. The colours are in `src/styles/looks.css`.
+- **Order.** Disk, memory and time as three charts on one screen, then FFrames' demos as a gallery, the five scenes, the install, and the CPU figure. Each screen has one thing that is largest.
+- **Colour.** Super Motion is the only thing in colour: violet figures and a violet bar. Every other tool is grey. FFrames' compile is dark grey with an edge line, its render is lighter, and a gap and a label separate them. Yellow marks the two controls. Hatching is always FFmpeg.
+- **Claims.** Every ratio in a heading is worked out from the data and rounded down. The heading names the tool with the widest gap. If Super Motion stops leading, the wording changes with the data. Nothing claims "fastest overall".
+- **Bars.** A bar's length is its value from the first paint and never grows into place. Super Motion's bar is thicker and lit, runs only while it is on screen, and speeds up on hover and focus. In the small gallery it moves only then. The bar itself is the element with `data-own="bar"`. Nothing around it clips, so light can spill past its tip.
+- **Scenes.** One violet bar per scene, with a lettered mark for each other tool on the same scale. A mark inside the bar means that tool was faster. Marks that would collide drop to a second row. Ranges, first runs, memory and compile checks are in tables under "Every number".
+- **Gallery.** The four biggest gaps in seconds are large, ordered by ratio. The rest fill a grid of four or two columns. If the count leaves a hole, the first pictures widen to close it.
+- **Pictures.** All are 16:10 crops chosen by hand, or letterboxed in the picture's own background colour. None shows a recognisable person or a wall of company logos. The Teej podcast is an illustration in the demo's colours, because every frame of it shows people.
+- **Caveats.** The one line that says what was tested and shown stays above the gallery. Everything longer is in the details under each part.
 
 ## From the brand kit
 
@@ -44,6 +48,8 @@ Header with its frosted blur, footer and credit, buttons, copy rows, Onest and J
 | The system pointer is left alone | With a mouse, the Cursor replaces it. The tip is the exact click point and it shrinks near controls | The pointer is a character. On touch screens it acts on its own and follows taps. With reduced motion the system pointer stays |
 | Wordmark ends in a square | The bolt leads and the square is gone | Super Motion has its own mark |
 | Footer shader is a heat field over the page colour | The page colour breaks up into dither cells, warmed by the pointer, and opens onto the live stage. The Runner crosses the wordmark, and its yellow square changes the look | The kit's footer idea, drawn by the shader that is already running |
+| Figures stay on the type scale | The benchmark figures go up to 27rem | The number is the picture |
+| Hover only changes colour | A demo's picture moves closer by 3.5% on hover and focus | It is a film still, and the move says so. Reduced motion turns it off |
 | Sections share one rhythm | Each part is a tall, open stretch of the same shot | The camera moves between them, so they need room |
 
 ## Reduced motion, no WebGL, no script

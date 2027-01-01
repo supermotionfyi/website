@@ -50,6 +50,7 @@ The Runner is one example. A composition can be about anything.
 - `src/pages/index.astro`: the home page
 - `src/pages/benchmarks.astro`: the benchmarks page
 - `scripts/split-heading.ts`: the check that stops a heading from sitting beside its text
+- `src/assets/demos`: the pictures in the demo gallery, and `src/lib/pictures.ts`: their descriptions
 - `src/lib/facts.ts`: every command shown on the page, the film's details, the CPU figure and the first build time
 - [DESIGN.md](DESIGN.md): the idea, and where it leaves the brand kit's rules
 
@@ -87,7 +88,7 @@ If `verify` says an inline script would be blocked, a brand kit update changed t
 
 `/benchmarks/` holds every result, and the home page shows a few of them. Both read `src/data/benchmarks.json`. The four-tool results are shown while `published` is `true`. The build stops unless every tool has one result for every scene and track, and one `setup` entry.
 
-A result that worked has `status` `ok`, `version` and `seconds` with `median`, `min` and `max`. `cold`, `compile` (both in seconds), `memory` (in MB), `encoder` and `note` are optional. One that did not has `status` `failed`, `unsupported` or `invalid`, and a `note` that says what happened. Tools are listed from fastest to slowest in each scene. The totals and the sentence that names the fastest tool are worked out from the file.
+A result that worked has `status` `ok`, `version` and `seconds` with `median`, `min` and `max`. `cold`, `compile` (both in seconds), `memory` (in MB), `encoder` and `note` are optional. One that did not has `status` `failed`, `unsupported` or `invalid`, and a `note` that says what happened. Super Motion is listed first, then the others from fastest to slowest in total. The totals, the ratios in the headings and the sentence that names the fastest tool are worked out from the file.
 
 Each `setup` entry has the `tool` and these fields:
 
@@ -111,4 +112,10 @@ Each entry in `machines` has these fields:
 - `tested`: how many demos were tried on that machine, with the ones not listed and the failed ones included
 - `demos`: one entry per demo shown, with `id`, `name`, `kind` (`2D` or `3D`), `frames`, `width`, `height`, `fps`, `supermotion_seconds`, `fframes_compile_seconds` and `fframes_render_seconds`
 
-List only the demos where `supermotion_seconds` is below compile and render added together. The rest are counted in `tested`. The page leads with the four biggest gaps in seconds. It leaves out any other demo in the list, and says how many were tested and how many are shown. The build stops if a published machine has a missing value or nothing to show.
+List only the demos where `supermotion_seconds` is below compile and render added together. The rest are counted in `tested`. The page shows the four biggest gaps in seconds as large pictures. It leaves out any other demo in the list, and says how many were tested and how many are shown. The build stops if a published machine has a missing value or nothing to show.
+
+### Demo pictures
+
+Each demo needs `src/assets/demos/<id>-1280.avif` (1280×800), `<id>-640.avif` (640×400) and a description in `src/lib/pictures.ts`, or the build stops.
+
+The pictures are frames of Super Motion's own renders of the ports of FFrames' demos, which are MIT licensed. The one for Teej podcast is an illustration. The licence covers the code: check the rights to the photos, drawings, logos and other media in the frames before publishing. Do not use a frame that shows a recognisable person or a wall of company logos.
