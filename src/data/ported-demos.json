@@ -69,18 +69,6 @@
           "fframes_render_seconds": 2.723
         },
         {
-          "id": "fframes-intro",
-          "name": "FFrames intro",
-          "kind": "2D",
-          "frames": 7650,
-          "width": 1920,
-          "height": 1080,
-          "fps": 60,
-          "supermotion_seconds": 77.732,
-          "fframes_compile_seconds": 9.48,
-          "fframes_render_seconds": 76.096
-        },
-        {
           "id": "hello-world",
           "name": "Hello world",
           "kind": "2D",
@@ -235,18 +223,6 @@
           "supermotion_seconds": 66.64,
           "fframes_compile_seconds": 6.672,
           "fframes_render_seconds": 67.632
-        },
-        {
-          "id": "tiktok",
-          "name": "TikTok",
-          "kind": "2D",
-          "frames": 3070,
-          "width": 1080,
-          "height": 1920,
-          "fps": 60,
-          "supermotion_seconds": 13.987,
-          "fframes_compile_seconds": 6.228,
-          "fframes_render_seconds": 13.781
         }
       ]
     },
@@ -484,18 +460,6 @@
           "supermotion_seconds": 14.644,
           "fframes_compile_seconds": 2.425,
           "fframes_render_seconds": 21.5
-        },
-        {
-          "id": "tiktok",
-          "name": "TikTok",
-          "kind": "2D",
-          "frames": 3070,
-          "width": 1080,
-          "height": 1920,
-          "fps": 60,
-          "supermotion_seconds": 3.665,
-          "fframes_compile_seconds": 2.589,
-          "fframes_render_seconds": 2.776
         }
       ]
     }

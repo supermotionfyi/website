@@ -16,7 +16,7 @@ const { machines } = Astro.props;
       <p class="text-lg">These are example scenes from the FFrames project, ported to Super Motion. The list has only the demos where Super Motion finished sooner when FFrames' compile is counted, not every demo tested.</p>
       <p>FFrames compiles once per edit. Later renders of the same build take only the render part, and there FFrames is often faster. Super Motion has no compile step.</p>
       <p>One run each. Both encode with x264 at CRF 18, preset <code class="font-mono">veryfast</code>, in yuv420p. The compile time is for one edit, with the dependencies already built.</p>
-      <p>The ports are not line-for-line copies. Several read audio spectra or layouts worked out beforehand, where FFrames computes them during the render, which favours Super Motion.</p>
+      <p>The ports are not line-for-line copies. Several read audio spectra or layouts worked out beforehand, where FFrames computes them during the render, which favours Super Motion. Two ports, TikTok and FFrames intro, do not draw the same picture yet, so they are left out.</p>
     </div>
   </div>
   {machines.length > 1 && (
