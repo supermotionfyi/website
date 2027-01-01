@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [brand({ site: "./src/site.ts", css: "all", check: "error" })],
   vite: {
     build: {
-      assetsInlineLimit: (filePath) => (/\.(woff2?|webp)$/.test(filePath) ? false : undefined),
+      assetsInlineLimit: (filePath) => (/\.(woff2?|webp|avif)$/.test(filePath) ? false : undefined),
     },
   },
 });
