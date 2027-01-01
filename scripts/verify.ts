@@ -14,6 +14,7 @@ type Page = {
   canonical: string | undefined;
   film: string | undefined;
   refs: string[];
+  away: Map<string, string>[];
   ids: Set<string>;
   inline: string[];
   data: string[];
@@ -50,6 +51,7 @@ function read(file: string): Page {
     canonical: tags(html, "link").find((l) => l.get("rel") === "canonical")?.get("href"),
     film: tags(html, "video")[0]?.get("src"),
     refs: all.flatMap((a) => [a.get("href"), a.get("src"), a.get("poster"), ...(a.get("srcset")?.split(",").map((s) => s.trim().split(" ")[0]) ?? [])]).filter((v) => v !== undefined),
+    away: tags(markup, "a").filter((a) => /^https?:/.test(a.get("href") ?? "") && !a.get("href")?.startsWith(site.url)),
     ids: new Set(all.map((a) => a.get("id") ?? "").filter(Boolean)),
     inline: scripts.filter((s) => !s.on.has("src") && s.on.get("type") !== "application/ld+json").map((s) => s.body),
     data: scripts.filter((s) => s.on.get("type") === "application/ld+json").map((s) => s.body),
@@ -95,7 +97,7 @@ function checkHead({ file, title, metas, canonical, data }: Page, pages: Page[])
   for (const json of data) JSON.parse(json);
 }
 
-function checkBody({ file, headings, noAlt, words, inline, refs }: Page, pages: Page[], csp: string) {
+function checkBody({ file, away, headings, noAlt, words, inline, refs }: Page, pages: Page[], csp: string) {
   const unfinished = words.match(UNFINISHED);
   if (headings !== 1) fail(file, "has " + headings + " h1 elements");
   if (noAlt > 0) fail(file, noAlt + " images have no alt text");
@@ -105,6 +107,7 @@ function checkBody({ file, headings, noAlt, words, inline, refs }: Page, pages: 
     if (!csp.includes(hash)) fail("public/_headers", "script-src would block an inline script in " + file + ". Add " + hash);
   }
   for (const ref of refs) checkRef(file, ref, pages);
+  for (const link of away) if (link.get("target") !== "_blank" || !link.get("rel")?.includes("noopener")) fail(file, "an external link opens in the same tab: " + link.get("href"));
 }
 
 function checkOwnFilm(src: string) {

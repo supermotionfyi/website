@@ -338,6 +338,36 @@
   text-decoration-color: currentcolor;
 }
 
+.results .code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: var(--text-sm);
+}
+
+.results .code a {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  min-height: 1.75rem;
+  color: var(--muted-foreground);
+  text-decoration-color: transparent;
+}
+
+.results .code a[data-own="true"] {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+
+.results .code a:is(:hover, :focus-visible) {
+  color: var(--foreground);
+  text-decoration-color: currentcolor;
+}
+
+.results .code .away {
+  margin: 0;
+}
+
 .results .race ul {
   display: grid;
   gap: 0.75rem;
@@ -382,7 +412,7 @@
 
 .results .tile {
   display: grid;
-  grid-row: span 4;
+  grid-row: span 5;
   grid-template-rows: subgrid;
   font-size: var(--text-sm);
 }

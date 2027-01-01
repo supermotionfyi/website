@@ -3,3 +3,17 @@
 @import "./looks.css";
 @import "./shot.css";
 @source "../../src";
+
+.away {
+  display: inline-block;
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.05em;
+}
+
+[data-slot="nav-bar"] .away {
+  margin-inline-start: -0.25em;
+  opacity: 0.7;
+}

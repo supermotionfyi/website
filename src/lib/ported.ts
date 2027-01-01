@@ -38,6 +38,9 @@ function verify(machine: Machine) {
     for (const key of NUMBERS) if (!(demo[key] > 0)) throw new Error(where + "/ " + demo.id + " needs " + key);
 }
 
+const FFRAMES = "https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/";
+const PORTS = "https://github.com/supermotionfyi/benchmarks/tree/master/demos/";
+
 const ratio = (demo: Demo) => fframesSeconds(demo) / demo.supermotion_seconds;
 
 function card(machine: string, demo: Demo) {
@@ -49,6 +52,10 @@ function card(machine: string, demo: Demo) {
     picture: picture(demo.id),
     lead: ratio(demo) >= 2 ? times(ratio(demo)) : Math.floor(saved / 100) + " s",
     about: demo.width + "×" + demo.height + (demo.kind === "3D" ? " 3D, " : ", ") + demo.fps + " fps, " + demo.frames.toLocaleString("en-GB") + " frames",
+    code: [
+      { name: "Super Motion", href: PORTS + demo.id + "/supermotion", own: true },
+      { name: "FFrames", href: FFRAMES + demo.id, own: false },
+    ],
     own: { value: text(own), width: share(own, most) },
     other: { value: text(compile + render), compile: { value: text(compile), width: share(compile, most) }, render: { value: text(render), width: share(render, most) } },
   };

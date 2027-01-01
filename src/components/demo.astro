@@ -1,4 +1,6 @@
 ---
+import { siGithub } from "@hmziqrs/brand-core/brand-icons";
+import BrandIcon from "#brand/components/brand-icon.astro";
 import Bar from "#src/components/bar.astro";
 import { PICTURE } from "#src/lib/pictures.ts";
 import type { DemoCard } from "#src/lib/ported.ts";
@@ -26,4 +28,5 @@ const sizes = feature ? "(width >= 64rem) 56vw, 100vw" : "(width >= 64rem) 22vw,
     </li>
   </ul>
   <p class="about">{demo.about}</p>
+  <p class="code">{demo.code.map(({ name, href, own }) => <a href={href} data-own={own}><BrandIcon icon={siGithub} /><span class="sr-only">{demo.name} source code: </span>{name}</a>)}</p>
 </article>
