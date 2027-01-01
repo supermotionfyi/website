@@ -1,0 +1,640 @@
+{
+  "version": "next release",
+  "draft": true,
+  "runs": [
+    {
+      "test": "fframes-demos",
+      "name": "FFrames' own demos",
+      "machine": {
+        "id": "m3-max",
+        "label": "Apple M3 Max",
+        "short": "M3 Max"
+      },
+      "date": "2027-01-01",
+      "settings": "x264 at CRF 18, preset veryfast, in yuv420p, drawn on the GPU.",
+      "method": "One run each, from starting the command to a finished file.",
+      "notes": [
+        {
+          "title": "Same scenes, same picture",
+          "text": "Both versions rendered the same scene files. In 18 of the 21 demos that both can render, the finished video is identical. In the other three, some frames differ slightly: 228 of 7,650 in FFrames intro, 196 of 932 in Shader mode and 1 of 720 in Signal lab."
+        },
+        {
+          "title": "Other programs",
+          "text": "Each render waited until the Mac was idle. Runs disturbed by other programs were done again."
+        }
+      ],
+      "tools": [
+        {
+          "id": "supermotion",
+          "name": "Super Motion"
+        },
+        {
+          "id": "fframes",
+          "name": "FFrames",
+          "version": "1.5.1-rc.54 (32a303c9)"
+        }
+      ],
+      "results": [
+        {
+          "id": "anamorphic-video",
+          "name": "Anamorphic video",
+          "kind": "2D",
+          "width": 1280,
+          "height": 720,
+          "fps": 30,
+          "frames": 30,
+          "times": {
+            "supermotion": { "seconds": 0.555 },
+            "fframes": { "seconds": 3.436, "compile": 3.241 }
+          }
+        },
+        {
+          "id": "arm",
+          "name": "Robot arm",
+          "kind": "3D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 2216,
+          "times": {
+            "supermotion": { "seconds": 13.498 },
+            "fframes": { "seconds": 11.25, "compile": 4.34 }
+          }
+        },
+        {
+          "id": "audio-announce",
+          "name": "Audio announcement",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 1418,
+          "times": {
+            "supermotion": { "seconds": 3.196 },
+            "fframes": { "seconds": 5.781, "compile": 2.886 }
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 1920,
+          "times": {
+            "supermotion": { "seconds": 5.138 },
+            "fframes": { "seconds": 6.722, "compile": 2.661 }
+          }
+        },
+        {
+          "id": "captions",
+          "name": "Captions",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 240,
+          "times": {
+            "supermotion": { "seconds": 0.541 },
+            "fframes": { "seconds": 2.693, "compile": 2.38 }
+          }
+        },
+        {
+          "id": "conference-splash-screen",
+          "name": "Conference splash screen",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "frames": 185,
+          "times": {
+            "supermotion": { "seconds": 1.755 },
+            "fframes": { "seconds": 4.146, "compile": 3.417 }
+          }
+        },
+        {
+          "id": "fframes-intro",
+          "name": "FFrames intro",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 7650,
+          "times": {
+            "supermotion": { "seconds": 20.468 },
+            "fframes": { "seconds": 20.23, "compile": 4.104 }
+          }
+        },
+        {
+          "id": "hello-world",
+          "name": "Hello world",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 900,
+          "times": {
+            "supermotion": { "seconds": 1.375 },
+            "fframes": { "seconds": 3.874, "compile": 3.09 }
+          }
+        },
+        {
+          "id": "lottie",
+          "name": "Lottie",
+          "kind": "2D",
+          "width": 1080,
+          "height": 1920,
+          "fps": 60,
+          "frames": 1080,
+          "times": {
+            "supermotion": { "seconds": 3.001 },
+            "fframes": { "seconds": 5.054, "compile": 2.744 }
+          }
+        },
+        {
+          "id": "low-poly-art",
+          "name": "Low poly art",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 600,
+          "times": {
+            "supermotion": { "seconds": 1.026 },
+            "fframes": { "seconds": 32.226, "compile": 31.312 }
+          }
+        },
+        {
+          "id": "made-of-motion",
+          "name": "Made of motion",
+          "kind": "2D",
+          "width": 1440,
+          "height": 1080,
+          "fps": 24,
+          "frames": 489,
+          "times": {
+            "supermotion": { "seconds": 2.942 },
+            "fframes": { "seconds": 8.838, "compile": 4.941 }
+          }
+        },
+        {
+          "id": "marketing",
+          "name": "Marketing",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 1310,
+          "times": {
+            "supermotion": { "seconds": 2.772 },
+            "fframes": { "seconds": 6.04, "compile": 2.802 }
+          }
+        },
+        {
+          "id": "neon-triangle",
+          "name": "Neon triangle",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 360,
+          "times": {
+            "supermotion": { "seconds": 1.593 },
+            "fframes": { "seconds": 3.003, "compile": 2.499 }
+          }
+        },
+        {
+          "id": "pixel-memory",
+          "name": "Pixel memory",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 5880,
+          "times": {
+            "supermotion": { "seconds": 10.502 },
+            "fframes": { "seconds": 38.304, "compile": 5.197 }
+          }
+        },
+        {
+          "id": "podcast",
+          "name": "Podcast",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 3600,
+          "times": {
+            "supermotion": { "seconds": 3.702 },
+            "fframes": { "seconds": 4.924, "compile": 2.396 }
+          }
+        },
+        {
+          "id": "ripple",
+          "name": "Ripple",
+          "kind": "2D",
+          "width": 1080,
+          "height": 1350,
+          "fps": 48,
+          "frames": 576,
+          "times": {
+            "supermotion": { "seconds": 4.292 },
+            "fframes": { "seconds": 9.506, "compile": 2.587 }
+          }
+        },
+        {
+          "id": "shader-mode",
+          "name": "Shader mode",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 932,
+          "times": {
+            "supermotion": { "seconds": 4.162 },
+            "fframes": { "seconds": 5.449, "compile": 3.549 }
+          }
+        },
+        {
+          "id": "shaders",
+          "name": "Shaders",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 240,
+          "times": {
+            "supermotion": { "seconds": 0.824 },
+            "fframes": { "seconds": 3.321, "compile": 2.546 }
+          }
+        },
+        {
+          "id": "signal-lab",
+          "name": "Signal lab",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 720,
+          "times": {
+            "supermotion": { "seconds": 1.112 },
+            "fframes": { "seconds": 3.232, "compile": 2.527 }
+          }
+        },
+        {
+          "id": "svg-in-3d",
+          "name": "SVG in 3D",
+          "kind": "3D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 240,
+          "times": {
+            "supermotion": { "seconds": 1.179 },
+            "fframes": { "seconds": 2.922, "compile": 2.372 }
+          }
+        },
+        {
+          "id": "teej-podcast",
+          "name": "Teej podcast",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "frames": 7200,
+          "times": {
+            "supermotion": { "seconds": 14.644 },
+            "fframes": { "seconds": 23.925, "compile": 2.425 }
+          }
+        },
+        {
+          "id": "tiktok",
+          "name": "TikTok",
+          "kind": "2D",
+          "width": 1080,
+          "height": 1920,
+          "fps": 60,
+          "frames": 3070,
+          "times": {
+            "supermotion": { "seconds": 3.665 },
+            "fframes": { "seconds": 5.365, "compile": 2.589 }
+          }
+        }
+      ]
+    },
+    {
+      "test": "fframes-demos",
+      "name": "FFrames' own demos",
+      "machine": {
+        "id": "colab-a100",
+        "label": "Google Colab, NVIDIA A100, 12 logical CPUs",
+        "short": "Colab A100"
+      },
+      "date": "2027-01-01",
+      "settings": "x264 at CRF 18, preset veryfast, in yuv420p, drawn on the GPU.",
+      "method": "One run each, from starting the command to a finished file.",
+      "first": true,
+      "notes": [],
+      "tools": [
+        {
+          "id": "supermotion",
+          "name": "Super Motion"
+        },
+        {
+          "id": "fframes",
+          "name": "FFrames",
+          "version": "1.5.1-rc.54 (32a303c9)"
+        }
+      ],
+      "results": [
+        {
+          "id": "anamorphic-video",
+          "name": "Anamorphic video",
+          "kind": "2D",
+          "width": 1280,
+          "height": 720,
+          "fps": 30,
+          "frames": 30,
+          "times": {
+            "supermotion": { "seconds": 0.866 },
+            "fframes": { "seconds": 7.236, "compile": 6.219 }
+          }
+        },
+        {
+          "id": "arm",
+          "name": "Robot arm",
+          "kind": "3D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 2216,
+          "times": {
+            "supermotion": { "seconds": 46.465 },
+            "fframes": { "seconds": 29.18, "compile": 8.939 }
+          }
+        },
+        {
+          "id": "audio-announce",
+          "name": "Audio announcement",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 1418,
+          "times": {
+            "supermotion": { "seconds": 12.937 },
+            "fframes": { "seconds": 20.397, "compile": 7.06 }
+          }
+        },
+        {
+          "id": "beta",
+          "name": "Beta",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 1920,
+          "times": {
+            "supermotion": { "seconds": 17.303 },
+            "fframes": { "seconds": 27.918, "compile": 6.869 }
+          }
+        },
+        {
+          "id": "captions",
+          "name": "Captions",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 240,
+          "times": {
+            "supermotion": { "seconds": 1.671 },
+            "fframes": { "seconds": 8.308, "compile": 6.486 }
+          }
+        },
+        {
+          "id": "conference-splash-screen",
+          "name": "Conference splash screen",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "frames": 185,
+          "times": {
+            "supermotion": { "seconds": 5.191 },
+            "fframes": { "seconds": 11.189, "compile": 8.466 }
+          }
+        },
+        {
+          "id": "fframes-intro",
+          "name": "FFrames intro",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 7650,
+          "times": {
+            "supermotion": { "seconds": 77.732 },
+            "fframes": { "seconds": 85.576, "compile": 9.48 }
+          }
+        },
+        {
+          "id": "hello-world",
+          "name": "Hello world",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 900,
+          "times": {
+            "supermotion": { "seconds": 4.835 },
+            "fframes": { "seconds": 11.351, "compile": 6.309 }
+          }
+        },
+        {
+          "id": "lottie",
+          "name": "Lottie",
+          "kind": "2D",
+          "width": 1080,
+          "height": 1920,
+          "fps": 60,
+          "frames": 1080,
+          "times": {
+            "supermotion": { "seconds": 11.457 },
+            "fframes": { "seconds": 15.46, "compile": 6.781 }
+          }
+        },
+        {
+          "id": "low-poly-art",
+          "name": "Low poly art",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 600,
+          "times": {
+            "supermotion": { "seconds": 3.342 },
+            "fframes": { "seconds": 95.866, "compile": 91.338 }
+          }
+        },
+        {
+          "id": "made-of-motion",
+          "name": "Made of motion",
+          "kind": "2D",
+          "width": 1440,
+          "height": 1080,
+          "fps": 24,
+          "frames": 489,
+          "times": {
+            "supermotion": { "seconds": 9.616 },
+            "fframes": { "seconds": 30.878, "compile": 13.849 }
+          }
+        },
+        {
+          "id": "marketing",
+          "name": "Marketing",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 1310,
+          "times": {
+            "supermotion": { "seconds": 9.18 },
+            "fframes": { "seconds": 15.858, "compile": 7.14 }
+          }
+        },
+        {
+          "id": "neon-triangle",
+          "name": "Neon triangle",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 360,
+          "times": {
+            "supermotion": { "seconds": 3.126 },
+            "fframes": { "seconds": 8.819, "compile": 6.184 }
+          }
+        },
+        {
+          "id": "pixel-memory",
+          "name": "Pixel memory",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 5880,
+          "times": {
+            "supermotion": { "seconds": 40.903 },
+            "fframes": { "seconds": 257.525, "compile": 13.333 }
+          }
+        },
+        {
+          "id": "podcast",
+          "name": "Podcast",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "frames": 3600,
+          "times": {
+            "supermotion": { "seconds": 13.128 },
+            "fframes": { "seconds": 20.737, "compile": 6.585 }
+          }
+        },
+        {
+          "id": "ripple",
+          "name": "Ripple",
+          "kind": "2D",
+          "width": 1080,
+          "height": 1350,
+          "fps": 48,
+          "frames": 576,
+          "times": {
+            "supermotion": { "seconds": 19.778 },
+            "fframes": { "seconds": 38.471, "compile": 7.058 }
+          }
+        },
+        {
+          "id": "shader-mode",
+          "name": "Shader mode",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 932,
+          "times": {
+            "supermotion": { "seconds": 14.451 },
+            "fframes": { "seconds": 17.893, "compile": 9.576 }
+          }
+        },
+        {
+          "id": "shaders",
+          "name": "Shaders",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 240,
+          "times": {
+            "supermotion": { "seconds": 2.888 },
+            "fframes": { "seconds": 9.432, "compile": 6.304 }
+          }
+        },
+        {
+          "id": "signal-lab",
+          "name": "Signal lab",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 720,
+          "times": {
+            "supermotion": { "seconds": 3.633 },
+            "fframes": { "seconds": 10.898, "compile": 6.852 }
+          }
+        },
+        {
+          "id": "svg-in-3d",
+          "name": "SVG in 3D",
+          "kind": "3D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frames": 240,
+          "times": {
+            "supermotion": { "seconds": 8.949 },
+            "fframes": { "seconds": 8.869, "compile": 6.487 }
+          }
+        },
+        {
+          "id": "teej-podcast",
+          "name": "Teej podcast",
+          "kind": "2D",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "frames": 7200,
+          "times": {
+            "supermotion": { "seconds": 66.64 },
+            "fframes": { "seconds": 74.304, "compile": 6.672 }
+          }
+        },
+        {
+          "id": "tiktok",
+          "name": "TikTok",
+          "kind": "2D",
+          "width": 1080,
+          "height": 1920,
+          "fps": 60,
+          "frames": 3070,
+          "times": {
+            "supermotion": { "seconds": 13.987 },
+            "fframes": { "seconds": 20.009, "compile": 6.228 }
+          }
+        }
+      ]
+    }
+  ]
+}

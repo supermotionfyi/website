@@ -1,0 +1,191 @@
+{
+  "version": "0.2.3",
+  "runs": [
+    {
+      "test": "four-tools-default",
+      "name": "Four tools, default settings",
+      "machine": {
+        "id": "colab-a100",
+        "label": "Google Colab, NVIDIA A100, 12 logical CPUs",
+        "short": "Colab A100"
+      },
+      "date": "2026-12-31",
+      "settings": "The documented render command, with only the size, codec and output path set. x264 at CRF 18, preset medium. HyperFrames uses preset faster, because it has no setting for it.",
+      "method": "The median run, from starting the command to a finished file.",
+      "first": true,
+      "notes": [
+        {
+          "title": "Compile time",
+          "text": "FFrames compiles for about 0.3 s in each scene, and its times include that."
+        }
+      ],
+      "tools": [
+        {
+          "id": "supermotion",
+          "name": "Super Motion",
+          "version": "0.2.3 (dcedc414)"
+        },
+        {
+          "id": "remotion",
+          "name": "Remotion",
+          "version": "4.0.553"
+        },
+        {
+          "id": "hyperframes",
+          "name": "HyperFrames",
+          "version": "0.10.84"
+        },
+        {
+          "id": "fframes",
+          "name": "FFrames",
+          "version": "1.5.1-rc.54"
+        }
+      ],
+      "results": [
+        {
+          "id": "title",
+          "name": "Title",
+          "times": {
+            "supermotion": { "seconds": 2.41, "min": 2.36, "max": 2.43, "cold": 2.37, "memory": 1560 },
+            "remotion": { "seconds": 24.02, "min": 23.55, "max": 24.4, "cold": 23.99, "memory": 2831 },
+            "hyperframes": { "seconds": 8.11, "min": 8, "max": 8.23, "cold": 7.81, "memory": 1358 },
+            "fframes": { "seconds": 2.88, "min": 2.81, "max": 2.97, "cold": 2.79, "memory": 1732, "compile": 0.33 }
+          }
+        },
+        {
+          "id": "cards",
+          "name": "Cards",
+          "times": {
+            "supermotion": { "seconds": 5.47, "min": 5.44, "max": 5.66, "cold": 5.41, "memory": 1745 },
+            "remotion": { "seconds": 28.92, "min": 28.28, "max": 29.21, "cold": 28.72, "memory": 3056 },
+            "hyperframes": { "seconds": 11, "min": 10.71, "max": 11.21, "cold": 10.56, "memory": 1937 },
+            "fframes": { "seconds": 7.28, "min": 7.06, "max": 7.81, "cold": 7.33, "memory": 1834, "compile": 0.33 }
+          }
+        },
+        {
+          "id": "effects",
+          "name": "Effects",
+          "times": {
+            "supermotion": { "seconds": 5.33, "min": 5.28, "max": 5.47, "cold": 5.33, "memory": 1483 },
+            "remotion": { "seconds": 47.31, "min": 45.43, "max": 48.3, "cold": 46.81, "memory": 3176 },
+            "hyperframes": { "seconds": 9.9, "min": 9.72, "max": 10.08, "cold": 9.79, "memory": 1670 },
+            "fframes": { "seconds": 6.68, "min": 6.43, "max": 7.39, "cold": 6.79, "memory": 1757, "compile": 0.33 }
+          }
+        },
+        {
+          "id": "footage",
+          "name": "Footage",
+          "times": {
+            "supermotion": { "seconds": 14.57, "min": 14.39, "max": 15.01, "cold": 14.33, "memory": 2872 },
+            "remotion": { "seconds": 58.66, "min": 58.32, "max": 59.37, "cold": 57.25, "memory": 6230 },
+            "hyperframes": { "seconds": 22.43, "min": 22.28, "max": 22.77, "cold": 22.92, "memory": 4094 },
+            "fframes": { "seconds": 15.63, "min": 15.36, "max": 15.89, "cold": 15.38, "memory": 3971, "compile": 0.32 }
+          }
+        },
+        {
+          "id": "long",
+          "name": "Long",
+          "times": {
+            "supermotion": { "seconds": 19.6, "min": 19.55, "max": 19.8, "cold": 19.5, "memory": 1869 },
+            "remotion": { "seconds": 73.18, "min": 71.89, "max": 74.26, "cold": 71.87, "memory": 3192 },
+            "hyperframes": { "seconds": 47.01, "min": 46.86, "max": 47.3, "cold": 46.7, "memory": 1927 },
+            "fframes": { "seconds": 17.23, "min": 17.21, "max": 17.25, "cold": 17.01, "memory": 6154, "compile": 0.33 }
+          }
+        }
+      ]
+    },
+    {
+      "test": "four-tools-tuned",
+      "name": "Four tools, tuned settings",
+      "machine": {
+        "id": "colab-a100",
+        "label": "Google Colab, NVIDIA A100, 12 logical CPUs",
+        "short": "Colab A100"
+      },
+      "date": "2026-12-31",
+      "settings": "The fastest documented settings found for each tool on this machine. x264 at CRF 18, preset medium. HyperFrames uses preset faster, because it has no setting for it.",
+      "method": "The median run, from starting the command to a finished file.",
+      "first": true,
+      "notes": [
+        {
+          "title": "Compile time",
+          "text": "FFrames compiles for about 0.3 s in each scene, and its times include that."
+        }
+      ],
+      "tools": [
+        {
+          "id": "supermotion",
+          "name": "Super Motion",
+          "version": "0.2.3 (dcedc414)"
+        },
+        {
+          "id": "remotion",
+          "name": "Remotion",
+          "version": "4.0.553"
+        },
+        {
+          "id": "hyperframes",
+          "name": "HyperFrames",
+          "version": "0.10.84"
+        },
+        {
+          "id": "fframes",
+          "name": "FFrames",
+          "version": "1.5.1-rc.54"
+        }
+      ],
+      "results": [
+        {
+          "id": "title",
+          "name": "Title",
+          "times": {
+            "supermotion": { "seconds": 1.65, "min": 1.59, "max": 1.68, "cold": 1.61, "memory": 1445 },
+            "remotion": { "seconds": 6.42, "min": 6.23, "max": 6.56, "cold": 6.35, "memory": 2151 },
+            "hyperframes": { "seconds": 7.88, "min": 7.82, "max": 7.95, "cold": 7.72, "memory": 1328 },
+            "fframes": { "seconds": 2.85, "min": 2.8, "max": 2.91, "cold": 2.82, "memory": 3026, "compile": 0.33 }
+          }
+        },
+        {
+          "id": "cards",
+          "name": "Cards",
+          "times": {
+            "supermotion": { "seconds": 5.73, "min": 5.71, "max": 6.03, "cold": 5.65, "memory": 1522 },
+            "remotion": { "seconds": 11.43, "min": 11.25, "max": 11.53, "cold": 10.96, "memory": 2331 },
+            "hyperframes": { "seconds": 10.12, "min": 9.85, "max": 10.14, "cold": 10.09, "memory": 1939 },
+            "fframes": { "seconds": 6.44, "min": 6.26, "max": 6.54, "cold": 6.32, "memory": 3200, "compile": 0.33 }
+          }
+        },
+        {
+          "id": "effects",
+          "name": "Effects",
+          "times": {
+            "supermotion": { "seconds": 5.32, "min": 5.24, "max": 5.44, "cold": 5.27, "memory": 1790 },
+            "remotion": { "seconds": 14.71, "min": 14.65, "max": 15.45, "cold": 14.46, "memory": 2735 },
+            "hyperframes": { "seconds": 9.18, "min": 9.02, "max": 9.26, "cold": 9.2, "memory": 1803 },
+            "fframes": { "seconds": 6.1, "min": 6, "max": 6.26, "cold": 6.06, "memory": 3089, "compile": 0.34 }
+          }
+        },
+        {
+          "id": "footage",
+          "name": "Footage",
+          "times": {
+            "supermotion": { "seconds": 13.77, "min": 13.44, "max": 14.04, "cold": 13.5, "memory": 2770 },
+            "remotion": { "seconds": 31.52, "min": 31.15, "max": 32.43, "cold": 31.72, "memory": 4262 },
+            "hyperframes": { "seconds": 21.71, "min": 21.06, "max": 22.09, "cold": 20.99, "memory": 3696 },
+            "fframes": { "seconds": 14.13, "min": 14.08, "max": 14.17, "cold": 14.11, "memory": 5807, "compile": 0.33 }
+          }
+        },
+        {
+          "id": "long",
+          "name": "Long",
+          "times": {
+            "supermotion": { "seconds": 19.1, "min": 19.03, "max": 19.18, "cold": 18.93, "memory": 1759 },
+            "remotion": { "seconds": 46.41, "min": 46.01, "max": 47.04, "cold": 46.52, "memory": 2306 },
+            "hyperframes": { "seconds": 46.47, "min": 46.37, "max": 46.78, "cold": 46.01, "memory": 2127 },
+            "fframes": { "seconds": 17.69, "min": 17.6, "max": 17.74, "cold": 17.59, "memory": 9378, "compile": 0.34 }
+          }
+        }
+      ]
+    }
+  ]
+}
