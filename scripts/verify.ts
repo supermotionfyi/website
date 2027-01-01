@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import ported from "../src/data/ported-demos.json" with { type: "json" };
 import site from "../src/site.ts";
+import { splitHeadings } from "./split-heading.ts";
 
 type Page = {
   file: string;
@@ -146,7 +147,11 @@ for (const file of files) {
   if (size > CLOUDFLARE_FILE_LIMIT_MIB * MIB && "/" + file !== film) fail(file, "is " + mib(size) + " and Cloudflare takes at most " + CLOUDFLARE_FILE_LIMIT_MIB + " MiB per file");
   checkPrivate(file, join(dist, file));
 }
+const styles = files.filter((f) => f.endsWith(".css")).map((f) => readFileSync(join(dist, f), "utf8")).join("\n");
 for (const page of pages) {
+  const html = readFileSync(join(dist, page.file), "utf8");
+  const inlineStyles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
+  for (const box of splitHeadings(html, styles + inlineStyles)) fail(page.file, "a heading sits beside its text, not above it, in " + box);
   checkHead(page, pages);
   checkBody(page, pages, csp);
   checkShareImage(page);
@@ -158,6 +163,7 @@ const manifest = JSON.parse(readFileSync(join(dist, "site.webmanifest"), "utf8")
 for (const icon of manifest.icons) checkRef("index.html", icon.src, pages);
 if (!readFileSync(join(dist, "robots.txt"), "utf8").includes("Sitemap: " + site.url + "/sitemap-index.xml")) fail("robots.txt", "does not name the sitemap");
 if (ported.draft && pages.some((p) => p.ids.has("ported-demos"))) fail("index.html", "shows the ported demos while ported-demos.json is a draft");
+if (!ported.draft && !pages.some((p) => p.file === "benchmarks/index.html" && p.ids.has("ported-demos"))) fail("benchmarks/index.html", "does not show the ported demos");
 if (!film) fail("index.html", "the film has no src");
 else if (film.startsWith("/")) checkOwnFilm(film);
 else await checkHostedFilm(film, csp);
