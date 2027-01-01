@@ -3,12 +3,11 @@
 }
 
 .results .tool[data-own="bar"] {
-  --edge: light-dark(var(--runner-deep), #fff);
-  --core: light-dark(var(--runner), #fff);
+  --edge: light-dark(var(--runner-deep), var(--runner-tip));
+  --core: light-dark(var(--runner), var(--runner-tip));
   overflow: hidden;
-  border-radius: 0 0.25rem 0.25rem 0;
+  border-radius: 0 var(--radius-chip) var(--radius-chip) 0;
   background: linear-gradient(90deg, var(--runner-deep), var(--runner) max(50%, 100% - 4rem), var(--runner-hot) calc(100% - 0.5rem), var(--core) calc(100% - 3px), var(--edge) calc(100% - 2px));
-  box-shadow: 0 0 1rem -0.25rem color-mix(in oklab, var(--runner) 60%, transparent);
   transition: filter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
