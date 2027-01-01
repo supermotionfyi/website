@@ -14,7 +14,7 @@ type Demo = {
   fframes_compile_seconds: number;
   fframes_render_seconds: number;
 };
-type Machine = { id: string; label: string; date: string; supermotion_version: string; tested: number; demos: Demo[] };
+type Machine = { id: string; label: string; short: string; date: string; supermotion_version: string; tested: number; demos: Demo[] };
 type Ported = { draft: boolean; machines: Machine[] };
 
 const all = data as unknown as Ported;
@@ -30,7 +30,7 @@ const sooner = (demo: Demo) => gap(demo) > 0;
 
 function verify(machine: Machine) {
   const where = "ported-demos.json: " + machine.id + " ";
-  if (!machine.label || !machine.supermotion_version || !/^\d{4}-\d{2}-\d{2}$/.test(machine.date)) throw new Error(where + "needs label, supermotion_version and a date like 2026-12-31");
+  if (!machine.label || !machine.short || !machine.supermotion_version || !/^\d{4}-\d{2}-\d{2}$/.test(machine.date)) throw new Error(where + "needs label, short, supermotion_version and a date like 2026-12-31");
   if (!Number.isInteger(machine.tested) || machine.tested < machine.demos.length) throw new Error(where + "needs tested, at least as many as its demos");
   if (new Set(machine.demos.map((demo) => demo.id)).size !== machine.demos.length) throw new Error(where + "lists a demo twice");
   if (!machine.demos.some(sooner)) throw new Error(where + "has no demo to show");
@@ -72,6 +72,7 @@ export function ported() {
     return {
       id: machine.id,
       label: machine.label,
+      short: machine.short,
       measured: DATE.format(new Date(machine.date)),
       version: machine.supermotion_version,
       tested: machine.tested,

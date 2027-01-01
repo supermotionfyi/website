@@ -15,7 +15,7 @@ const { machines } = Astro.props;
 <section id="ported-demos" class="part" data-choose="machine">
   <Title look="sheet" text={"FFrames' own demos, up to " + mostSooner(machines) + " sooner."} />
   {machines.map((machine) => <p class="lead" data-for={machine.id}>Only demos where Super Motion finished sooner with FFrames' compile counted: {machine.tested} tested, {machine.shown} shown, one run each. Once compiled, FFrames often renders faster.</p>)}
-  {machines.length > 1 && <Choice name="machine" legend="Machine" options={machines} />}
+  {machines.length > 1 && <Choice name="machine" legend="Measured on" options={machines.map(({ id, short }) => ({ id, label: short }))} />}
   {machines.map((machine) => (
     <div class="stack" data-for={machine.id}>
       <h3 class="sr-only">Demos on {machine.label}</h3>

@@ -2,14 +2,14 @@
 interface Props {
   name: string;
   legend: string;
-  options: { id: string; label?: string }[];
+  options: { id: string; label: string }[];
 }
 const { name, legend, options } = Astro.props;
 const hide = options.map(({ id }) => `[data-choose="${name}"]:has(input[value="${id}"]:checked) [data-for]:not([data-for="${id}"]){display:none}`).join("");
 ---
 
-<fieldset class="line final" dir="ltr">
-  <legend class="sr-only">{legend}</legend>
-  <span aria-hidden="true">{name}="</span>{options.map(({ id, label }, i) => <label class="choice"><input type="radio" name={name} value={id} checked={i === 0} aria-label={label} /><span>{id}</span></label>)}<span aria-hidden="true">"</span>
+<fieldset class="switch">
+  <legend>{legend}</legend>
+  <div>{options.map(({ id, label }, i) => <label><input type="radio" name={name} value={id} checked={i === 0} /><span>{label}</span></label>)}</div>
 </fieldset>
 <style is:inline set:html={hide}></style>

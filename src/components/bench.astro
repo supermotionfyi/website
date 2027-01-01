@@ -14,7 +14,7 @@ const { data } = Astro.props;
 <section id="benchmarks" class="part" data-choose="settings">
   <Title look="sheet" text={sceneTitle(data)} />
   {data.tracks.map((track) => <p class="lead" data-for={track.id}>{winners(data, track.id)} {track.about}</p>)}
-  <Choice name="settings" legend="Settings" options={data.tracks} />
+  <Choice name="settings" legend="Settings" options={data.tracks.map(({ id, name }) => ({ id, label: name.replace(/^./, (first) => first.toUpperCase()) }))} />
   {data.tracks.map((track) => (
     <div class="stack" data-for={track.id}>
       <ol class="plots">{scenePlots(data, track.id).map((plot) => <Plot plot={plot} />)}</ol>

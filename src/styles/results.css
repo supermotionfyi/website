@@ -76,25 +76,53 @@
   line-height: 1.2;
 }
 
-.results .choice input {
+.results .switch {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.results .switch legend {
+  margin-bottom: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.results .switch div {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--grey-edge);
+  border-radius: 999px;
+}
+
+.results .switch input {
   position: absolute;
   opacity: 0;
 }
 
-.results .choice span {
-  padding: 0 0.2em;
-  border-radius: 0.12em;
+.results .switch span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
+  transition: background-color 0.15s;
 }
 
-.results .choice input:checked + span {
+.results .switch label:hover input:not(:checked) + span {
+  background: var(--border);
+}
+
+.results .switch input:checked + span {
   background: var(--cursor);
   color: var(--cursor-ink);
 }
 
-.results .choice input:focus-visible + span {
-  outline: 0.09em solid var(--foreground);
-  outline-offset: 0.06em;
+.results .switch input:focus-visible + span {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
 }
 
 .results .lane {

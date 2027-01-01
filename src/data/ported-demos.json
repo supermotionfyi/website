@@ -4,6 +4,7 @@
     {
       "id": "colab",
       "label": "Google Colab, NVIDIA A100, 12 logical CPUs",
+      "short": "Colab A100",
       "date": "2027-01-01",
       "supermotion_version": "0.2.4 with changes that are not released yet",
       "tested": 22,
@@ -253,6 +254,7 @@
     {
       "id": "m3-max",
       "label": "Apple M3 Max",
+      "short": "M3 Max",
       "date": "2027-01-01",
       "supermotion_version": "0.2.4 with changes that are not released yet",
       "tested": 22,
