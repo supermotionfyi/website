@@ -2,7 +2,7 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-8Oc0GAsSFcDaT85bYREv+HF3IQ1otK69zeOFZJ/HFMk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://media.supermotion.fyi; font-src 'self' data:; connect-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-8Oc0GAsSFcDaT85bYREv+HF3IQ1otK69zeOFZJ/HFMk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://media.supermotion.fyi; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
