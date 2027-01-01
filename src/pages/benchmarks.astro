@@ -20,7 +20,7 @@ import { SHEET_PALETTE } from "#src/site.ts";
 
 const data = published();
 const opening = data && summary(data);
-const machines = ported();
+const demos = ported();
 const sheet = { "data-look": "sheet" };
 ---
 
@@ -35,7 +35,7 @@ const sheet = { "data-look": "sheet" };
         <p class="lead">{data ? "The same " + data.scenes.length + " scenes, built in " + data.tools.length + " tools and timed on the same machine by the Super Motion project." : "Timed by the Super Motion project."}</p>
         {opening && <div class="trio">{opening.charts.map((chart) => <Chart chart={chart} as="h2" />)}</div>}
       </header>
-      {machines && <Ported machines={machines} />}
+      {demos && <Ported demos={demos} />}
       {data && <Bench data={data} />}
       <Needs data={data} look="sheet" />
       <Cpu look="sheet" />

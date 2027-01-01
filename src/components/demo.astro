@@ -2,6 +2,7 @@
 import { siGithub } from "@hmziqrs/brand-core/brand-icons";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import Bar from "#src/components/bar.astro";
+import Switch from "#src/components/switch.astro";
 import { PICTURE } from "#src/lib/pictures.ts";
 import type { DemoCard } from "#src/lib/ported.ts";
 
@@ -9,24 +10,43 @@ interface Props {
   demo: DemoCard;
   feature?: boolean;
   linked?: boolean;
+  machines?: number;
 }
-const { demo, feature = false, linked = true } = Astro.props;
-const { own, other } = demo;
-const sizes = feature ? "(width >= 64rem) 56vw, 100vw" : "(width >= 64rem) 22vw, 50vw";
+const { demo, feature = false, linked = true, machines = 1 } = Astro.props;
+const { results } = demo;
+const sizes = feature ? "(width >= 64rem) 56vw, 100vw" : "(width >= 64rem) 30vw, 50vw";
 ---
 
 <article class:list={["race", feature ? "feature" : "tile"]} id={linked ? demo.id : undefined}>
-  <div class="frame"><img src={demo.picture.src} srcset={demo.picture.srcset} sizes={sizes} width={PICTURE.width} height={PICTURE.height} alt={demo.picture.alt} loading="lazy" decoding="async" /></div>
+  <div class="frame">
+    {linked && results.map(({ machine }) => <span id={machine + "-" + demo.id} data-pick={machine}></span>)}
+    <img src={demo.picture.src} srcset={demo.picture.srcset} sizes={sizes} width={PICTURE.width} height={PICTURE.height} alt={demo.picture.alt} loading="lazy" decoding="async" />
+  </div>
   <h4>{linked ? <a href={"#" + demo.id}>{demo.name}</a> : demo.name}</h4>
-  {feature && <p class="sooner"><strong>{demo.lead}</strong> sooner</p>}
-  <ul>
-    <li class="lane" data-own="true"><span class="who">Super Motion</span><span class="figure"><strong>{own.value}</strong> s</span><Bar parts={[{ kind: "tool", width: own.width }]} own /></li>
-    <li class="lane">
-      <span class="who">FFrames</span><span class="figure"><strong>{other.value}</strong> s</span>
-      <Bar parts={[{ kind: "compile", width: other.compile.width }, { kind: "render", width: other.render.width }]} />
-      <span class="note"><span><i class="compile" aria-hidden="true"></i>{other.compile.value} s compile</span> <span><i class="render" aria-hidden="true"></i>{other.render.value} s render</span></span>
-    </li>
-  </ul>
-  <p class="about">{demo.about}</p>
-  <p class="code">{demo.code.map(({ name, href, own }) => <a href={href} data-own={own}><BrandIcon icon={siGithub} /><span class="sr-only">{demo.name} source code: </span>{name}</a>)}</p>
+  {(feature || machines > 1) && (
+    <div class="pick">
+      {feature && <div class="swap">{results.map(({ machine, lead }) => <p class="sooner" data-for={machine}><strong>{lead}</strong> sooner</p>)}</div>}
+      {results.length > 1 && <Switch small name={"machine-" + demo.id} legend={demo.name + ", measured on"} options={results.map(({ machine, on }) => ({ id: machine, label: on }))} />}
+      {results.length < machines && <p class="about">Shown on {results.map(({ on }) => on).join(" and ")} only</p>}
+    </div>
+  )}
+  <div class="swap">
+    {results.map(({ machine, own, other }) => (
+      <div data-for={machine}>
+        <ul>
+          <li class="lane" data-own="true"><span class="who">Super Motion</span><span class="figure"><strong>{own.value}</strong> s</span><Bar parts={[{ kind: "tool", width: own.width }]} own /></li>
+          <li class="lane">
+            <span class="who">FFrames</span><span class="figure"><strong>{other.value}</strong> s</span>
+            <Bar parts={[{ kind: "compile", width: other.compile.width }, { kind: "render", width: other.render.width }]} />
+            <span class="note"><span><i class="compile" aria-hidden="true"></i>{other.compile.value} s compile</span> <span><i class="render" aria-hidden="true"></i>{other.render.value} s render</span></span>
+          </li>
+        </ul>
+        {results.filter((result) => result.machine !== machine).map((result) => <p class="elsewhere">{result.on}: <span class="sr-only">Super Motion </span>{result.own.value} vs <span class="sr-only">FFrames </span>{result.other.value} s</p>)}
+      </div>
+    ))}
+  </div>
+  <div class="foot">
+    <p class="about">{demo.about}</p>
+    <p class="code">{demo.code.map(({ name, href, own }) => <a href={href} data-own={own}><BrandIcon icon={siGithub} /><span class="sr-only">{demo.name} source code: </span>{name}</a>)}</p>
+  </div>
 </article>

@@ -514,6 +514,7 @@ export function sparkbars(root: ParentNode = document) {
   };
 
   const greet = (bar: Bar, now: Seconds) => {
+    if (!live.includes(bar)) return;
     combo = now - lastEntry < COMBO_WINDOW ? Math.min(combo + 1, 4) : 0;
     lastEntry = now;
     bar.lightX = bar.aimX;
@@ -597,7 +598,7 @@ export function sparkbars(root: ParentNode = document) {
     bars.set(run, bar);
     bars.set(tool, bar);
     listen(bar);
-    sight.observe(run);
+    sight.observe(tool);
     resize.observe(run);
     resize.observe(tool);
   });

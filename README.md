@@ -140,14 +140,16 @@ The FFrames demos on `/benchmarks/` read `src/data/ported-demos.json`. While `dr
 
 Each entry in `machines` has these fields:
 
-- `id`: the short name in the machine picker
+- `id`: the machine's name in links, like `#colab-beta`
 - `label`: the machine's full name
+- `short`: its name in the switch above the gallery, like `Colab A100`
+- `tag`: its name in the switch on each card, like `A100`
 - `date`: the day of the run, like `2026-12-31`
 - `supermotion_version`: the version as text
 - `tested`: how many demos were tried on that machine, with the ones not listed and the failed ones included
 - `demos`: one entry per demo shown, with `id`, `name`, `kind` (`2D` or `3D`), `frames`, `width`, `height`, `fps`, `supermotion_seconds`, `fframes_compile_seconds` and `fframes_render_seconds`
 
-List only the demos where `supermotion_seconds` is below compile and render added together. The rest are counted in `tested`. The page shows the four biggest gaps in seconds as large pictures. It leaves out any other demo in the list, and says how many were tested and how many are shown. The build stops if a published machine has a missing value or nothing to show.
+List only the demos where `supermotion_seconds` is below compile and render added together. The rest are counted in `tested`. The page has one card per demo with the results of every machine that lists it. A card with only one machine says so. Of the demos shown on every machine, the four with the biggest gaps in seconds, all machines added up, get large pictures. The page leaves out any demo in the list that did not finish sooner, and says how many were tested and how many are shown. The build stops if a published machine has a missing value or nothing to show.
 
 ### Demo pictures
 

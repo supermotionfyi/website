@@ -4,13 +4,15 @@ import Chart from "#src/components/chart.astro";
 import Demo from "#src/components/demo.astro";
 import Title from "#src/components/title.astro";
 import { summary, type Benchmarks } from "#src/lib/bench.ts";
-import { mostSooner, type PortedMachine } from "#src/lib/ported.ts";
+import { mostSooner, type PortedDemos } from "#src/lib/ported.ts";
 
 interface Props {
   data: Benchmarks;
-  machine: PortedMachine | undefined;
+  demos: PortedDemos | undefined;
 }
-const { data, machine } = Astro.props;
+const { data, demos } = Astro.props;
+const machine = demos?.machines[0];
+const key = demos?.key.slice(0, 2).map((demo) => ({ ...demo, results: demo.results.filter((result) => result.machine === machine?.id) })) ?? [];
 const { title, charts } = summary(data);
 ---
 
@@ -23,7 +25,7 @@ const { title, charts } = summary(data);
     <div id="ported-demos" class="stack">
       <h3>FFrames' own demos, up to {mostSooner([machine])} sooner</h3>
       <p>Only demos where Super Motion finished sooner with FFrames' compile counted: {machine.tested} tested on {machine.label}, {machine.shown} shown, one run each. Once compiled, FFrames often renders faster.</p>
-      <div class="features">{machine.key.slice(0, 2).map((demo) => <Demo demo={demo} feature linked={false} />)}</div>
+      <div class="features">{key.map((demo) => <Demo demo={demo} feature linked={false} />)}</div>
     </div>
   )}
   <Button href="/benchmarks/" size="lg" class="self-start">See every benchmark</Button>

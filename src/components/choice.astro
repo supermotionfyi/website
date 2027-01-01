@@ -1,4 +1,6 @@
 ---
+import Switch from "#src/components/switch.astro";
+
 interface Props {
   name: string;
   legend: string;
@@ -8,8 +10,5 @@ const { name, legend, options } = Astro.props;
 const hide = options.map(({ id }) => `[data-choose="${name}"]:has(input[value="${id}"]:checked) [data-for]:not([data-for="${id}"]){display:none}`).join("");
 ---
 
-<fieldset class="switch">
-  <legend>{legend}</legend>
-  <div>{options.map(({ id, label }, i) => <label><input type="radio" name={name} value={id} checked={i === 0} /><span>{label}</span></label>)}</div>
-</fieldset>
+<Switch name={name} legend={legend} options={options} />
 <style is:inline set:html={hide}></style>

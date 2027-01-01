@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+  legend: string;
+  options: { id: string; label: string }[];
+  small?: boolean;
+  all?: boolean;
+}
+const { name, legend, options, small = false, all = false } = Astro.props;
+---
+
+<fieldset class:list={["switch", { small }]} data-all={all ? "true" : undefined}>
+  <legend class:list={{ "sr-only": small }}>{legend}</legend>
+  <div>{options.map(({ id, label }, i) => <label><input type="radio" name={name} value={id} checked={i === 0} /><span>{label}</span></label>)}</div>
+</fieldset>

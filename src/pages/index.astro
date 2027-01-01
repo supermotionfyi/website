@@ -119,7 +119,7 @@ const shot = "flex min-h-[190svh] md:min-h-[135svh] flex-col pt-24";
     <div class="solid bench results bg-background text-foreground" data-ledge data-small {...wear}>
       <Container size="wide">
         <Needs data={bench} />
-        {bench && <Brief data={bench} machine={demos?.[0]} />}
+        {bench && <Brief data={bench} demos={demos} />}
         <Cpu />
         <Studio />
       </Container>

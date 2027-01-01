@@ -14,7 +14,7 @@ type Demo = {
   fframes_compile_seconds: number;
   fframes_render_seconds: number;
 };
-type Machine = { id: string; label: string; short: string; date: string; supermotion_version: string; tested: number; demos: Demo[] };
+type Machine = { id: string; label: string; short: string; tag: string; date: string; supermotion_version: string; tested: number; demos: Demo[] };
 type Ported = { draft: boolean; machines: Machine[] };
 
 const all = data as unknown as Ported;
@@ -30,7 +30,7 @@ const sooner = (demo: Demo) => gap(demo) > 0;
 
 function verify(machine: Machine) {
   const where = "ported-demos.json: " + machine.id + " ";
-  if (!machine.label || !machine.short || !machine.supermotion_version || !/^\d{4}-\d{2}-\d{2}$/.test(machine.date)) throw new Error(where + "needs label, short, supermotion_version and a date like 2026-12-31");
+  if (!machine.label || !machine.short || !machine.tag || !machine.supermotion_version || !/^\d{4}-\d{2}-\d{2}$/.test(machine.date)) throw new Error(where + "needs label, short, tag, supermotion_version and a date like 2026-12-31");
   if (!Number.isInteger(machine.tested) || machine.tested < machine.demos.length) throw new Error(where + "needs tested, at least as many as its demos");
   if (new Set(machine.demos.map((demo) => demo.id)).size !== machine.demos.length) throw new Error(where + "lists a demo twice");
   if (!machine.demos.some(sooner)) throw new Error(where + "has no demo to show");
@@ -42,48 +42,86 @@ const FFRAMES = "https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e868
 const PORTS = "https://github.com/supermotionfyi/benchmarks/tree/master/demos/";
 
 const ratio = (demo: Demo) => fframesSeconds(demo) / demo.supermotion_seconds;
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
-function card(machine: string, demo: Demo) {
+function result(machine: Machine, demo: Demo) {
   const compile = cents(demo.fframes_compile_seconds), render = cents(demo.fframes_render_seconds), own = cents(demo.supermotion_seconds);
-  const most = Math.max(own, compile + render), saved = compile + render - own;
+  const most = Math.max(own, compile + render);
   return {
-    id: machine + "-" + demo.id,
-    name: demo.name,
-    picture: picture(demo.id),
-    lead: ratio(demo) >= 2 ? times(ratio(demo)) : Math.floor(saved / 100) + " s",
-    about: demo.width + "×" + demo.height + (demo.kind === "3D" ? " 3D, " : ", ") + demo.fps + " fps, " + demo.frames.toLocaleString("en-GB") + " frames",
-    code: [
-      { name: "Super Motion", href: PORTS + demo.id + "/supermotion", own: true },
-      { name: "FFrames", href: FFRAMES + demo.id, own: false },
-    ],
+    machine: machine.id,
+    on: machine.tag,
+    lead: times(ratio(demo)),
     own: { value: text(own), width: share(own, most) },
     other: { value: text(compile + render), compile: { value: text(compile), width: share(compile, most) }, render: { value: text(render), width: share(render, most) } },
   };
 }
 
+type Run = { machine: Machine; demo: Demo };
+
+function card(runs: [Run, ...Run[]]) {
+  const [{ demo }] = runs;
+  return {
+    id: demo.id,
+    name: demo.name,
+    picture: picture(demo.id),
+    about: demo.width + "×" + demo.height + (demo.kind === "3D" ? " 3D, " : ", ") + demo.fps + " fps, " + demo.frames.toLocaleString("en-GB") + " frames",
+    code: [
+      { name: "Super Motion", href: PORTS + demo.id + "/supermotion", own: true },
+      { name: "FFrames", href: FFRAMES + demo.id, own: false },
+    ],
+    results: runs.map((run) => result(run.machine, run.demo)),
+  };
+}
+
+function runsByDemo(machines: Machine[]) {
+  const found = new Map<string, [Run, ...Run[]]>();
+  for (const machine of machines)
+    for (const demo of machine.demos.filter(sooner)) {
+      const runs = found.get(demo.id);
+      if (runs) runs.push({ machine, demo });
+      else found.set(demo.id, [{ machine, demo }]);
+    }
+  return [...found.values()].toSorted(([a], [b]) => a.demo.name.localeCompare(b.demo.name, "en"));
+}
+
+const totalGap = (runs: Run[]) => sum(runs.map(({ demo }) => gap(demo)));
+const lowestRatio = (runs: Run[]) => Math.min(...runs.map(({ demo }) => ratio(demo)));
+
 export const mostSooner = (machines: PortedMachine[]) => times(Math.min(...machines.map((machine) => machine.best)));
+
+export function counts(machines: PortedMachine[]) {
+  const [first] = machines, count = ({ tested, shown }: PortedMachine) => tested + " tested, " + shown + " shown";
+  if (first && machines.every((machine) => count(machine) === count(first))) return count(first) + (machines.length > 1 ? " on each machine" : "");
+  return machines.map((machine) => count(machine) + " on " + machine.short).join("; ");
+}
 
 export function ported() {
   if (all.draft && import.meta.env.PROD) return undefined;
   const machines = all.draft ? all.machines.filter((machine) => machine.demos.length > 0) : all.machines;
   machines.forEach(verify);
-  return machines.map((machine) => {
-    const shown = machine.demos.filter(sooner), key = shown.toSorted((a, b) => gap(b) - gap(a)).slice(0, KEY_DEMOS).toSorted((a, b) => ratio(b) - ratio(a));
-    return {
-      id: machine.id,
-      label: machine.label,
-      short: machine.short,
-      measured: DATE.format(new Date(machine.date)),
-      version: machine.supermotion_version,
-      tested: machine.tested,
-      shown: shown.length,
-      rendersSooner: shown.filter((demo) => demo.fframes_render_seconds < demo.supermotion_seconds).length,
-      best: Math.max(...shown.map(ratio)),
-      key: key.map((demo) => card(machine.id, demo)),
-      rest: shown.filter((demo) => !key.includes(demo)).map((demo) => card(machine.id, demo)),
-    };
-  });
+  const demos = runsByDemo(machines);
+  const key = demos.filter((runs) => runs.length === machines.length).toSorted((a, b) => totalGap(b) - totalGap(a)).slice(0, KEY_DEMOS).toSorted((a, b) => lowestRatio(b) - lowestRatio(a));
+  return {
+    machines: machines.map((machine) => {
+      const shown = machine.demos.filter(sooner);
+      return {
+        id: machine.id,
+        label: machine.label,
+        short: machine.short,
+        tag: machine.tag,
+        measured: DATE.format(new Date(machine.date)),
+        version: machine.supermotion_version,
+        tested: machine.tested,
+        shown: shown.length,
+        rendersSooner: shown.filter((demo) => demo.fframes_render_seconds < demo.supermotion_seconds).length,
+        best: Math.max(...shown.map(ratio)),
+      };
+    }),
+    key: key.map(card),
+    rest: demos.filter((runs) => !key.includes(runs)).map(card),
+  };
 }
 
-export type PortedMachine = NonNullable<ReturnType<typeof ported>>[number];
-export type DemoCard = PortedMachine["key"][number];
+export type PortedDemos = NonNullable<ReturnType<typeof ported>>;
+export type PortedMachine = PortedDemos["machines"][number];
+export type DemoCard = ReturnType<typeof card>;

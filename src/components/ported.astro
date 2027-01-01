@@ -1,36 +1,38 @@
 ---
-import Choice from "#src/components/choice.astro";
 import Demo from "#src/components/demo.astro";
 import Measured from "#src/components/measured.astro";
+import Switch from "#src/components/switch.astro";
 import Title from "#src/components/title.astro";
 import { FIRST_BUILD } from "#src/lib/facts.ts";
-import { mostSooner, type PortedMachine } from "#src/lib/ported.ts";
+import { counts, mostSooner, type PortedDemos } from "#src/lib/ported.ts";
 
 interface Props {
-  machines: PortedMachine[];
+  demos: PortedDemos;
 }
-const { machines } = Astro.props;
+const { machines, key, rest } = Astro.props.demos;
+const hide = machines.map(({ id }) => `.race:has(input[value="${id}"]:checked) [data-for]:not([data-for="${id}"])`);
+const swap = hide.join() + "{visibility:hidden}" + hide.map((other) => other + " .run>i").join() + "{display:none}";
+const list = new Intl.ListFormat("en-GB");
 ---
 
-<section id="ported-demos" class="part" data-choose="machine">
+<section id="ported-demos" class="part">
   <Title look="sheet" text={"FFrames' own demos, up to " + mostSooner(machines) + " sooner."} />
-  {machines.map((machine) => <p class="lead" data-for={machine.id}>Only demos where Super Motion finished sooner with FFrames' compile counted: {machine.tested} tested, {machine.shown} shown, one run each. Once compiled, FFrames often renders faster.</p>)}
-  {machines.length > 1 && <Choice name="machine" legend="Measured on" options={machines.map(({ id, short }) => ({ id, label: short }))} />}
-  {machines.map((machine) => (
-    <div class="stack" data-for={machine.id}>
-      <h3 class="sr-only">Demos on {machine.label}</h3>
-      <div class="features">{machine.key.map((demo) => <Demo demo={demo} feature />)}</div>
-      {machine.rest.length > 0 && <div class="tiles">{machine.rest.map((demo) => <Demo demo={demo} />)}</div>}
-      <Measured title="How we measured the demos">
-        <dl>
-          <div><dt>Recompile after an edit</dt><dd>FFrames compiles again after each edit. Its libraries were already built here. {FIRST_BUILD}</dd></div>
-          <div><dt>Once compiled</dt><dd>Rendering the same build again takes only the render part. There FFrames was faster in {machine.rendersSooner} of the {machine.shown} demos shown on this machine.</dd></div>
-          <div><dt>Encoder</dt><dd>Both encode with x264 at CRF 18, preset <code>veryfast</code>, in yuv420p.</dd></div>
-          <div><dt>The ports</dt><dd>They are not line-for-line copies. Several read audio spectra or layouts worked out beforehand, where FFrames computes them during the render, which favours Super Motion.</dd></div>
-          <div><dt>Small differences</dt><dd>TikTok has square corners where the original has ellipses, and FFrames intro lacks some shadows.</dd></div>
-          <div><dt>Version and machine</dt><dd>Super Motion {machine.version}. {machine.label}, {machine.measured}.</dd></div>
-        </dl>
-      </Measured>
-    </div>
-  ))}
+  <p class="lead">Only demos where Super Motion finished sooner with FFrames' compile counted: {counts(machines)}, one run each. Once compiled, FFrames often renders faster.</p>
+  {machines.length > 1 && <Switch all name="machine" legend="Show every demo on" options={machines.map(({ id, short }) => ({ id, label: short }))} />}
+  <div class="stack">
+    <h3 class="sr-only">The demos</h3>
+    <div class="features">{key.map((demo) => <Demo demo={demo} machines={machines.length} feature />)}</div>
+    {rest.length > 0 && <div class="tiles">{rest.map((demo) => <Demo demo={demo} machines={machines.length} />)}</div>}
+    <Measured title="How we measured the demos">
+      <dl>
+        <div><dt>Recompile after an edit</dt><dd>FFrames compiles again after each edit. Its libraries were already built here. {FIRST_BUILD}</dd></div>
+        <div><dt>Once compiled</dt><dd>Rendering the same build again takes only the render part. There FFrames was faster in {list.format(machines.map(({ rendersSooner, shown, short }) => rendersSooner + " of the " + shown + " demos shown on " + short))}.</dd></div>
+        <div><dt>Encoder</dt><dd>Both encode with x264 at CRF 18, preset <code>veryfast</code>, in yuv420p.</dd></div>
+        <div><dt>The ports</dt><dd>They are not line-for-line copies. Several read audio spectra or layouts worked out beforehand, where FFrames computes them during the render, which favours Super Motion.</dd></div>
+        <div><dt>Small differences</dt><dd>TikTok has square corners where the original has ellipses, and FFrames intro lacks some shadows.</dd></div>
+        {machines.map(({ short, label, version, measured }) => <div><dt>{short}</dt><dd>Super Motion {version}. {label}, {measured}.</dd></div>)}
+      </dl>
+    </Measured>
+  </div>
 </section>
+<style is:inline set:html={swap}></style>
