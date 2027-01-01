@@ -157,6 +157,10 @@
   cursor: pointer;
 }
 
+.results .switch.small input:focus-visible + span {
+  outline-offset: 1px;
+}
+
 .results .switch.small span {
   min-height: 1.75rem;
   padding: 0 0.75rem;
