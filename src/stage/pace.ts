@@ -27,8 +27,13 @@ function reveal() {
   target.scrollIntoView();
 }
 const light = matchMedia("(prefers-color-scheme: light)");
+const bars = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((meta) => ({ meta, day: meta.dataset.light ?? meta.content, night: meta.dataset.dark ?? meta.content }));
 function tint() {
-  for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"][data-light]')) meta.content = (light.matches ? meta.dataset.light : meta.dataset.dark) ?? meta.content;
+  for (const { meta, day, night } of bars) {
+    const color = light.matches ? day : night;
+    meta.content = color;
+    Object.assign(meta.dataset, { dark: color, light: color });
+  }
 }
 if (document.querySelector('[data-slot="nav-bar"][data-look="sheet"]')) {
   light.addEventListener("change", tint);
