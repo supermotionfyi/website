@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 import installers from "../src/data/installers.json" with { type: "json" };
 import ported from "../src/data/ported-demos.json" with { type: "json" };
+import { leaves } from "../src/lib/leaves.ts";
 import site from "../src/site.ts";
 import { splitHeadings } from "./split-heading.ts";
 
@@ -52,7 +53,7 @@ function read(file: string): Page {
     canonical: tags(html, "link").find((l) => l.get("rel") === "canonical")?.get("href"),
     film: tags(html, "video")[0]?.get("src"),
     refs: all.flatMap((a) => [a.get("href"), a.get("src"), a.get("poster"), ...(a.get("srcset")?.split(",").map((s) => s.trim().split(" ")[0]) ?? [])]).filter((v) => v !== undefined),
-    away: tags(markup, "a").filter((a) => /^https?:/.test(a.get("href") ?? "") && !a.get("href")?.startsWith(site.url)),
+    away: tags(markup, "a").filter((a) => /^(?:https?:|\/)/.test(a.get("href") ?? "") && !a.has("download") && leaves(a.get("href") ?? "", site.url)),
     ids: new Set(all.map((a) => a.get("id") ?? "").filter(Boolean)),
     inline: scripts.filter((s) => !s.on.has("src") && s.on.get("type") !== "application/ld+json").map((s) => s.body),
     data: scripts.filter((s) => s.on.get("type") === "application/ld+json").map((s) => s.body),
@@ -108,7 +109,7 @@ function checkBody({ file, away, headings, noAlt, words, inline, refs }: Page, p
     if (!csp.includes(hash)) fail("public/_headers", "script-src would block an inline script in " + file + ". Add " + hash);
   }
   for (const ref of refs) checkRef(file, ref, pages);
-  for (const link of away) if (link.get("target") !== "_blank" || !link.get("rel")?.includes("noopener")) fail(file, "an external link opens in the same tab: " + link.get("href"));
+  for (const link of away) if (link.get("target") !== "_blank" || !link.get("rel")?.includes("noopener")) fail(file, "a link to another site or a file opens in the same tab: " + link.get("href"));
 }
 
 function checkOwnFilm(src: string) {

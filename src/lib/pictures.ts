@@ -2,7 +2,7 @@ const files = import.meta.glob<string>("#root/src/assets/demos/*.avif", { eager:
 
 const ALT: Record<string, string> = {
   "anamorphic-video": "A white circle inside a red one, on a dark grid.",
-  "audio-announce": "Large caption text over purple and orange sound waves.",
+  "audio-announce": "An illustration of the demo: caption lines over purple and orange sound waves.",
   beta: "A code window beside an orange cartoon crab.",
   captions: "The line One track, four ways to read, with one word circled.",
   "conference-splash-screen": "The title FUN OCaml on deep blue.",
@@ -13,15 +13,15 @@ const ALT: Record<string, string> = {
   "made-of-motion": "Pixel art icons turning in a ring: a record, a film strip, a heart and more.",
   marketing: "A row of coloured bars shaped like a sound wave.",
   "neon-triangle": "A glowing pink triangle beside the title Neon triangle.",
-  "pixel-memory": "A stack of photo prints, with a small dog looking up from the top one.",
-  podcast: "Two line-drawn ducks on yellow and white.",
+  "pixel-memory": "An illustration of the demo: three photo prints with pixel art pictures.",
+  podcast: "An illustration of the demo: two microphones on yellow and white.",
   ripple: "Two koi fish crossing a dark green pond.",
   "shader-mode": "A black liquid metal shape beside the words Open source.",
   shaders: "A shiny rainbow ring over blue smoke, beside the title GPU shaders.",
   "signal-lab": "A product slide that reads Signal, with a dark release card.",
   "svg-in-3d": "A 3D computer screen showing a blue cube.",
   "teej-podcast": "An illustration of the demo: a microphone, a sound wave and a chapter list.",
-  tiktok: "A goose in a top hat and a bow tie, lit in violet.",
+  tiktok: "An illustration of the demo: a phone with a sound wave and captions.",
 };
 
 export const PICTURE = { width: 1280, height: 800, small: 640 };
