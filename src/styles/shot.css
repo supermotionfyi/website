@@ -149,7 +149,7 @@ html:has([data-look-input]:hover) #cursor {
   transition: opacity 0.2s;
 }
 
-html[data-scene="ledge"]:not([data-cursor="yours"]) #cursor {
+html:is([data-scene="ledge"], [data-flat]):not([data-cursor="yours"]) #cursor {
   opacity: 0;
 }
 

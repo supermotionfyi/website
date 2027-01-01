@@ -204,7 +204,7 @@ export function scenePlots(from: Benchmarks, track: string) {
         return { seconds: result ? time(result) : Infinity, word: result && result.status !== "ok" ? WORDS[result.status] : "" };
       })),
     ),
-    plot("all", "All " + from.scenes.length + " together", "The same scenes, added up.", tools.map(({ tool }) => ({ seconds: totals.find((t) => t.tool === tool)?.seconds ?? Infinity, word: "No total" }))),
+    plot("all", "All " + from.scenes.length + " together", from.tools.some(({ id }) => from.results.some((r) => r.tool === id && r.status === "ok" && r.compile)) ? "Added up, with one FFrames compile for all of them." : "The same scenes, added up.", tools.map(({ tool }) => ({ seconds: totals.find((t) => t.tool === tool)?.seconds ?? Infinity, word: "No total" }))),
   ];
 }
 
