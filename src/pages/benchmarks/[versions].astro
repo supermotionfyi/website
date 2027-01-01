@@ -1,0 +1,90 @@
+---
+import "#src/styles/app.css";
+import "#src/styles/results.css";
+import "#src/styles/sparkbar.css";
+import "#src/styles/versions.css";
+import Container from "#brand/blocks/site/container.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteFooter from "#brand/components/site-footer.astro";
+import Choice from "#src/components/choice.astro";
+import Fonts from "#src/components/fonts.astro";
+import Measured from "#src/components/measured.astro";
+import Step from "#src/components/step.astro";
+import Title from "#src/components/title.astro";
+import { BENCHMARKS, VERSIONS } from "#src/lib/facts.ts";
+import { versionsPage } from "#src/lib/structured.ts";
+import { versions } from "#src/lib/versions.ts";
+import { SHEET_PALETTE } from "#src/site.ts";
+
+export const getStaticPaths = () => (versions() ? [{ params: { versions: "versions" } }] : []);
+
+const data = versions();
+if (!data) throw new Error("There are no two versions to compare");
+const { title, comparisons, releases } = data;
+const sheet = { "data-look": "sheet" };
+const twice = new Set(comparisons.map(({ machine }) => machine.id)).size < comparisons.length;
+---
+
+<SiteLayout head={{ title: VERSIONS.title, description: VERSIONS.description, structuredData: versionsPage(), palette: SHEET_PALETTE, image: BENCHMARKS.image }} rhythm="flush" nav={{ ...sheet, toggle: false }}>
+  <Fonts slot="head" />
+  <SiteFooter slot="footer" {...sheet} class="bg-background text-foreground" />
+  <div id="stage" {...sheet} aria-hidden="true"></div>
+  <div class="results versions" {...sheet}>
+    <Container size="wide">
+      <div data-choose="comparison">
+        <header class="opening">
+          <Title as="h1" look="sheet" small text={title} />
+          {comparisons.map((one) => (
+            <p class="lead" data-for={one.id}>
+              Super Motion {one.from} and {one.to}, on the same {one.machine.label} with the same settings. {one.tally}.{one.fixed && " " + one.fixed + " failed in " + one.from + " and renders now."}{one.broken && " " + one.broken + " fails now."}
+            </p>
+          ))}
+          {comparisons.length > 1 && <Choice name="comparison" legend="Measured on" options={comparisons.map(({ id, machine, test }) => ({ id, label: machine.short + (twice ? ", " + test : "") }))} />}
+          {comparisons.map((one) => <div data-for={one.id}><Step step={one.best} as="h2" /></div>)}
+        </header>
+        {comparisons.map((one) => (
+          <section class="part" data-for={one.id}>
+            <Title look="sheet" text={"The other " + one.others + " demos."} />
+            <p class="lead">Biggest improvement first. Each demo has its own scale, and a shorter bar is better.</p>
+            {one.groups.map((group) => (
+              <div class="group">
+                <h3>{group.title}</h3>
+                <div class:list={["steps", { small: group.small }]}>{group.steps.map((step) => <Step step={step} />)}</div>
+              </div>
+            ))}
+            <Measured title="How we compared them">
+              <dl>
+                <div><dt>Time</dt><dd>{one.method} With a single run, a difference of a few percent can be chance.</dd></div>
+                <div><dt>Settings</dt><dd>{one.settings}</dd></div>
+                {one.notes.map((note) => <div><dt>{note.title}</dt><dd>{note.text}</dd></div>)}
+                <div><dt>Machine and date</dt><dd>{one.machine.label}, {one.dates}.</dd></div>
+              </dl>
+            </Measured>
+          </section>
+        ))}
+      </div>
+      <section class="part">
+        <Title look="sheet" text="Every result we kept." />
+        <p class="lead">Times in seconds, with the range, the compile time and the peak memory where we measured them. Only runs of the same test on the same machine are compared above.</p>
+        {releases.map((release) => (
+          <div class="release" id={release.id}>
+            <h3>{release.name}</h3>
+            {release.runs.map((run) => (
+              <Measured title={run.title}>
+                <p class="about">{run.about}</p>
+                {run.notes.map((note) => <p class="about">{note.text}</p>)}
+                <table>
+                  <thead><tr><th scope="col">Demo</th>{run.tools.map((tool) => <th scope="col">{tool.name}{tool.version && <small>{tool.version}</small>}</th>)}</tr></thead>
+                  <tbody>{run.rows.map((row) => <tr><th scope="row">{row.name}</th>{row.cells.map((cell) => <td data-own={cell.own}>{cell.value}{cell.small.map((line) => <small>{line}</small>)}</td>)}</tr>)}</tbody>
+                </table>
+              </Measured>
+            ))}
+          </div>
+        ))}
+      </section>
+    </Container>
+  </div>
+  <script>
+    import "#src/stage/pace.ts";
+  </script>
+</SiteLayout>

@@ -20,6 +20,7 @@
     "installers": "bun scripts/installers.ts",
     "build": "astro build",
     "preview": "astro preview",
+    "drafts": "astro build --mode drafts --outDir dist-drafts && astro preview --outDir dist-drafts",
     "typecheck": "astro sync && bun check --no-script --runExternalCode",
     "verify": "bun run build && bun run typecheck && bun run brand && bun scripts/verify.ts && cf deploy dist --dry-run",
     "deploy": "bun run verify && cf deploy dist",

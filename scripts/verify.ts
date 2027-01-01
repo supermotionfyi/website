@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { basename, join, relative, resolve } from "node:path";
 import installers from "../src/data/installers.json" with { type: "json" };
 import ported from "../src/data/ported-demos.json" with { type: "json" };
 import site from "../src/site.ts";
@@ -25,6 +25,7 @@ type Page = {
 
 const MIB = 1024 * 1024;
 const CLOUDFLARE_FILE_LIMIT_MIB = 25;
+const VERSIONS = "src/data/versions";
 const SHARE_IMAGE = { width: 1200, height: 630 };
 const HEAD_TAGS = ["og:title", "og:description", "og:url", "og:image:alt", "twitter:card", "twitter:image", "theme-color"];
 const TEXT_FILE = /\.(?:html|css|js|json|xml|txt|svg|webmanifest|ts|tsx|astro|md|toml|sh|ps1)$|_headers$|\.gitignore$/;
@@ -139,6 +140,13 @@ function checkInstaller(name: string, sha256: string) {
   if (found !== sha256) fail(name, "is not the copy from " + installers.tag + ". Run bun run installers, and never edit it by hand");
 }
 
+function checkVersion(name: string) {
+  const { version, draft } = JSON.parse(readFileSync(join(root, VERSIONS, name + ".json"), "utf8")) as { version: string; draft?: boolean };
+  const page = pages.find(({ file }) => file === "benchmarks/versions/index.html"), id = "release-" + version.replaceAll(/[^a-z0-9]+/gi, "-");
+  if (page && draft && page.ids.has(id)) fail(page.file, "shows " + name + ".json, which is a draft");
+  if (page && !draft && !page.ids.has(id)) fail(page.file, "does not show " + name + ".json");
+}
+
 function checkPrivate(name: string, path: string) {
   if (!TEXT_FILE.test(name)) return;
   const text = readFileSync(path, "utf8");
@@ -178,6 +186,7 @@ for (const icon of manifest.icons) checkRef("index.html", icon.src, pages);
 if (!readFileSync(join(dist, "robots.txt"), "utf8").includes("Sitemap: " + site.url + "/sitemap-index.xml")) fail("robots.txt", "does not name the sitemap");
 if (ported.draft && pages.some((p) => p.ids.has("ported-demos"))) fail("index.html", "shows the ported demos while ported-demos.json is a draft");
 if (!ported.draft && !pages.some((p) => p.file === "benchmarks/index.html" && p.ids.has("ported-demos"))) fail("benchmarks/index.html", "does not show the ported demos");
+for (const name of readdirSync(join(root, VERSIONS)).filter((file) => file.endsWith(".json"))) checkVersion(basename(name, ".json"));
 for (const [name, sha256] of Object.entries(installers.sha256)) checkInstaller(name, sha256);
 if (!film) fail("index.html", "the film has no src");
 else if (film.startsWith("/")) checkOwnFilm(film);

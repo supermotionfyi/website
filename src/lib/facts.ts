@@ -21,6 +21,11 @@ export const CPU_ONLY = {
   gpu: "208",
   what: "Measured on an M3 Max on 12 December 2026 with one 1920×1080 3D scene, with shadows and 4x MSAA.",
 };
+export const VERSIONS = {
+  path: "/benchmarks/versions/",
+  title: "Super Motion speed, version by version",
+  description: "How long the same demos take in each version of Super Motion, on the same machine with the same settings, and every earlier benchmark result.",
+};
 export const BENCHMARKS = {
   path: "/benchmarks/",
   title: "Benchmarks: Super Motion render times",
