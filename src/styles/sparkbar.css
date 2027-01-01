@@ -1,0 +1,68 @@
+.results {
+  isolation: isolate;
+}
+
+.results .tool[data-own="bar"] {
+  --edge: light-dark(var(--runner-deep), #fff);
+  --core: light-dark(var(--runner), #fff);
+  overflow: hidden;
+  border-radius: 0 0.25rem 0.25rem 0;
+  background: linear-gradient(90deg, var(--runner-deep), var(--runner) max(50%, 100% - 4rem), var(--runner-hot) calc(100% - 0.5rem), var(--core) calc(100% - 3px), var(--edge) calc(100% - 2px));
+  box-shadow: 0 0 1rem -0.25rem color-mix(in oklab, var(--runner) 60%, transparent);
+  transition: filter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.results .tool[data-own="bar"]::before {
+  --streak: color-mix(in oklab, var(--runner-hot) 70%, transparent);
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -33.75rem;
+  background:
+    linear-gradient(90deg, transparent 20%, var(--streak) 96%, transparent) 0 24% / 11.25rem 1px repeat-x,
+    linear-gradient(90deg, transparent 35%, var(--streak) 97%, transparent) 5rem 52% / 16.875rem 2px repeat-x,
+    linear-gradient(90deg, transparent 40%, var(--streak) 95%, transparent) 2.5rem 81% / 8.4375rem 1px repeat-x;
+  animation: streak 1.6s linear infinite paused;
+}
+
+.results :is(.race, .lane):is(:hover, :focus-within) .tool[data-own="bar"]::before {
+  animation-play-state: running;
+}
+
+.results .spark-body,
+.results .spark-glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.results .spark-body {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.results .spark-glow {
+  z-index: -1;
+  max-width: none;
+}
+
+@keyframes streak {
+  to {
+    transform: translateX(33.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results .tool[data-own="bar"]::before {
+    animation: none;
+  }
+
+  .results :is(.race, .lane):is(:hover, :focus-within) .tool[data-own="bar"] {
+    filter: brightness(1.14);
+  }
+}
+
+@media print {
+  .results :is(.spark-body, .spark-glow) {
+    display: none;
+  }
+}

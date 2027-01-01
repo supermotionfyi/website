@@ -169,55 +169,8 @@
   background: repeating-linear-gradient(-55deg, var(--border) 0 2px, transparent 2px 10px);
 }
 
-.results [data-own="true"] .tool {
-  overflow: hidden;
-  background: linear-gradient(90deg, var(--runner-deep), var(--runner) 62%, color-mix(in oklab, var(--runner) 50%, var(--runner-hot)) 94%, var(--runner-hot));
-}
-
-.results [data-own="true"] .tool::before {
-  content: "";
-  position: absolute;
-  inset-block: -60%;
-  inset-inline: -24rem 0;
-  background:
-    radial-gradient(closest-side, color-mix(in oklab, var(--runner-hot) 70%, transparent), transparent) 0 0 / 24rem 70% repeat-x,
-    radial-gradient(closest-side, color-mix(in oklab, var(--runner) 65%, var(--runner-hot)) 10%, transparent) 9rem 100% / 24rem 90% repeat-x,
-    radial-gradient(closest-side, var(--runner-deep), transparent) 15rem 40% / 12rem 80% repeat-x;
-  opacity: 0.6;
-  animation: drift 7s linear infinite;
-  animation-play-state: var(--pace, paused);
-}
-
-.results [data-own="true"] .tool::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 30%, color-mix(in oklab, var(--runner-hot) 90%, transparent) 84%, transparent);
-  transform: translateX(-100%);
-  animation: comet 3.2s cubic-bezier(0.5, 0, 0.7, 1) infinite;
-  animation-play-state: var(--pace, paused);
-}
-
-.results [data-own="true"][data-on],
-.results .tile:is(:hover, :focus-within) [data-own="true"][data-on] {
+.results [data-own="true"][data-on] {
   --pace: running;
-}
-
-.results .tile:not(:hover, :focus-within) [data-own="true"] {
-  --pace: paused;
-}
-
-@keyframes drift {
-  to {
-    transform: translateX(24rem);
-  }
-}
-
-@keyframes comet {
-  60%,
-  to {
-    transform: translateX(100%);
-  }
 }
 
 .results .trio {
@@ -836,12 +789,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .results :is(.tool::before, .giant-figure strong) {
+  .results .giant-figure strong {
     animation: none;
-  }
-
-  .results .tool::after {
-    display: none;
   }
 
   .results .frame img {
@@ -857,10 +806,6 @@
 }
 
 @media print {
-  .results .tool::after {
-    display: none;
-  }
-
   .results .giant-figure strong {
     background: none;
     color: var(--own);

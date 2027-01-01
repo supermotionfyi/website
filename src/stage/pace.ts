@@ -1,21 +1,10 @@
-const HURRY = 3.5;
-const lanes = [...document.querySelectorAll<HTMLElement>(':is(.lane, strong)[data-own="true"]')];
+import { sparkbars } from "./sparkbar.ts";
+
 const visible = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) target.toggleAttribute("data-on", isIntersecting);
 });
-
-const pace = (from: HTMLElement, rate: number) => {
-  for (const animation of from.getAnimations({ subtree: true })) if (animation instanceof CSSAnimation) animation.updatePlaybackRate(rate);
-};
-
-for (const lane of lanes) {
-  visible.observe(lane);
-  const area = lane.closest<HTMLElement>(".race") ?? lane;
-  area.addEventListener("pointerenter", () => pace(lane, HURRY));
-  area.addEventListener("pointerleave", () => pace(lane, 1));
-  area.addEventListener("focusin", () => pace(lane, HURRY));
-  area.addEventListener("focusout", () => pace(lane, 1));
-}
+for (const figure of document.querySelectorAll('strong[data-own="true"]')) visible.observe(figure);
+sparkbars();
 
 function reveal() {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
