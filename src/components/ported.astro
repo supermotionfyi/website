@@ -26,6 +26,7 @@ const list = new Intl.ListFormat("en-GB");
     <Measured title="How we measured the demos">
       <dl>
         <div><dt>Recompile after an edit</dt><dd>FFrames compiles again after each edit. Its libraries were already built here. {FIRST_BUILD}</dd></div>
+        <div><dt>No compiler cache</dt><dd>FFrames was compiled without a compiler cache on both machines. Each demo's previous build was deleted first, so every time is a real compile.</dd></div>
         <div><dt>Once compiled</dt><dd>Rendering the same build again takes only the render part. There FFrames was faster in {list.format(machines.map(({ rendersSooner, shown, short }) => rendersSooner + " of the " + shown + " demos shown on " + short))}.</dd></div>
         <div><dt>Encoder</dt><dd>Both encode with x264 at CRF 18, preset <code>veryfast</code>, in yuv420p.</dd></div>
         <div><dt>The ports</dt><dd>They are not line-for-line copies. Several read audio spectra or layouts worked out beforehand, where FFrames computes them during the render, which favours Super Motion.</dd></div>
