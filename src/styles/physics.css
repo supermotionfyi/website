@@ -1,0 +1,42 @@
+.physics .scenes {
+  display: grid;
+  gap: 3rem 2rem;
+}
+
+.physics .scene {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.physics video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.physics .scene h3 {
+  margin-top: 0.25rem;
+  font-size: var(--text-xl);
+}
+
+.physics .scene ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.physics .scene .run {
+  height: 1rem;
+}
+
+@media (width >= 48rem) {
+  .physics .scenes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 64rem) {
+  .physics .scenes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

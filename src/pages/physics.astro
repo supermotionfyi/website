@@ -1,0 +1,69 @@
+---
+import "#src/styles/app.css";
+import "#src/styles/results.css";
+import "#src/styles/sparkbar.css";
+import "#src/styles/physics.css";
+import Container from "#brand/blocks/site/container.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import SiteFooter from "#brand/components/site-footer.astro";
+import Bar from "#src/components/bar.astro";
+import Fonts from "#src/components/fonts.astro";
+import Measured from "#src/components/measured.astro";
+import Title from "#src/components/title.astro";
+import tests from "#root/src/data/physics.json";
+import { BENCHMARKS, PHYSICS } from "#src/lib/facts.ts";
+import { share } from "#src/lib/row.ts";
+import { physicsPage } from "#src/lib/structured.ts";
+import { REFERENCE, SHEET_PALETTE } from "#src/site.ts";
+
+const sheet = { "data-look": "sheet" };
+const scenes = tests.scenes.map(({ times, ...scene }) => {
+  const most = Math.max(...times);
+  return { ...scene, lanes: tests.machines.map(({ id, name }, i) => ({ id, name, value: (times[i] ?? 0).toFixed(2), width: share(times[i] ?? 0, most) })) };
+});
+---
+
+<SiteLayout head={{ title: PHYSICS.title, description: PHYSICS.description, structuredData: physicsPage(), palette: SHEET_PALETTE, image: BENCHMARKS.image }} rhythm="flush" nav={{ ...sheet, toggle: false }}>
+  <Fonts slot="head" />
+  <SiteFooter slot="footer" {...sheet} class="bg-background text-foreground" />
+  <div id="stage" {...sheet} aria-hidden="true"></div>
+  <div class="results physics" {...sheet}>
+    <Container size="wide">
+      <header class="opening">
+        <Title as="h1" look="sheet" small text="Physics on Mac and Linux." />
+        <p class="lead">Nine scenes, rendered on an Apple M1 and on Linux with an NVIDIA L4. All nine finished on both, with no errors or crashes.</p>
+        <p><a href={REFERENCE + "/physics.md"}>How to use physics</a></p>
+      </header>
+      <section class="part">
+        <Title look="sheet" text="Watch every scene." />
+        <p class="lead">Each video is 5 seconds long and was rendered on the L4. Times include the simulation. A shorter bar is better.</p>
+        <div class="scenes">
+          {scenes.map((scene) => (
+            <article class="scene">
+              <video controls muted loop playsinline preload="none" width="1280" height="720" poster={"/physics-clips/" + scene.id + ".webp"} src={"/physics-clips/" + scene.id + ".mp4"} aria-label={scene.name}></video>
+              <h3>{scene.name}</h3>
+              <p class="about">{scene.about}</p>
+              <ul>
+                {scene.lanes.map((lane) => (
+                  <li class="lane" data-own="true">
+                    <span class="who">{lane.name}</span>
+                    <span class="figure"><strong>{lane.value}</strong> s</span>
+                    <Bar parts={[{ kind: "tool", width: lane.width }]} own />
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <Measured title="How we tested">
+          <dl>
+            {tests.notes.map((note) => <div><dt>{note.title}</dt><dd>{note.text}</dd></div>)}
+          </dl>
+        </Measured>
+      </section>
+    </Container>
+  </div>
+  <script>
+    import "#src/stage/pace.ts";
+  </script>
+</SiteLayout>

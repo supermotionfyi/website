@@ -2,6 +2,7 @@ const files = import.meta.glob<string>("#root/src/assets/demos/*.avif", { eager:
 
 const ALT: Record<string, string> = {
   "anamorphic-video": "A white circle inside a red one, on a dark grid.",
+  arm: "A robot arm placing letters on a workshop floor.",
   "audio-announce": "An illustration of the demo: caption lines over purple and orange sound waves.",
   beta: "A code window beside an orange cartoon crab.",
   captions: "The line One track, four ways to read, with one word circled.",

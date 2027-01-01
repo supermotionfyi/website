@@ -19,8 +19,20 @@
           "height": 720,
           "fps": 30,
           "supermotion_seconds": 0.866,
-          "fframes_compile_seconds": 6.219,
+          "fframes_compile_seconds": 98.242,
           "fframes_render_seconds": 1.017
+        },
+        {
+          "id": "arm",
+          "name": "Robot arm",
+          "kind": "3D",
+          "frames": 2216,
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "supermotion_seconds": 46.465,
+          "fframes_compile_seconds": 132.179,
+          "fframes_render_seconds": 20.241
         },
         {
           "id": "audio-announce",
@@ -31,7 +43,7 @@
           "height": 1080,
           "fps": 30,
           "supermotion_seconds": 12.937,
-          "fframes_compile_seconds": 7.06,
+          "fframes_compile_seconds": 98.568,
           "fframes_render_seconds": 13.337
         },
         {
@@ -43,7 +55,7 @@
           "height": 1080,
           "fps": 60,
           "supermotion_seconds": 17.303,
-          "fframes_compile_seconds": 6.869,
+          "fframes_compile_seconds": 294.527,
           "fframes_render_seconds": 21.049
         },
         {
@@ -55,7 +67,7 @@
           "height": 1080,
           "fps": 30,
           "supermotion_seconds": 1.671,
-          "fframes_compile_seconds": 6.486,
+          "fframes_compile_seconds": 97.685,
           "fframes_render_seconds": 1.822
         },
         {
@@ -67,7 +79,7 @@
           "height": 1080,
           "fps": 24,
           "supermotion_seconds": 5.191,
-          "fframes_compile_seconds": 8.466,
+          "fframes_compile_seconds": 101.854,
           "fframes_render_seconds": 2.723
         },
         {
@@ -79,7 +91,7 @@
           "height": 1080,
           "fps": 60,
           "supermotion_seconds": 77.732,
-          "fframes_compile_seconds": 9.48,
+          "fframes_compile_seconds": 99.827,
           "fframes_render_seconds": 76.096
         },
         {
@@ -91,7 +103,7 @@
           "height": 1080,
           "fps": 30,
           "supermotion_seconds": 4.835,
-          "fframes_compile_seconds": 6.309,
+          "fframes_compile_seconds": 291.276,
           "fframes_render_seconds": 5.042
         },
         {
@@ -103,7 +115,7 @@
           "height": 1920,
           "fps": 60,
           "supermotion_seconds": 11.457,
-          "fframes_compile_seconds": 6.781,
+          "fframes_compile_seconds": 294.527,
           "fframes_render_seconds": 8.679
         },
         {
@@ -115,7 +127,7 @@
           "height": 1080,
           "fps": 60,
           "supermotion_seconds": 3.342,
-          "fframes_compile_seconds": 91.338,
+          "fframes_compile_seconds": 172.725,
           "fframes_render_seconds": 4.528
         },
         {
@@ -127,7 +139,7 @@
           "height": 1080,
           "fps": 24,
           "supermotion_seconds": 9.616,
-          "fframes_compile_seconds": 13.849,
+          "fframes_compile_seconds": 102.956,
           "fframes_render_seconds": 17.029
         },
         {
@@ -139,7 +151,7 @@
           "height": 1080,
           "fps": 60,
           "supermotion_seconds": 9.18,
-          "fframes_compile_seconds": 7.14,
+          "fframes_compile_seconds": 98.036,
           "fframes_render_seconds": 8.718
         },
         {
@@ -151,7 +163,7 @@
           "height": 1080,
           "fps": 60,
           "supermotion_seconds": 3.126,
-          "fframes_compile_seconds": 6.184,
+          "fframes_compile_seconds": 102.174,
           "fframes_render_seconds": 2.635
         },
         {
@@ -163,7 +175,7 @@
           "height": 1080,
           "fps": 30,
           "supermotion_seconds": 40.903,
-          "fframes_compile_seconds": 13.333,
+          "fframes_compile_seconds": 106.885,
           "fframes_render_seconds": 244.192
         },
         {
@@ -175,7 +187,7 @@
           "height": 1080,
           "fps": 60,
           "supermotion_seconds": 13.128,
-          "fframes_compile_seconds": 6.585,
+          "fframes_compile_seconds": 98.357,
           "fframes_render_seconds": 14.152
         },
         {
@@ -187,7 +199,7 @@
           "height": 1350,
           "fps": 48,
           "supermotion_seconds": 19.778,
-          "fframes_compile_seconds": 7.058,
+          "fframes_compile_seconds": 98.699,
           "fframes_render_seconds": 31.413
         },
         {
@@ -199,7 +211,7 @@
           "height": 1080,
           "fps": 30,
           "supermotion_seconds": 14.451,
-          "fframes_compile_seconds": 9.576,
+          "fframes_compile_seconds": 101.258,
           "fframes_render_seconds": 8.317
         },
         {
@@ -211,7 +223,7 @@
           "height": 1080,
           "fps": 30,
           "supermotion_seconds": 2.888,
-          "fframes_compile_seconds": 6.304,
+          "fframes_compile_seconds": 98.606,
           "fframes_render_seconds": 3.128
         },
         {
@@ -223,8 +235,20 @@
           "height": 1080,
           "fps": 30,
           "supermotion_seconds": 3.633,
-          "fframes_compile_seconds": 6.852,
+          "fframes_compile_seconds": 98.412,
           "fframes_render_seconds": 4.046
+        },
+        {
+          "id": "svg-in-3d",
+          "name": "SVG in 3D",
+          "kind": "3D",
+          "frames": 240,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "supermotion_seconds": 8.949,
+          "fframes_compile_seconds": 128.21,
+          "fframes_render_seconds": 2.382
         },
         {
           "id": "teej-podcast",
@@ -235,7 +259,7 @@
           "height": 1080,
           "fps": 24,
           "supermotion_seconds": 66.64,
-          "fframes_compile_seconds": 6.672,
+          "fframes_compile_seconds": 98.593,
           "fframes_render_seconds": 67.632
         },
         {
@@ -247,259 +271,8 @@
           "height": 1920,
           "fps": 60,
           "supermotion_seconds": 13.987,
-          "fframes_compile_seconds": 6.228,
+          "fframes_compile_seconds": 293.713,
           "fframes_render_seconds": 13.781
-        }
-      ]
-    },
-    {
-      "id": "m3-max",
-      "label": "Apple M3 Max",
-      "short": "M3 Max",
-      "tag": "M3 Max",
-      "date": "2027-01-01",
-      "supermotion_version": "0.2.4 with changes that are not released yet",
-      "tested": 22,
-      "demos": [
-        {
-          "id": "anamorphic-video",
-          "name": "Anamorphic video",
-          "kind": "2D",
-          "frames": 30,
-          "width": 1280,
-          "height": 720,
-          "fps": 30,
-          "supermotion_seconds": 0.555,
-          "fframes_compile_seconds": 3.241,
-          "fframes_render_seconds": 0.195
-        },
-        {
-          "id": "audio-announce",
-          "name": "Audio announcement",
-          "kind": "2D",
-          "frames": 1418,
-          "width": 1920,
-          "height": 1080,
-          "fps": 30,
-          "supermotion_seconds": 3.196,
-          "fframes_compile_seconds": 2.886,
-          "fframes_render_seconds": 2.895
-        },
-        {
-          "id": "beta",
-          "name": "Beta",
-          "kind": "2D",
-          "frames": 1920,
-          "width": 1920,
-          "height": 1080,
-          "fps": 60,
-          "supermotion_seconds": 5.138,
-          "fframes_compile_seconds": 2.661,
-          "fframes_render_seconds": 4.061
-        },
-        {
-          "id": "captions",
-          "name": "Captions",
-          "kind": "2D",
-          "frames": 240,
-          "width": 1920,
-          "height": 1080,
-          "fps": 30,
-          "supermotion_seconds": 0.541,
-          "fframes_compile_seconds": 2.38,
-          "fframes_render_seconds": 0.313
-        },
-        {
-          "id": "conference-splash-screen",
-          "name": "Conference splash screen",
-          "kind": "2D",
-          "frames": 185,
-          "width": 1920,
-          "height": 1080,
-          "fps": 24,
-          "supermotion_seconds": 1.755,
-          "fframes_compile_seconds": 3.417,
-          "fframes_render_seconds": 0.729
-        },
-        {
-          "id": "hello-world",
-          "name": "Hello world",
-          "kind": "2D",
-          "frames": 900,
-          "width": 1920,
-          "height": 1080,
-          "fps": 30,
-          "supermotion_seconds": 1.375,
-          "fframes_compile_seconds": 3.09,
-          "fframes_render_seconds": 0.784
-        },
-        {
-          "id": "lottie",
-          "name": "Lottie",
-          "kind": "2D",
-          "frames": 1080,
-          "width": 1080,
-          "height": 1920,
-          "fps": 60,
-          "supermotion_seconds": 3.001,
-          "fframes_compile_seconds": 2.744,
-          "fframes_render_seconds": 2.31
-        },
-        {
-          "id": "low-poly-art",
-          "name": "Low poly art",
-          "kind": "2D",
-          "frames": 600,
-          "width": 1920,
-          "height": 1080,
-          "fps": 60,
-          "supermotion_seconds": 1.026,
-          "fframes_compile_seconds": 31.312,
-          "fframes_render_seconds": 0.914
-        },
-        {
-          "id": "made-of-motion",
-          "name": "Made of motion",
-          "kind": "2D",
-          "frames": 489,
-          "width": 1440,
-          "height": 1080,
-          "fps": 24,
-          "supermotion_seconds": 2.942,
-          "fframes_compile_seconds": 4.941,
-          "fframes_render_seconds": 3.897
-        },
-        {
-          "id": "marketing",
-          "name": "Marketing",
-          "kind": "2D",
-          "frames": 1310,
-          "width": 1920,
-          "height": 1080,
-          "fps": 60,
-          "supermotion_seconds": 2.772,
-          "fframes_compile_seconds": 2.802,
-          "fframes_render_seconds": 3.238
-        },
-        {
-          "id": "neon-triangle",
-          "name": "Neon triangle",
-          "kind": "2D",
-          "frames": 360,
-          "width": 1920,
-          "height": 1080,
-          "fps": 60,
-          "supermotion_seconds": 1.593,
-          "fframes_compile_seconds": 2.499,
-          "fframes_render_seconds": 0.504
-        },
-        {
-          "id": "pixel-memory",
-          "name": "Pixel memory",
-          "kind": "2D",
-          "frames": 5880,
-          "width": 1920,
-          "height": 1080,
-          "fps": 30,
-          "supermotion_seconds": 10.502,
-          "fframes_compile_seconds": 5.197,
-          "fframes_render_seconds": 33.107
-        },
-        {
-          "id": "podcast",
-          "name": "Podcast",
-          "kind": "2D",
-          "frames": 3600,
-          "width": 1920,
-          "height": 1080,
-          "fps": 60,
-          "supermotion_seconds": 3.702,
-          "fframes_compile_seconds": 2.396,
-          "fframes_render_seconds": 2.528
-        },
-        {
-          "id": "ripple",
-          "name": "Ripple",
-          "kind": "2D",
-          "frames": 576,
-          "width": 1080,
-          "height": 1350,
-          "fps": 48,
-          "supermotion_seconds": 4.292,
-          "fframes_compile_seconds": 2.587,
-          "fframes_render_seconds": 6.919
-        },
-        {
-          "id": "shader-mode",
-          "name": "Shader mode",
-          "kind": "2D",
-          "frames": 932,
-          "width": 1920,
-          "height": 1080,
-          "fps": 30,
-          "supermotion_seconds": 4.162,
-          "fframes_compile_seconds": 3.549,
-          "fframes_render_seconds": 1.9
-        },
-        {
-          "id": "shaders",
-          "name": "Shaders",
-          "kind": "2D",
-          "frames": 240,
-          "width": 1920,
-          "height": 1080,
-          "fps": 30,
-          "supermotion_seconds": 0.824,
-          "fframes_compile_seconds": 2.546,
-          "fframes_render_seconds": 0.775
-        },
-        {
-          "id": "signal-lab",
-          "name": "Signal lab",
-          "kind": "2D",
-          "frames": 720,
-          "width": 1920,
-          "height": 1080,
-          "fps": 30,
-          "supermotion_seconds": 1.112,
-          "fframes_compile_seconds": 2.527,
-          "fframes_render_seconds": 0.705
-        },
-        {
-          "id": "svg-in-3d",
-          "name": "SVG in 3D",
-          "kind": "3D",
-          "frames": 240,
-          "width": 1920,
-          "height": 1080,
-          "fps": 30,
-          "supermotion_seconds": 1.179,
-          "fframes_compile_seconds": 2.372,
-          "fframes_render_seconds": 0.55
-        },
-        {
-          "id": "teej-podcast",
-          "name": "Teej podcast",
-          "kind": "2D",
-          "frames": 7200,
-          "width": 1920,
-          "height": 1080,
-          "fps": 24,
-          "supermotion_seconds": 14.644,
-          "fframes_compile_seconds": 2.425,
-          "fframes_render_seconds": 21.5
-        },
-        {
-          "id": "tiktok",
-          "name": "TikTok",
-          "kind": "2D",
-          "frames": 3070,
-          "width": 1080,
-          "height": 1920,
-          "fps": 60,
-          "supermotion_seconds": 3.665,
-          "fframes_compile_seconds": 2.589,
-          "fframes_render_seconds": 2.776
         }
       ]
     }

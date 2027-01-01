@@ -33,6 +33,7 @@ export default defineSite({
         links: [
           { label: "Install", href: "/#take" },
           { label: "Benchmarks", href: "/benchmarks/" },
+          { label: "Physics tests", href: "/physics/" },
           { label: "README", href: `${REPO}#readme` },
           { label: "Reference", href: REFERENCE },
           { label: "Changelog", href: `${REPO}/blob/master/CHANGELOG.md` },

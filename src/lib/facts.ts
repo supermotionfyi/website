@@ -15,7 +15,6 @@ export const FILM = {
   label: "The Super Motion launch film",
   note: "65 seconds. One Runner, one line of code, and a Cursor that keeps changing it.",
 };
-export const FIRST_BUILD = "The first build takes minutes longer: about 1 min 50 s for Anamorphic video on Colab, from untimed setup logs, with some libraries already built.";
 export const CPU_ONLY = {
   cpu: "44.8",
   gpu: "208",
@@ -25,6 +24,11 @@ export const VERSIONS = {
   path: "/benchmarks/versions/",
   title: "Super Motion speed, version by version",
   description: "How long the same demos take in each version of Super Motion, on the same machine with the same settings, and every earlier benchmark result.",
+};
+export const PHYSICS = {
+  path: "/physics/",
+  title: "Physics tests: Super Motion on Apple M1 and NVIDIA L4",
+  description: "Nine physics scenes rendered by Super Motion on an Apple M1 and on Linux with an NVIDIA L4, with videos and render times.",
 };
 export const BENCHMARKS = {
   path: "/benchmarks/",

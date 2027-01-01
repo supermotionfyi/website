@@ -112,14 +112,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 2.88,
-        "min": 2.81,
-        "max": 2.97
+        "median": 89.72,
+        "min": 89.65,
+        "max": 89.81
       },
-      "cold": 2.79,
+      "cold": 89.63,
       "memory": 1732,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.33
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -173,14 +173,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 7.28,
-        "min": 7.06,
-        "max": 7.81
+        "median": 94.12,
+        "min": 93.9,
+        "max": 94.65
       },
-      "cold": 7.33,
+      "cold": 94.17,
       "memory": 1834,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.33
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -234,14 +234,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 6.68,
-        "min": 6.43,
-        "max": 7.39
+        "median": 93.52,
+        "min": 93.27,
+        "max": 94.23
       },
-      "cold": 6.79,
+      "cold": 93.63,
       "memory": 1757,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.33
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -295,14 +295,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 15.63,
-        "min": 15.36,
-        "max": 15.89
+        "median": 102.48,
+        "min": 102.21,
+        "max": 102.74
       },
-      "cold": 15.38,
+      "cold": 102.23,
       "memory": 3971,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.32
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -356,14 +356,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 17.23,
-        "min": 17.21,
-        "max": 17.25
+        "median": 104.07,
+        "min": 104.05,
+        "max": 104.09
       },
-      "cold": 17.01,
+      "cold": 103.85,
       "memory": 6154,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.33
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -417,14 +417,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 2.85,
-        "min": 2.8,
-        "max": 2.91
+        "median": 89.69,
+        "min": 89.64,
+        "max": 89.75
       },
-      "cold": 2.82,
+      "cold": 89.66,
       "memory": 3026,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.33
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -478,14 +478,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 6.44,
-        "min": 6.26,
-        "max": 6.54
+        "median": 93.28,
+        "min": 93.1,
+        "max": 93.38
       },
-      "cold": 6.32,
+      "cold": 93.16,
       "memory": 3200,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.33
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -539,14 +539,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 6.1,
-        "min": 6,
-        "max": 6.26
+        "median": 92.93,
+        "min": 92.83,
+        "max": 93.09
       },
-      "cold": 6.06,
+      "cold": 92.89,
       "memory": 3089,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.34
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -600,14 +600,14 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 14.13,
-        "min": 14.08,
-        "max": 14.17
+        "median": 100.97,
+        "min": 100.92,
+        "max": 101.01
       },
-      "cold": 14.11,
+      "cold": 100.95,
       "memory": 5807,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.33
+      "compile": 87.17
     },
     {
       "tool": "supermotion",
@@ -661,42 +661,38 @@
       "status": "ok",
       "version": "1.5.1-rc.54",
       "seconds": {
-        "median": 17.69,
-        "min": 17.6,
-        "max": 17.74
+        "median": 104.52,
+        "min": 104.43,
+        "max": 104.57
       },
-      "cold": 17.59,
+      "cold": 104.42,
       "memory": 9378,
       "encoder": "x264 CRF 18, medium",
-      "compile": 0.34
+      "compile": 87.17
     }
   ],
   "setup": [
     {
       "tool": "supermotion",
       "install": 9.5,
-      "recompile": null,
       "disk_gb": 0.13,
       "ffmpeg_gb": 0.36
     },
     {
       "tool": "remotion",
       "install": 12.1,
-      "recompile": null,
       "disk_gb": 0.56,
       "ffmpeg_gb": 0.03
     },
     {
       "tool": "hyperframes",
       "install": 12.2,
-      "recompile": null,
       "disk_gb": 0.45,
       "ffmpeg_gb": null
     },
     {
       "tool": "fframes",
       "install": 99.7,
-      "recompile": 0.86,
       "disk_gb": 2.03,
       "ffmpeg_gb": 1.34
     }

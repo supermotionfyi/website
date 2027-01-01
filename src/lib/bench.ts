@@ -7,7 +7,7 @@ export type Result = { scene: string; track: string; tool: string; version: stri
   | { status: "ok"; seconds: Spread; cold?: number; compile?: number; memory?: number; note?: string }
   | { status: "failed" | "unsupported" | "invalid"; note: string }
 );
-export type Setup = { tool: string; install: number; recompile: number | null; disk_gb: number; ffmpeg_gb: number | null };
+export type Setup = { tool: string; install: number; disk_gb: number; ffmpeg_gb: number | null };
 export type Benchmarks = {
   published: boolean;
   repository: string;
@@ -40,9 +40,6 @@ function verifySetup(tool: string) {
   if (!setup || found.length > 1) throw new Error(where + "needs exactly one entry");
   if (!(setup.install > 0 && setup.disk_gb > 0)) throw new Error(where + "needs install and disk_gb");
   if (setup.ffmpeg_gb !== null && !(setup.ffmpeg_gb > 0)) throw new Error(where + "needs ffmpeg_gb, or null when the tool uses the system's ffmpeg");
-  if (setup.recompile !== null && !(setup.recompile > 0)) throw new Error(where + "needs recompile in seconds, or null for no compile step");
-  if (setup.recompile === null && all.results.some((r) => r.tool === tool && r.status === "ok" && r.compile !== undefined))
-    throw new Error(where + "has no compile step, but a result has a compile time");
 }
 
 export function published(): Benchmarks | undefined {
@@ -93,11 +90,12 @@ const leads = (of: Amount[]) => of.every(({ tool, amount }) => tool === OWN || a
 function sums(from: Benchmarks, track: string) {
   return from.tools.map(({ id, name }) => {
     const own = from.results.filter((r) => r.tool === id && r.track === track), done = own.filter((r) => r.status === "ok");
+    const compile = Math.max(0, ...done.map((r) => r.compile ?? 0));
     return {
       tool: id,
       name,
-      seconds: own.reduce((sum, r) => sum + time(r), 0),
-      compile: done.reduce((sum, r) => sum + (r.compile ?? 0), 0),
+      seconds: own.reduce((sum, r) => sum + time(r) - (r.status === "ok" ? (r.compile ?? 0) : 0), compile),
+      compile,
       memory: Math.max(0, ...done.map((r) => r.memory ?? 0)),
     };
   });
@@ -129,10 +127,16 @@ function memoryChart(from: Benchmarks, track: string) {
 }
 
 function timeChart(from: Benchmarks, track: string) {
-  const amounts = sums(from, track).map(({ tool, name, seconds }) => ({ tool, name, amount: seconds })).toSorted((a, b) => byTime(a.amount, b.amount));
+  const amounts = sums(from, track).map(({ tool, name, seconds, compile }) => ({ tool, name, amount: seconds, compile })).toSorted((a, b) => byTime(a.amount, b.amount));
   const claim = widest(amounts, { times: (ratio, rival) => ratio + " faster than " + rival, less: (rival) => "Faster than " + rival, none: "Time" });
   const most = Math.max(...measured(amounts).map(({ amount }) => amount));
-  return { leads: leads(amounts), chart: { id: "time", claim, about: from.scenes.length + " scenes added together, at " + (from.tracks[0]?.name ?? "") + " settings.", rows: ownFirst(amounts).map((row) => bar(row, most, 1, "s")) } };
+  const rows = ownFirst(amounts).map((row): Row => {
+    const made = bar(row, most, 1, "s");
+    return row.compile > 0 && !made.broken
+      ? { ...made, parts: [{ kind: "compile", width: share(row.compile, most) }, { kind: "render", width: share(row.amount - row.compile, most) }], note: row.compile.toFixed(1) + " s is its first compile" }
+      : made;
+  });
+  return { leads: leads(amounts), chart: { id: "time", claim, about: from.scenes.length + " scenes added together, at " + (from.tracks[0]?.name ?? "") + " settings.", rows } };
 }
 
 export function summary(from: Benchmarks) {
@@ -158,12 +162,6 @@ export function installChart(from: Benchmarks): Chart {
 }
 
 export const ownInstall = (from: Benchmarks) => from.setup.find(({ tool }) => tool === OWN)?.install;
-
-export function recompiling(from: Benchmarks) {
-  const slow = from.setup.filter((s) => s.recompile !== null).map((s) => named(from, s.tool) + " compiles for another " + s.recompile + " s");
-  const none = from.setup.filter((s) => s.recompile === null).map((s) => named(from, s.tool));
-  return "After a one-line edit to a benchmark scene, " + list.format(slow) + ". " + list.format(none) + " have no compile step.";
-}
 
 const fastest = (from: Benchmarks, scene: string, track: string) => {
   const [first] = from.results.filter((r) => r.scene === scene && r.track === track).toSorted((a, b) => byTime(time(a), time(b)));

@@ -43,6 +43,7 @@ const { data } = Astro.props;
   <Measured title="How we measured the four tools">
     <dl>
       <div><dt>Time</dt><dd>The median time from starting the command to a finished file. The small figures under it are the fastest and the slowest run.</dd></div>
+      <div><dt>First compile</dt><dd>An FFrames video is a Rust program. Its times are the first compile plus one render. The five scenes are one program, so the total counts the compile once. Later renders of an unchanged video need no compile.</dd></div>
       <div><dt>Encoder</dt><dd>HyperFrames encodes with the x264 preset <code>faster</code>, because it has no setting for it. The others use <code>medium</code>, which is more work.</dd></div>
       <div><dt>Machine</dt><dd>{data.machine}.</dd></div>
       <div><dt>Versions</dt><dd>{versions(data)}.</dd></div>

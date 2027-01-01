@@ -3,7 +3,6 @@ import Demo from "#src/components/demo.astro";
 import Measured from "#src/components/measured.astro";
 import Switch from "#src/components/switch.astro";
 import Title from "#src/components/title.astro";
-import { FIRST_BUILD } from "#src/lib/facts.ts";
 import { counts, mostSooner, type PortedDemos } from "#src/lib/ported.ts";
 
 interface Props {
@@ -17,7 +16,7 @@ const list = new Intl.ListFormat("en-GB");
 
 <section id="ported-demos" class="part">
   <Title look="sheet" text={"FFrames' own demos, up to " + mostSooner(machines) + " sooner."} />
-  <p class="lead">Only demos where Super Motion finished sooner with FFrames' compile counted: {counts(machines)}, one run each. Once compiled, FFrames often renders faster.</p>
+  <p class="lead">FFrames' time is its first compile plus one render. {counts(machines)}, one run each.</p>
   {machines.length > 1 && <Switch all name="machine" legend="Show every demo on" options={machines.map(({ id, short }) => ({ id, label: short }))} />}
   <div class="stack">
     <h3 class="sr-only">The demos</h3>
@@ -25,9 +24,9 @@ const list = new Intl.ListFormat("en-GB");
     {rest.length > 0 && <div class="tiles">{rest.map((demo) => <Demo demo={demo} machines={machines.length} />)}</div>}
     <Measured title="How we measured the demos">
       <dl>
-        <div><dt>Recompile after an edit</dt><dd>FFrames compiles again after each edit. Its libraries were already built here. {FIRST_BUILD}</dd></div>
-        <div><dt>No compiler cache</dt><dd>FFrames was compiled without a compiler cache on both machines. Each demo's previous build was deleted first, so every time is a real compile.</dd></div>
-        <div><dt>Once compiled</dt><dd>Rendering the same build again takes only the render part. There FFrames was faster in {list.format(machines.map(({ rendersSooner, shown, short }) => rendersSooner + " of the " + shown + " demos shown on " + short))}.</dd></div>
+        <div><dt>First compile</dt><dd>An FFrames video is a Rust program. Each demo was compiled into an empty folder, with all its libraries. Beta, Hello world, Lottie and TikTok take longer because they also build FFmpeg from source.</dd></div>
+        <div><dt>No compiler cache</dt><dd>FFrames was compiled without a compiler cache, so every time is a real compile.</dd></div>
+        <div><dt>Later renders</dt><dd>An unchanged video needs no compile, so it takes only the render part. There FFrames was faster in {list.format(machines.map(({ rendersSooner, shown, short }) => rendersSooner + " of the " + shown + " demos shown on " + short))}.</dd></div>
         <div><dt>Encoder</dt><dd>Both encode with x264 at CRF 18, preset <code>veryfast</code>, in yuv420p.</dd></div>
         <div><dt>The ports</dt><dd>They are not line-for-line copies. Several read audio spectra or layouts worked out beforehand, where FFrames computes them during the render, which favours Super Motion.</dd></div>
         <div><dt>Small differences</dt><dd>TikTok has square corners where the original has ellipses, and FFrames intro lacks some shadows.</dd></div>

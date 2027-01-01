@@ -1,0 +1,129 @@
+{
+  "machines": [
+    {
+      "id": "m1",
+      "name": "Apple M1"
+    },
+    {
+      "id": "l4",
+      "name": "NVIDIA L4, Linux"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "physics",
+      "name": "Falling blocks",
+      "about": "Dominoes, a Newton's cradle and letter blocks that land on each other.",
+      "times": [
+        0.77,
+        2.81
+      ]
+    },
+    {
+      "id": "physics-flat",
+      "name": "Flat 2D",
+      "about": "24 discs dropped into a box.",
+      "times": [
+        0.68,
+        2.72
+      ]
+    },
+    {
+      "id": "physics-soft",
+      "name": "Soft bodies",
+      "about": "A curtain on a moving rod, a rope with a weight and a jelly cube.",
+      "times": [
+        1.75,
+        5.44
+      ]
+    },
+    {
+      "id": "physics-tear",
+      "name": "Tearing cloth",
+      "about": "A banner pulled until it rips, and a balloon.",
+      "times": [
+        2.25,
+        6.02
+      ]
+    },
+    {
+      "id": "physics-wind",
+      "name": "Wind",
+      "about": "A flag, a rope and light balls in a gusty wind.",
+      "times": [
+        1.7,
+        4.7
+      ]
+    },
+    {
+      "id": "ragdoll",
+      "name": "Ragdoll",
+      "about": "A figure thrown down steps, and an arm that pushes through crates.",
+      "times": [
+        0.69,
+        2.79
+      ]
+    },
+    {
+      "id": "vehicle",
+      "name": "Car",
+      "about": "A car drives over bumps and into crates.",
+      "times": [
+        0.62,
+        2.62
+      ]
+    },
+    {
+      "id": "pane",
+      "name": "Breaking glass",
+      "about": "A ball goes through a pane of glass.",
+      "times": [
+        0.81,
+        2.86
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "about": "A tank is filled while two balls drop into it.",
+      "times": [
+        51.98,
+        104.11
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Time",
+      "text": "The full render as Super Motion reports it, simulation and encoding included. Each scene ran three times on each machine, and the middle time is shown. All 54 runs finished."
+    },
+    {
+      "title": "Video",
+      "text": "1280×720, 150 frames at 30 fps, painted on the graphics card."
+    },
+    {
+      "title": "Water",
+      "text": "Most of its time is the simulation, which runs on the processor: 48 of 52 seconds on the M1, and 98 of 104 on the Colab machine."
+    },
+    {
+      "title": "Apple M1",
+      "text": "A Mac with 8 GB of memory, in everyday use during the test. Encoded with the system's own encoder."
+    },
+    {
+      "title": "NVIDIA L4",
+      "text": "Google Colab with Ubuntu 24.04 and 12 logical CPUs. Encoded with FFmpeg on the graphics card."
+    },
+    {
+      "title": "Same result",
+      "text": "On Linux, repeated runs gave identical frames. Between Mac and Linux, seven of the nine simulations were identical. The balloon moved by up to 1.9 cm, and the broken glass landed differently."
+    },
+    {
+      "title": "Not tested yet",
+      "text": "Windows, Intel Macs, and AMD and Intel graphics cards."
+    },
+    {
+      "title": "Version and date",
+      "text": "Super Motion 0.2.4, 1 January 2027."
+    }
+  ]
+}

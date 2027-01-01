@@ -69,3 +69,7 @@
 /film/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800
+
+/physics-clips/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800

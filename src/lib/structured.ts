@@ -1,5 +1,5 @@
 import { breadcrumbList, softwareApplication, webSite } from "@hmziqrs/brand-core/structured-data";
-import { BENCHMARKS, VERSIONS } from "#src/lib/facts.ts";
+import { BENCHMARKS, PHYSICS, VERSIONS } from "#src/lib/facts.ts";
 import site, { INSTALL_PS1, INSTALL_SH, REPO } from "#src/site.ts";
 
 const url = site.url + "/";
@@ -37,4 +37,5 @@ const webPage = (page: { path: string; title: string; description: string }, cru
 
 const BENCHMARKS_CRUMB = { name: "Benchmarks", url: site.url + BENCHMARKS.path };
 export const benchmarksPage = () => webPage(BENCHMARKS, [BENCHMARKS_CRUMB]);
+export const physicsPage = () => webPage(PHYSICS, [{ name: "Physics tests", url: site.url + PHYSICS.path }]);
 export const versionsPage = () => webPage(VERSIONS, [BENCHMARKS_CRUMB, { name: "Version by version", url: site.url + VERSIONS.path }]);

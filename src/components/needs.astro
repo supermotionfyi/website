@@ -1,7 +1,7 @@
 ---
 import Chart from "#src/components/chart.astro";
 import Title from "#src/components/title.astro";
-import { installChart, ownInstall, recompiling, type Benchmarks } from "#src/lib/bench.ts";
+import { installChart, ownInstall, type Benchmarks } from "#src/lib/bench.ts";
 
 interface Props {
   data: Benchmarks | undefined;
@@ -20,5 +20,5 @@ const WITHOUT = [
   <p class="lead">Super Motion and FFmpeg. That is the whole list.</p>
   <ul class="without">{WITHOUT.map(({ what, why }) => <li><strong><span class="sr-only">No </span><s>{what}</s></strong><span>{why}</span></li>)}</ul>
   {data && <div class="install"><Chart chart={installChart(data)} /></div>}
-  <p class="aside">{data && recompiling(data)} FFmpeg writes most codecs and reads video files. Without it, your system's own encoder can still write some.</p>
+  <p class="aside">FFmpeg writes most codecs and reads video files. Without it, your system's own encoder can still write some.</p>
 </section>
