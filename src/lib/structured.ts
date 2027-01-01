@@ -1,6 +1,6 @@
 import { breadcrumbList, softwareApplication, webSite } from "@hmziqrs/brand-core/structured-data";
 import { BENCHMARKS } from "#src/lib/facts.ts";
-import site, { REPO } from "#src/site.ts";
+import site, { INSTALL_PS1, INSTALL_SH, REPO } from "#src/site.ts";
 
 const url = site.url + "/";
 
@@ -15,6 +15,7 @@ export const HOME = [
       operatingSystem: "macOS, Linux, Windows",
       offers: { price: 0, priceCurrency: "USD" },
     }),
+    downloadUrl: [site.url + INSTALL_SH, site.url + INSTALL_PS1],
     license: REPO + "/blob/master/LICENSE",
     sameAs: [REPO],
   },

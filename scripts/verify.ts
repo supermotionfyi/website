@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
+import installers from "../src/data/installers.json" with { type: "json" };
 import ported from "../src/data/ported-demos.json" with { type: "json" };
 import site from "../src/site.ts";
 import { splitHeadings } from "./split-heading.ts";
@@ -25,7 +26,7 @@ const MIB = 1024 * 1024;
 const CLOUDFLARE_FILE_LIMIT_MIB = 25;
 const SHARE_IMAGE = { width: 1200, height: 630 };
 const HEAD_TAGS = ["og:title", "og:description", "og:url", "og:image:alt", "twitter:card", "twitter:image", "theme-color"];
-const TEXT_FILE = /\.(?:html|css|js|json|xml|txt|svg|webmanifest|ts|tsx|astro|md|toml|sh)$|_headers$|\.gitignore$/;
+const TEXT_FILE = /\.(?:html|css|js|json|xml|txt|svg|webmanifest|ts|tsx|astro|md|toml|sh|ps1)$|_headers$|\.gitignore$/;
 const UNFINISHED = /lorem ipsum|\bTODO\b|\bFIXME\b|\bTBD\b|coming soon/i;
 const PRIVATE = [/\/Users\/[\w.-]+/, /\/home\/[\w.-]+\//, /[A-Z]:\\Users\\/, /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|dev|io|fyi|me|co)\b/i];
 
@@ -125,6 +126,16 @@ async function checkHostedFilm(src: string, csp: string) {
   }
 }
 
+function checkInstaller(name: string, sha256: string) {
+  const path = join(dist, name);
+  if (!existsSync(path)) {
+    fail(name, "is not built");
+    return;
+  }
+  const found = createHash("sha256").update(readFileSync(path)).digest("hex");
+  if (found !== sha256) fail(name, "is not the copy from " + installers.tag + ". Run bun run installers, and never edit it by hand");
+}
+
 function checkPrivate(name: string, path: string) {
   if (!TEXT_FILE.test(name)) return;
   const text = readFileSync(path, "utf8");
@@ -164,6 +175,7 @@ for (const icon of manifest.icons) checkRef("index.html", icon.src, pages);
 if (!readFileSync(join(dist, "robots.txt"), "utf8").includes("Sitemap: " + site.url + "/sitemap-index.xml")) fail("robots.txt", "does not name the sitemap");
 if (ported.draft && pages.some((p) => p.ids.has("ported-demos"))) fail("index.html", "shows the ported demos while ported-demos.json is a draft");
 if (!ported.draft && !pages.some((p) => p.file === "benchmarks/index.html" && p.ids.has("ported-demos"))) fail("benchmarks/index.html", "does not show the ported demos");
+for (const [name, sha256] of Object.entries(installers.sha256)) checkInstaller(name, sha256);
 if (!film) fail("index.html", "the film has no src");
 else if (film.startsWith("/")) checkOwnFilm(film);
 else await checkHostedFilm(film, csp);

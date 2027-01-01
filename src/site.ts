@@ -3,6 +3,9 @@ import { defineSite } from "@hmziqrs/brand-core/site";
 export const REPO = "https://github.com/SuperNSH/supermotion";
 export const REFERENCE = `${REPO}/tree/master/skills/supermotion/reference`;
 
+export const INSTALL_SH = "/install.sh";
+export const INSTALL_PS1 = "/install.ps1";
+
 export const HEAD_PALETTE = ":root{--background:#16161a}";
 export const SHEET_PALETTE = ":root{--background:#faf8ff} .dark{--background:#16161a}";
 

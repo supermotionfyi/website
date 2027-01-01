@@ -21,6 +21,7 @@ bun run dev
 | `bun run brand` | Runs the brand kit's checks |
 | `bun run verify` | Builds, type checks, runs the brand checks, checks everything in `dist/`, then does a dry run of the deploy. Needs no Cloudflare login |
 | `bun run deploy` | Runs `verify`, then publishes `dist/` |
+| `bun run installers v0.2.4` | Copies `install.sh` and `install.ps1` from that release tag of Super Motion |
 | `scripts/stills.sh` | Renders the OG images and the stills shown without WebGL. Needs `supermotion` on your PATH, or `SUPERMOTION=/path/to/supermotion` |
 
 ## Render the Runner
@@ -53,6 +54,40 @@ The Runner is one example. A composition can be about anything.
 - `src/assets/demos`: the pictures in the demo gallery, and `src/lib/pictures.ts`: their descriptions
 - `src/lib/facts.ts`: every command shown on the page, the film's details, the CPU figure and the first build time
 - [DESIGN.md](DESIGN.md): the idea, and where it leaves the brand kit's rules
+
+## Install scripts
+
+The official install commands are:
+
+```sh
+curl -fsSL https://supermotion.fyi/install.sh | sh
+```
+
+```powershell
+irm https://supermotion.fyi/install.ps1 | iex
+```
+
+`public/install.sh` and `public/install.ps1` are byte-for-byte copies from [Super Motion](https://github.com/SuperNSH/supermotion), served as plain text and cached for five minutes. `src/data/installers.json` records the tag they came from and their SHA-256, and `verify` fails if a built file differs. Change the scripts in the Super Motion repository, never here.
+
+The tag pins the script only. The script itself picks which Super Motion build to download.
+
+After a release that changes either script:
+
+```sh
+bun run installers v0.2.5
+bun run verify
+```
+
+Then commit both scripts and `src/data/installers.json`. To copy from a local clone instead of GitHub, set `SUPERMOTION_SOURCE` to its folder. Nothing notices a new release by itself.
+
+After publishing, both `diff` commands should print nothing, and the headers should say `200`, `text/plain; charset=utf-8`, `nosniff` and `max-age=300`:
+
+```sh
+curl -fsSL https://supermotion.fyi/install.sh | diff - public/install.sh
+curl -fsSL https://supermotion.fyi/install.ps1 | diff - public/install.ps1
+curl -sSI https://supermotion.fyi/install.sh
+curl -sSI https://supermotion.fyi/install.ps1
+```
 
 ## The film
 
