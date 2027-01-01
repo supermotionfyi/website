@@ -47,8 +47,10 @@ The Runner is one example. A composition can be about anything.
 
 - `runner/lib`: the figure, the run cycle, the camera and the shader source, which compiles to both WebGL and SkSL
 - `src/stage`: the live stage, the Cursor and the controls
-- `src/pages/index.astro`: the page
-- `src/lib/facts.ts`: every command shown on the page, and the film's details
+- `src/pages/index.astro`: the home page
+- `src/pages/benchmarks.astro`: the benchmarks page
+- `scripts/split-heading.ts`: the check that stops a heading from sitting beside its text
+- `src/lib/facts.ts`: every command shown on the page, the film's details, the CPU figure and the first build time
 - [DESIGN.md](DESIGN.md): the idea, and where it leaves the brand kit's rules
 
 ## The film
@@ -83,7 +85,7 @@ If `verify` says an inline script would be blocked, a brand kit update changed t
 
 ## Benchmarks
 
-The benchmarks section reads `src/data/benchmarks.json`. It is on the page while `published` is `true`; to take it off, set that to `false` and remove its link from `src/site.ts`. The build stops unless every tool has one result for every scene and track, and one `setup` entry.
+`/benchmarks/` holds every result, and the home page shows a few of them. Both read `src/data/benchmarks.json`. The four-tool results are shown while `published` is `true`. The build stops unless every tool has one result for every scene and track, and one `setup` entry.
 
 A result that worked has `status` `ok`, `version` and `seconds` with `median`, `min` and `max`. `cold`, `compile` (both in seconds), `memory` (in MB), `encoder` and `note` are optional. One that did not has `status` `failed`, `unsupported` or `invalid`, and a `note` that says what happened. Tools are listed from fastest to slowest in each scene. The totals and the sentence that names the fastest tool are worked out from the file.
 
@@ -91,21 +93,22 @@ Each `setup` entry has the `tool` and these fields:
 
 - `install`: seconds to install from an empty folder, first compile included
 - `recompile`: extra seconds to compile after changing one line, or `null` if the tool has no compile step. The page then says "no compile step", and the build stops if one of that tool's results has a `compile` time.
-- `disk_gb`: disk space after the install, in GB
+- `disk_gb`: disk space after the install, in GB, without FFmpeg
+- `ffmpeg_gb`: the size of the FFmpeg copy it installs, in GB, or `null` if it uses the system's
 
 The measuring rules are in [supermotionfyi/benchmarks](https://github.com/supermotionfyi/benchmarks).
 
 ### Ported demos
 
-The FFrames demos under the benchmarks read `src/data/ported-demos.json`. While `draft` is `true` they show in `bun run dev` and are left out of the build. Set it to `false` once every machine has its results.
+The FFrames demos on `/benchmarks/` read `src/data/ported-demos.json`. While `draft` is `true` they show in `bun run dev` and are left out of the build. Set it to `false` once every machine has its results.
 
 Each entry in `machines` has these fields:
 
-- `id`: the short name in the machine picker. The picker's styles cover two machines
+- `id`: the short name in the machine picker
 - `label`: the machine's full name
 - `date`: the day of the run, like `2026-12-31`
 - `supermotion_version`: the version as text
 - `tested`: how many demos were tried on that machine, with the ones not listed and the failed ones included
 - `demos`: one entry per demo shown, with `id`, `name`, `kind` (`2D` or `3D`), `frames`, `width`, `height`, `fps`, `supermotion_seconds`, `fframes_compile_seconds` and `fframes_render_seconds`
 
-List only the demos where `supermotion_seconds` is below compile and render added together. The rest are counted in `tested`. The page leaves out any other demo in the list, and says how many were tested and how many are shown. The build stops if a published machine has a missing value or nothing to show.
+List only the demos where `supermotion_seconds` is below compile and render added together. The rest are counted in `tested`. The page leads with the four biggest gaps in seconds. It leaves out any other demo in the list, and says how many were tested and how many are shown. The build stops if a published machine has a missing value or nothing to show.

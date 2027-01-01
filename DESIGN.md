@@ -16,6 +16,19 @@ One rule holds everywhere: **anything yellow is yours to change**. Each part of 
 - The code line is the ground. Text steps aside when it would run into the line.
 - The Runner reacts. They watch the pointer, slide under it, jump over it and swing at a click.
 
+## Headings
+
+Heading, then text, then content, from top to bottom. A heading never sits beside its text, at any width. `bun run verify` reads the built pages and their CSS and fails if one does. The brand kit's own check only sees plain heading tags in Tailwind grids.
+
+## The benchmarks page
+
+`/benchmarks/` has no stage. It follows the system's light or dark setting with its own look, `sheet`.
+
+- Super Motion's bar is violet, with streaks and a light running along it. It is CSS only, it runs only while the bar is on screen, and it speeds up on hover and focus. In the compact lists it moves only then.
+- Every other tool's bar is grey, with the same height and scale. Orange is always compiling. Hatching is always FFmpeg.
+- A bar's length is its value from the first paint. It never grows into place.
+- Each kind of fact has one icon and one colour: time blue, compiling orange, memory green, disk pink, the machine teal, and the video's size, rate and frames in soft ink. The colours are in `src/styles/looks.css`.
+
 ## From the brand kit
 
 Header with its frosted blur, footer and credit, buttons, copy rows, Onest and JetBrains Mono, spacing steps, focus rings and the head tags.
@@ -35,7 +48,7 @@ Header with its frosted blur, footer and credit, buttons, copy rows, Onest and J
 
 ## Reduced motion, no WebGL, no script
 
-- Reduced motion shows one composed frame. Every value still works and the picture changes at once, without the tear. Scrolling does not change the look.
+- Reduced motion shows one composed frame, and the bars keep their streaks but do not move. Every value still works and the picture changes at once, without the tear. Scrolling does not change the look.
 - If the stage fails or the graphics context is lost, the page shows the still and tries again, up to three times.
 - Without WebGL, the page shows stills of the same worlds, rendered by Super Motion. The look still changes; the frame, gravity and size controls are hidden because a still cannot answer them.
-- Without JavaScript, the page keeps the pencil still, all the text and all the commands.
+- Without JavaScript, the page keeps the pencil still, all the text, all the commands and all the results.
