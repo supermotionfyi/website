@@ -20,7 +20,8 @@ export function privacy(): LegalDocument {
           title: "The Super Motion CLI",
           blocks: [
             ["p", "Each launch of the supermotion command sends one ping to ping.supermotion.fyi with the Super Motion version, operating system and its version, architecture, CPU model, logical core count, RAM in GB and GPU models."],
-            ["p", "The ping carries no install id, command, argument, file path or project content. The service runs on Cloudflare."],
+            ["p", "From version 0.2.6 it also has the subcommand without its arguments, the coding agent that ran it if the environment names one, the FFmpeg major version, and whether it is the first ping ever, the first that day or a later one. For the last of these the CLI keeps the date of its last ping in a file in your config folder."],
+            ["p", "The ping carries no install id, argument, file path or project content. The service runs on Cloudflare."],
             ["p", "The server uses your IP address for rate limiting and to derive your approximate location (country, region and city). It stores the location and does not store the IP address."],
             ["p", "It is on by default. Turn it off by running supermotion telemetry off, or by setting SUPERMOTION_TELEMETRY=0 or DO_NOT_TRACK=1. Nothing is sent when CI is set."],
           ],
